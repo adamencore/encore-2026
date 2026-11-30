@@ -91,6 +91,13 @@ radial-gradient(90% 60% at 15% 35%,rgba(33,80,92,.85),transparent 70%),linear-gr
 .seg button[aria-pressed="true"]{background:#10262b;color:var(--gold)}
 .tcard .go{display:inline-block;margin-top:14px;font-weight:700;color:#10262b}
 
+/* donate */
+.give{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;margin-top:14px;padding:18px 20px;border-radius:22px;border:1px solid rgba(233,184,114,.45);background:linear-gradient(135deg,rgba(233,184,114,.16),rgba(233,184,114,.04))}
+.give-h{font-family:var(--serif);font-size:30px;line-height:1;color:var(--gold-2)}
+.give-p{font-size:15px;color:var(--mist);margin-top:4px}
+.give-b{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--gold);color:#10262b;font-weight:800;font-size:16px;text-decoration:none}
+.give-b:hover{background:var(--gold-2)}
+
 /* sections */
 .sec{padding-top:72px}
 .sec-k{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
@@ -306,6 +313,10 @@ html:not(.js) .cast-switch{display:none}
     <p id="tLine">A Christmas Carol is double cast. The Figgy and Plum casts alternate performances.</p>
     <div class="seg" role="group" aria-label="Choose a cast"><button type="button" data-cast="figgy" aria-pressed="false">Figgy Cast</button><button type="button" data-cast="plum" aria-pressed="false">Plum Cast</button></div>
     <a class="go" href="#cast">See the full cast &darr;</a>
+  </div>
+  <div class="give">
+    <div><p class="give-h">Donate Today</p><p class="give-p">Help keep Young Artists on stage in St. George.</p></div>
+    <a class="give-b" href="/donate">Donate</a>
   </div>
 </section>
 
