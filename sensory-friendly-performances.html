@@ -258,11 +258,14 @@
   /* BREADCRUMB */
 
   /* HERO */
-  .hero{padding:14px 0 0;}
-  .hero-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;min-height:420px;background:linear-gradient(160deg,#1d4f5a,#15414c 60%,#0d272d);padding:48px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 40px 80px -40px rgba(13,39,45,.5);}
-  .hero-card::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");}
+  .hero{padding:0;}
+  .hero-card{position:relative;overflow:hidden;min-height:clamp(480px,68vh,660px);background:#0d272d;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 56px;}
+  .hero-ph,.hero-ph img{position:absolute;inset:0;width:100%;height:100%;}
+  .hero-ph img{object-fit:cover;object-position:50% 22%;}
+  .hero-card::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(8,24,29,.95) 0%,rgba(8,24,29,.84) 38%,rgba(8,24,29,.45) 62%,rgba(8,24,29,0) 84%);}
+  .hero-card::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");}
   .hero-inner{position:relative;z-index:2;}
-  .hero-eyebrow{display:inline-block;color:rgba(233,228,224,.75);font-weight:600;letter-spacing:.04em;font-size:14px;margin-bottom:14px;}
+  .hero-eyebrow{display:inline-block;color:rgba(233,228,224,.92);font-weight:600;letter-spacing:.04em;font-size:14px;margin-bottom:14px;}
   .hero h1{font-family:var(--font-display);color:var(--cream);font-weight:500;font-size:clamp(36px,5.4vw,62px);line-height:1.04;letter-spacing:-.035em;max-width:820px;}
   .hero h1 em{font-style:italic;color:#cfc6b4;}
   .hero p{color:rgba(233,228,224,.82);max-width:620px;margin:20px 0 24px;font-size:16.5px;line-height:1.6;}
@@ -387,6 +390,10 @@
   .gal.g4{background:linear-gradient(150deg,#2f616e,#1d4f5a);}
   .gal.g5{background:linear-gradient(150deg,#2f7585,#15414c);}
   .gal figcaption{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(246,245,243,.94);color:var(--charcoal);padding:5px 12px;border-radius:100px;font-size:11.5px;font-weight:600;}
+  .gal-more{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;}
+  .gal-more .gal{aspect-ratio:4/3;}
+  @media(max-width:980px){.gal-more{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.gal-more{grid-template-columns:1fr;}}
 
   /* CTA */
   .cta{background:linear-gradient(150deg,#1d4f5a,#22353d);border-radius:var(--radius-lg);padding:54px 48px;color:var(--cream);position:relative;overflow:hidden;}
@@ -435,7 +442,9 @@
   @media(max-width:560px){
     .wrap{padding:0 18px;}
     .foot-top{grid-template-columns:1fr;}
-    .hero-card{padding:28px;min-height:380px;}
+    .hero-card{min-height:520px;padding-bottom:34px;}
+    .hero-ph img{object-position:38% 18%;}
+    .hero-card::before{background:linear-gradient(to top,rgba(8,24,29,.95) 0%,rgba(8,24,29,.86) 55%,rgba(8,24,29,.6) 80%,rgba(8,24,29,.45) 100%);}
     .cta{padding:34px 26px;}
     .gallery-grid{grid-template-columns:1fr;}
     .show-date{min-width:80px;}
@@ -542,9 +551,9 @@ h2 em{color:var(--teal)}
 
   <!-- ===== HERO ===== -->
   <header class="hero">
-    <div class="wrap">
-      <div class="hero-card reveal">
-        <div class="hero-inner">
+    <div class="hero-card">
+      <picture class="hero-ph"><source type="image/webp" srcset="/img/hero/sensory-friendly-banner-1200.webp 1200w, /img/hero/sensory-friendly-banner.webp 2048w" sizes="100vw"><img src="/img/hero/sensory-friendly-banner.jpg" srcset="/img/hero/sensory-friendly-banner-1200.jpg 1200w, /img/hero/sensory-friendly-banner.jpg 2048w" sizes="100vw" alt="Young Artists in costume smiling and greeting guests from the aisle before a sensory-friendly performance of A Christmas Carol" fetchpriority="high" decoding="async"></picture>
+      <div class="wrap hero-inner reveal">
           <span class="hero-eyebrow">Accessibility · Theater for Everyone</span>
           <h1>Sensory-friendly <em>performances</em></h1>
           <p>Relaxed, judgment-free theater for individuals with sensory needs, guests on the autism spectrum, and guests with disabilities.</p>
@@ -552,7 +561,6 @@ h2 em{color:var(--teal)}
             <span class="hbadge"><span class="em">Free</span> admission</span>
             <span class="hbadge">Reservation required · no walk-ins</span>
           </div>
-        </div>
       </div>
     </div>
   </header>
@@ -796,6 +804,20 @@ h2 em{color:var(--teal)}
         <figure class="gal g3"><img src="/img/gallery/aristocats-alley-cats.jpg" alt="Young Encore dancers in Aristocats" loading="lazy"><figcaption>Aristocats</figcaption></figure>
         <figure class="gal g4"><img src="/img/gallery/a-christmas-carol-table.jpg" alt="Encore cast around the table in A Christmas Carol" loading="lazy"><figcaption>A Christmas Carol</figcaption></figure>
         <figure class="gal g5"><img src="/img/gallery/beauty-and-the-beast-tavern.jpg" alt="Encore ensemble in the tavern scene of Beauty and the Beast" loading="lazy"><figcaption>Beauty and the Beast</figcaption></figure>
+      </div>
+      <div class="gal-more reveal">
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/cc-hello-before-the-show.webp"><img src="/img/gallery/sensory/cc-hello-before-the-show.jpg" alt="A Young Artist in costume leaning down to greet a guest in the front row before the show" loading="lazy" decoding="async"></picture><figcaption>A Christmas Carol</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/pp-hands-up.webp"><img src="/img/gallery/sensory/pp-hands-up.jpg" alt="Guests in the audience raising their hands and cheering, one wearing ear defenders" loading="lazy" decoding="async"></picture><figcaption>Peter Pan Jr.</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/cc-wave-from-the-seats.webp"><img src="/img/gallery/sensory/cc-wave-from-the-seats.jpg" alt="A toddler in a holiday sweater waving from his mother's lap in the theater seats" loading="lazy" decoding="async"></picture><figcaption>A Christmas Carol</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/cc-cast-at-the-front.webp"><img src="/img/gallery/sensory/cc-cast-at-the-front.jpg" alt="Cast members in costume smiling at the audience from the front of the house" loading="lazy" decoding="async"></picture><figcaption>A Christmas Carol</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/pp-ear-defenders-in-the-house.webp"><img src="/img/gallery/sensory/pp-ear-defenders-in-the-house.jpg" alt="Guests settled into their seats, one wearing ear defenders, watching the stage" loading="lazy" decoding="async"></picture><figcaption>Peter Pan Jr.</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/cc-welcome-in-the-rows.webp"><img src="/img/gallery/sensory/cc-welcome-in-the-rows.jpg" alt="A cast member leaning over the seats to greet a family with young children" loading="lazy" decoding="async"></picture><figcaption>A Christmas Carol</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/pp-applause.webp"><img src="/img/gallery/sensory/pp-applause.jpg" alt="A guest dressed as Mario clapping along in the audience" loading="lazy" decoding="async"></picture><figcaption>Peter Pan Jr.</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/cc-little-guests.webp"><img src="/img/gallery/sensory/cc-little-guests.jpg" alt="Two little guests standing on their seats beside their mother before the show" loading="lazy" decoding="async"></picture><figcaption>A Christmas Carol</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/cc-meeting-guests.webp"><img src="/img/gallery/sensory/cc-meeting-guests.jpg" alt="Two cast members in costume talking with guests seated at the edge of the stage" loading="lazy" decoding="async"></picture><figcaption>A Christmas Carol</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/pp-front-row-smiles.webp"><img src="/img/gallery/sensory/pp-front-row-smiles.jpg" alt="Guests smiling together in their seats during the performance" loading="lazy" decoding="async"></picture><figcaption>Peter Pan Jr.</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/cc-top-hat-hello.webp"><img src="/img/gallery/sensory/cc-top-hat-hello.jpg" alt="A cast member in a cape and top hat smiling as he greets the audience" loading="lazy" decoding="async"></picture><figcaption>A Christmas Carol</figcaption></figure>
+        <figure class="gal"><picture><source type="image/webp" srcset="/img/gallery/sensory/pp-cheering.webp"><img src="/img/gallery/sensory/pp-cheering.jpg" alt="Guests in the audience with their arms raised in celebration" loading="lazy" decoding="async"></picture><figcaption>Peter Pan Jr.</figcaption></figure>
       </div>
     </div>
   </section>
