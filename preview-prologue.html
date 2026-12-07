@@ -12,14 +12,19 @@
   gtag('config', 'AW-17423659350');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Private invitation page. Unlinked and kept out of search on purpose: not in sitemap.xml. -->
+<!-- Private invitation page (animated envelope). Unlinked and kept out of search on purpose: not in sitemap.xml. -->
 <meta name="robots" content="noindex, nofollow">
 <title>You're Invited: The Preview Prologue | Encore Performing Arts</title>
 <meta name="description" content="A private reception for friends of Encore Performing Arts before A Christmas Carol: A New Musical, Friday, December 11, 2026 at the Historic Electric Theater.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="You're Invited: The Preview Prologue">
 <meta property="og:description" content="A private reception for friends of Encore Performing Arts, Friday, December 11 at 6:00 PM, followed by A Christmas Carol: A New Musical.">
-<meta property="og:image" content="https://www.encorepa.org/img/events/preview-prologue-og.jpg">
+<meta property="og:image" content="https://www.encorepa.org/img/events/preview-prologue-invite-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="You're invited to the Preview Prologue, Friday, December 11 at 6:00 PM, Encore Performing Arts">
+<meta property="og:site_name" content="Encore Performing Arts">
+<meta name="twitter:image" content="https://www.encorepa.org/img/events/preview-prologue-invite-og.jpg">
 <meta property="og:url" content="https://www.encorepa.org/preview-prologue">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -27,6 +32,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/fonts/mikado.css">
 <link rel="stylesheet" href="/fonts/instrument-serif.css">
+<!-- Elfsight platform, loaded once (site rule). Form: Preview Prologue RSVP Dec 11 2026 -->
+<script src="https://elfsightcdn.com/platform.js" async></script>
 <style>
   :root{
     --night:#0e1822; --night2:#15222e; --cream:#f0e6d2; --paper:#f7f2e8;
@@ -118,6 +125,7 @@
   .ok h3{font-family:var(--serif);font-weight:400;font-size:32px;margin-bottom:6px;}
   .err{background:rgba(240,230,210,.08);border:1px solid rgba(240,230,210,.3);}
   .err a{color:var(--gold);font-weight:700;}
+  .form-box{margin-top:28px;background:var(--paper);border-radius:22px;padding:18px;min-height:420px;color:var(--ink);}
   .fine{font-size:13.5px;color:rgba(240,230,210,.7);}
   .fine a{color:var(--cream);}
 
@@ -136,26 +144,127 @@
     .row{grid-template-columns:1fr;}
     .hero-in{padding:110px 20px 52px;}
   }
+
+  /* ===== V2: envelope intro ===== */
+  body.locked{overflow:hidden;}
+  .stage{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(ellipse 90% 70% at 50% 35%,#1d3246 0%,#0e1822 60%,#0a1119 100%);color:var(--cream);padding:72px 20px 40px;}
+  .stage .brand{top:20px;}
+  #snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+  .glow{position:absolute;left:50%;top:52%;width:min(760px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(214,179,106,.16),rgba(214,179,106,0) 60%);z-index:0;pointer-events:none;}
+
+  .env-wrap{grid-area:1/1;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);}
+  .env{position:relative;width:min(84vw,500px);aspect-ratio:1.5;perspective:1400px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;
+    animation:float 5s ease-in-out infinite;-webkit-tap-highlight-color:transparent;}
+  .env:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:12px;}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-10px) rotate(.6deg)}}
+  .env-back{position:absolute;inset:0;border-radius:10px;background:#c9b48c;box-shadow:0 40px 70px -30px rgba(0,0,0,.75);}
+  .letter{position:absolute;left:6%;right:6%;top:8%;height:86%;border-radius:6px;background:var(--paper);color:var(--ink);z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9%;text-align:center;
+    transition:transform .9s cubic-bezier(.2,.8,.2,1) .45s;box-shadow:0 2px 8px rgba(0,0,0,.15);}
+  .letter small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#735619;}
+  .letter b{font-family:var(--serif);font-weight:400;font-size:clamp(22px,5vw,32px);line-height:1.05;margin-top:6px;}
+  .letter b i{font-style:italic;}
+  .pocket{position:absolute;inset:0;z-index:3;border-radius:10px;background:linear-gradient(160deg,#ead9b5,#dcc79c);
+    clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);}
+  .pocket::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,rgba(0,0,0,.07),transparent 50%),linear-gradient(to top left,rgba(0,0,0,.07),transparent 50%);}
+  .flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:4;transform-origin:50% 0;transition:transform .7s cubic-bezier(.4,.1,.3,1),z-index 0s linear .35s;}
+  .flap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#e4d1aa,#d5bf92);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;filter:drop-shadow(0 4px 4px rgba(0,0,0,.18));}
+  .seal{position:absolute;left:50%;top:100%;width:64px;height:64px;transform:translate(-50%,-62%);border-radius:50%;z-index:5;
+    background:radial-gradient(circle at 35% 30%,#c4463a,#8e2219 70%);box-shadow:0 4px 10px rgba(0,0,0,.35),inset 0 0 0 4px rgba(255,255,255,.08);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:34px;color:#f4d9b0;transition:opacity .3s;}
+  .env-label{position:absolute;left:0;right:0;bottom:10%;z-index:5;text-align:center;color:#3a2f22;pointer-events:none;}
+  .env-label b{display:block;font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(28px,6.4vw,44px);line-height:1;}
+  .env-label span{display:block;margin-top:6px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#5d4a2c;}
+  .tap{margin-top:30px;font-size:14px;font-weight:600;letter-spacing:.04em;color:rgba(240,230,210,.85);display:flex;align-items:center;gap:10px;}
+  .tap i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(214,179,106,.6);animation:ping 1.8s infinite;}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(214,179,106,.55)}80%,100%{box-shadow:0 0 0 14px rgba(214,179,106,0)}}
+
+  .stage.opening .env{animation:none;}
+  .stage.opening .flap{transform:rotateX(180deg);z-index:1;}
+  .stage.opening .seal{opacity:0;}
+  .stage.opening .letter{transform:translateY(-58%);}
+  .stage.opened .env-wrap{opacity:0;transform:translateY(40px) scale(.92);pointer-events:none;visibility:hidden;transition:opacity .6s ease,transform .8s,visibility 0s linear .8s;}
+
+  .card{grid-area:1/1;position:relative;z-index:3;width:min(92vw,560px);transform:translateY(24px) scale(.96);opacity:0;visibility:hidden;
+    background:var(--paper);color:var(--ink);border-radius:22px;padding:38px 34px 32px;text-align:center;
+    box-shadow:0 50px 90px -40px rgba(0,0,0,.8);transition:opacity .7s ease .15s,transform .8s cubic-bezier(.2,.8,.2,1) .15s,visibility 0s linear .15s;}
+  .card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(115,86,25,.35);border-radius:15px;pointer-events:none;}
+  .stage.opened .card{opacity:1;visibility:visible;transform:none;}
+  .card .eyebrow{color:#735619;margin-bottom:10px;font-size:12px;}
+  .card h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,8vw,60px);line-height:.98;}
+  .card h1 em{font-style:italic;}
+  .card .sub{margin:12px auto 0;max-width:400px;color:var(--muted);font-size:15.5px;}
+  .card .cc{width:min(300px,62vw);height:auto;margin:18px auto 0;filter:brightness(0);opacity:.84;}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 4px;text-align:left;}
+  .fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;}
+  .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.1;}
+  .fact span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px;}
+  .fact.wide{grid-column:1 / -1;}
+  .for-two{margin-top:12px;font-size:14px;color:var(--muted);}
+  .for-two b{color:var(--ink);}
+  .card-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;}
+  .btn-ink{background:var(--ink);color:var(--cream);}
+  .btn-ink:hover{transform:translateY(-1px);}
+  .btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-line:hover{background:rgba(40,36,32,.06);}
+  .scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(240,230,210,.6);opacity:0;transition:opacity .6s ease 1s;}
+  .stage.opened .scroll-hint{opacity:1;}
+
+  @media(max-width:560px){
+    .card{padding:30px 22px 24px;}
+    .card h1{font-size:40px;}
+    .card .sub{font-size:14.5px;}
+    .fact{padding:10px 12px;}
+    .fact b{font-size:20px;}
+    .facts{margin-top:16px;}
+    .card-actions .btn{flex:1 1 100%;}
+    .seal{width:52px;height:52px;font-size:28px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .env{animation:none;} .tap i{animation:none;}
+    .flap,.letter,.card,.env-wrap{transition-duration:.01s!important;transition-delay:0s!important;}
+  }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="stage" id="stage">
   <a class="brand" href="/">Encore Performing Arts</a>
-  <picture><source type="image/webp" srcset="/img/events/preview-prologue-carolers.webp"><img src="/img/events/preview-prologue-carolers.jpg" alt="" fetchpriority="high" decoding="async"></picture>
-  <div class="hero-in">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="env-wrap" id="envWrap">
+    <button class="env" id="env" type="button" aria-label="You're invited. Open your invitation">
+      <span class="env-back"></span>
+      <span class="letter" aria-hidden="true"><small>Encore Performing Arts</small><b>The Preview <i>Prologue</i></b></span>
+      <span class="pocket"></span>
+      <span class="flap"><span class="seal" aria-hidden="true">E</span></span>
+      <span class="env-label" aria-hidden="true"><b>You're invited</b><span>Friday, December 11</span></span>
+    </button>
+    <p class="tap" aria-hidden="true"><i></i>Tap to open</p>
+  </div>
+
+  <div class="card" id="card" tabindex="-1" aria-labelledby="card-h">
     <span class="eyebrow">You're invited</span>
-    <h1>The Preview <em>Prologue</em></h1>
+    <h1 id="card-h">The Preview <em>Prologue</em></h1>
     <p class="sub">A private reception for friends of Encore Performing Arts, before the curtain rises on</p>
-    <img class="cc-logo" src="/img/shows/cc-logo.svg" alt="A Christmas Carol: A New Musical" width="603" height="211">
-    <div class="hero-actions">
-      <span class="date-pill"><b>Friday, December 11</b> 6:00 PM</span>
-      <a class="btn btn-gold" href="#rsvp">RSVP by December 9</a>
+    <img class="cc" src="/img/shows/cc-logo.svg" alt="A Christmas Carol: A New Musical" width="603" height="211">
+    <div class="facts">
+      <div class="fact wide"><b>Friday, December 11</b><span>Historic Electric Theater, 68 E Tabernacle Street, St. George</span></div>
+      <div class="fact"><b>6:00 PM</b><span>Private reception</span></div>
+      <div class="fact"><b>7:00 PM</b><span>Reserved seats for A Christmas Carol</span></div>
+    </div>
+    <p class="for-two">Your invitation is for <b>you and one guest</b>. Please RSVP by <b>Wednesday, December&nbsp;9</b>.</p>
+    <div class="card-actions">
+      <a class="btn btn-ink" href="#rsvp" data-go="rsvp">RSVP</a>
+      <a class="btn btn-line" href="#details" data-go="details">Learn more</a>
     </div>
   </div>
+  <p class="scroll-hint" aria-hidden="true">Scroll for details</p>
 </header>
 
-<main>
+<main id="details">
   <section class="intro">
     <div class="wrap">
       <p class="lede">Before the curtain rises on Friday, December 11, Encore Performing Arts would love to welcome you to the <em>Preview Prologue</em>, a private reception for friends of Encore.</p>
@@ -206,40 +315,9 @@
       <h2 id="rsvp-h">Will you <em>join us?</em></h2>
       <p class="note">Your invitation is for two: you and one guest. Seating is limited, so please <b>RSVP by Wednesday, December 9</b>.</p>
 
-      <form name="preview-prologue-rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="rsvpForm" novalidate>
-        <input type="hidden" name="form-name" value="preview-prologue-rsvp">
-        <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="row">
-          <div><label for="r-name">Your name</label><input id="r-name" name="name" type="text" autocomplete="name" required></div>
-          <div><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
-        </div>
-        <div><label for="r-phone">Phone <span class="opt">(optional)</span></label><input id="r-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <fieldset>
-          <legend>Will you attend?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="attending" value="Yes, I will be there" required><span>Yes, I'll be there</span></label>
-            <label class="choice"><input type="radio" name="attending" value="Sorry, I cannot make it"><span>Sorry, I can't make it</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="guest" id="guestBox" hidden>
-          <legend>Bringing a guest?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="party" value="Just me (1)"><span>Just me</span></label>
-            <label class="choice"><input type="radio" name="party" value="Me and one guest (2)"><span>Me and one guest</span></label>
-          </div>
-          <div style="margin-top:16px;" id="guestNameWrap" hidden><label for="r-guest">Guest's name <span class="opt">(optional)</span></label><input id="r-guest" name="guest_name" type="text"></div>
-        </fieldset>
-        <div><label for="r-note">Anything we should know? <span class="opt">(optional)</span></label><textarea id="r-note" name="note"></textarea></div>
-        <div><button class="btn btn-gold" type="submit" id="rsvpBtn">Send my RSVP</button></div>
-        <p class="fine" id="rsvpHint" aria-live="polite"></p>
-      </form>
-
-      <div class="form-msg ok" id="rsvpOk" role="status" tabindex="-1">
-        <h3 id="okTitle">Thank you</h3>
-        <p id="okText">Your RSVP is in. We look forward to seeing you on Friday, December 11 at 6:00 PM.</p>
-      </div>
-      <div class="form-msg err" id="rsvpErr" role="alert">
-        <p>We couldn't send your RSVP from this page. Please <a id="rsvpMail" href="mailto:hello@encorepa.org?subject=Preview%20Prologue%20RSVP">email your RSVP to hello@encorepa.org</a> or call <a href="tel:+14354140049">(435) 414-0049</a>, and we'll save your seats.</p>
+      <div class="form-box">
+        <!-- Elfsight Form Builder | Preview Prologue RSVP Dec 11 2026 -->
+        <div class="elfsight-app-587cef69-ed38-4355-9d1b-1b12103c4e08"></div>
       </div>
 
       <p class="fine" style="margin-top:30px;">Questions? Email <a href="mailto:hello@encorepa.org">hello@encorepa.org</a> or call <a href="tel:+14354140049">(435) 414-0049</a>.</p>
@@ -253,46 +331,48 @@
 
 <script>
 (function(){
-  var form=document.getElementById('rsvpForm');
-  var guestBox=document.getElementById('guestBox');
-  var guestNameWrap=document.getElementById('guestNameWrap');
-  var hint=document.getElementById('rsvpHint');
-  function val(n){var el=form.querySelector('[name="'+n+'"]:checked')||form.querySelector('[name="'+n+'"]');return el&&el.type!=='radio'?el.value.trim():(el&&el.checked?el.value:'');}
-  form.addEventListener('change',function(e){
-    if(e.target.name==='attending'){ guestBox.hidden = e.target.value.indexOf('Yes')!==0; }
-    if(e.target.name==='party'){ guestNameWrap.hidden = e.target.value.indexOf('guest')===-1; }
+  var stage=document.getElementById('stage'), env=document.getElementById('env'), card=document.getElementById('card');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY='pp-opened';
+  function open(instant){
+    if(stage.classList.contains('opened')) return;
+    try{sessionStorage.setItem(KEY,'1');}catch(e){}
+    if(instant||reduce){ stage.classList.add('opening','opened'); return; }
+    stage.classList.add('opening');
+    setTimeout(function(){ stage.classList.add('opened'); setTimeout(function(){ card.focus({preventScroll:true}); },700); },1500);
+    if(typeof gtag==='function') gtag('event','preview_prologue_open');
+  }
+  env.addEventListener('click',function(){ open(false); });
+  var seen=false; try{seen=sessionStorage.getItem(KEY)==='1';}catch(e){}
+  if(seen || location.hash==='#rsvp' || location.hash==='#details') open(true);
+  // Scrolling past the envelope opens it too, so nobody misses the overview.
+  window.addEventListener('scroll',function(){ if(window.scrollY>window.innerHeight*0.35) open(true); },{passive:true});
+  document.querySelectorAll('[data-go]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.getElementById(a.getAttribute('data-go')); if(!t) return;
+      e.preventDefault(); t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+      if(a.getAttribute('data-go')==='rsvp'&&typeof gtag==='function') gtag('event','preview_prologue_rsvp_click');
+    });
   });
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=val('name'), email=val('email'), att=val('attending');
-    if(!name||!email||email.indexOf('@')<1||!att){
-      hint.textContent='Please add your name, your email, and whether you will attend.';
-      (!name?form.elements.name:!email||email.indexOf('@')<1?form.elements.email:form.querySelector('[name=attending]')).focus();
-      return;
-    }
-    hint.textContent='';
-    var btn=document.getElementById('rsvpBtn'); btn.disabled=true; btn.textContent='Sending...';
-    var data=new URLSearchParams(new FormData(form)).toString();
-    var body='Name: '+name+'\nEmail: '+email+'\nPhone: '+val('phone')+'\nAttending: '+att+'\nParty: '+val('party')+'\nGuest: '+val('guest_name')+'\nNote: '+val('note');
-    document.getElementById('rsvpMail').href='mailto:hello@encorepa.org?subject='+encodeURIComponent('Preview Prologue RSVP: '+name)+'&body='+encodeURIComponent(body);
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data})
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r; })
-      .then(function(){
-        form.style.display='none';
-        if(att.indexOf('Yes')!==0){
-          document.getElementById('okTitle').textContent='Thank you for letting us know';
-          document.getElementById('okText').textContent='We will miss you on Friday. Thank you for being a friend of Encore.';
-        }
-        var ok=document.getElementById('rsvpOk'); ok.classList.add('show'); ok.focus();
-        if(typeof gtag==='function') gtag('event','preview_prologue_rsvp',{attending:att.indexOf('Yes')===0?'yes':'no'});
-      })
-      .catch(function(){
-        btn.disabled=false; btn.textContent='Send my RSVP';
-        document.getElementById('rsvpErr').classList.add('show');
-      });
-  });
+
+  // Snow
+  var c=document.getElementById('snow'), x=c.getContext('2d'), flakes=[], W=0, H=0, dpr=Math.min(window.devicePixelRatio||1,2), running=true;
+  function size(){ W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  function make(){ var n=reduce?0:Math.round(Math.min(110,W*H/9000)); flakes=[]; for(var i=0;i<n;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,s:Math.random()*.6+.25,d:Math.random()*Math.PI*2,o:Math.random()*.5+.35}); }
+  function tick(){
+    if(!running) return;
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){ var f=flakes[i]; f.y+=f.s; f.d+=.01; f.x+=Math.sin(f.d)*.35;
+      if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fillStyle='rgba(255,250,240,'+f.o+')'; x.fill(); }
+    requestAnimationFrame(tick);
+  }
+  size(); make(); if(flakes.length) requestAnimationFrame(tick);
+  window.addEventListener('resize',function(){ size(); make(); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ var v=en[0].isIntersecting; if(v&&!running&&flakes.length){running=true;requestAnimationFrame(tick);} running=v; }).observe(stage); }
 })();
 </script>
+
 
 <script>
 (function () {
