@@ -83,7 +83,7 @@
 
   .reception{background:var(--cream);}
   .reception p{font-size:17px;}
-  .people{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px;}
+  .people{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px;max-width:720px;margin-left:auto;margin-right:auto;}
   .person{text-align:center;}
   .person img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 14px 30px -18px rgba(40,36,32,.6);}
   .person b{display:block;margin-top:14px;font-size:16px;}
@@ -125,9 +125,11 @@
   footer a{color:var(--cream);}
 
   @media(max-width:980px){
-    .people{grid-template-columns:repeat(2,1fr);gap:26px 18px;}
+    .people{grid-template-columns:repeat(3,1fr);gap:18px;}
   }
   @media(max-width:560px){
+    .people{grid-template-columns:1fr 1fr;}
+    .person:last-child{grid-column:1 / -1;max-width:50%;margin:0 auto;}
     section{padding:58px 0;}
     .wrap{padding:0 20px;}
     .slot{grid-template-columns:1fr;gap:10px;padding:22px;}
@@ -192,7 +194,6 @@
       <p>He will also introduce some of the people who make it possible, including Corbin Allred, our Ebenezer Scrooge, and Adam Cheney, our Jacob Marley and Ghost of Christmas Present. Then we will mingle before the show.</p>
       <div class="people">
         <div class="person"><picture><source type="image/webp" srcset="/img/team/adam-record.webp"><img src="/img/team/adam-record.jpg" alt="Adam Record" loading="lazy" decoding="async"></picture><b>Adam Record</b><span>Executive Director, co-writer</span></div>
-        <div class="person"><picture><source type="image/webp" srcset="/img/team/rhett-guter.webp"><img src="/img/team/rhett-guter.jpg" alt="Rhett Guter" loading="lazy" decoding="async"></picture><b>Rhett Guter</b><span>Artistic Director, co-writer</span></div>
         <div class="person"><picture><source type="image/webp" srcset="/img/team/corbin-allred.webp"><img src="/img/team/corbin-allred.jpg" alt="Corbin Allred" loading="lazy" decoding="async"></picture><b>Corbin Allred</b><span>Ebenezer Scrooge</span></div>
         <div class="person"><picture><source type="image/webp" srcset="/img/team/adam-cheney.webp"><img src="/img/team/adam-cheney.jpg" alt="Adam Cheney" loading="lazy" decoding="async"></picture><b>Adam Cheney</b><span>Jacob Marley and the Ghost of Christmas Present</span></div>
       </div>
