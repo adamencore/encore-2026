@@ -700,6 +700,19 @@
 
   .rb-house{padding-top:0;}
   .rb-house .house-note{max-width:860px;margin:0 auto;}
+  .rb-more-sec{padding-top:clamp(56px,7vw,88px);}
+  .rb-more{display:grid;grid-template-columns:.8fr 1.2fr;align-items:end;max-width:900px;margin:0 auto;border-radius:var(--radius);overflow:hidden;
+    background:radial-gradient(120% 120% at 20% 10%,#1d2c3a 0%,#0b1118 70%);color:#fff;position:relative;}
+  .rb-more-art{align-self:end;height:100%;display:flex;align-items:flex-end;justify-content:center;padding-top:24px;}
+  .rb-more-art img{width:100%;max-width:300px;height:auto;display:block;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));}
+  .rb-more-b{padding:clamp(28px,4vw,48px) clamp(24px,4vw,48px);align-self:center;}
+  .rb-more-logo{width:min(260px,70%);height:auto;margin:0 0 18px;}
+  .rb-more h2{color:#fff;font-size:clamp(26px,3.2vw,36px);line-height:1.12;margin-bottom:12px;}
+  .rb-more p{color:rgba(240,236,232,.9);font-size:17px;line-height:1.6;margin-bottom:22px;}
+  .rb-more p strong{color:#f2d9a6;}
+  .rb-more-btn{background:#f2d9a6;color:#1a140a;}
+  .rb-more-btn:hover{background:#fff;color:#1a140a;}
+  @media(max-width:700px){ .rb-more{grid-template-columns:1fr;} .rb-more-art{order:2;padding-top:0;} .rb-more-art img{max-width:220px;} .rb-more-b{text-align:center;} .rb-more-logo{margin:0 auto 16px;} }
   .rb-final{background:#000;color:#fff;text-align:center;}
   .rb-final-inner{max-width:720px;margin:0 auto;}
   .rb-final-logo{width:min(300px,70vw);height:auto;margin:0 auto 22px;}
@@ -777,7 +790,7 @@
         <div class="rb-copy reveal">
           <span class="pill" style="margin-bottom:16px;"><span class="dot"></span>About this performance</span>
           <h2 id="about-h">Lifting up one of <em>our own</em></h2>
-          <p class="big">Encore Performing Arts is adding a special 5:00 PM performance of A Christmas Carol on Wednesday, December 16 to support Rowen Stucki, one of our Young Artists who was recently injured in a car accident and is currently receiving care in Salt Lake City.</p>
+          <p class="big">Encore Performing Arts is adding a special 5:00 PM performance of A Christmas Carol on Wednesday, December 16 to support Rowen Stucki, one of our Young Artists who suffered critical injuries in a tragic car accident and is currently receiving care in Salt Lake City.</p>
           <p>All proceeds from this performance will go directly to Rowen and her family.</p>
           <p>Come enjoy the show and help lift up a wonderful member of our Encore family.</p>
         </div>
@@ -823,7 +836,7 @@
       <a class="rb-gfm reveal" href="https://www.gofundme.com/f/support-rowen-stuckis-recovery" target="_blank" rel="noopener">
         <span class="rb-gfm-ph"><picture><source type="image/webp" srcset="/img/events/rowen/rowen-gofundme.webp"><img src="/img/events/rowen/rowen-gofundme.jpg" alt="Support Rowen Stucki's Recovery: Rowen with her mother and brother" loading="lazy" decoding="async"></picture></span>
         <span class="rb-gfm-b">
-          <span class="rb-gfm-k">Can't make it to the show?</span>
+          <span class="rb-gfm-k">Another way to help</span>
           <span class="rb-gfm-h" id="gfm-h">Support Rowen's recovery</span>
           <span class="rb-gfm-p">A GoFundMe has been set up to help Rowen and her family with her care and recovery.</span>
           <span class="btn rb-gfm-btn">Support Rowen on GoFundMe &rarr;</span>
@@ -870,6 +883,24 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== OTHER PERFORMANCES ===== -->
+  <section class="rb-more-sec" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="rb-more reveal">
+        <div class="rb-more-art" aria-hidden="true">
+          <picture><source type="image/webp" srcset="/img/shows/cc-scrooge.webp"><img src="/img/shows/cc-scrooge.png" alt="" loading="lazy" decoding="async"></picture>
+        </div>
+        <div class="rb-more-b">
+          <img class="rb-more-logo" src="/img/shows/cc-logo.svg" alt="A Christmas Carol, A New Musical" width="603" height="211" loading="lazy">
+          <h2 id="more-h">Can't make it to this special performance?</h2>
+          <p>Come join us for A Christmas Carol at the Historic Electric Theater. We close <strong>December 18</strong>.</p>
+          <a class="btn rb-more-btn" href="/a-christmas-carol-tickets">See other performances &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
 </main>
 
