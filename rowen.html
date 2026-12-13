@@ -730,6 +730,12 @@
   body{background:#000!important;}
   main{background:#000;color:var(--rb-peach);}
   @media(min-width:761px){ .rb-hero .cc-stage{max-height:min(34vh,380px)!important;} }
+  /* keep Scrooge's hat in frame and clear of the logo in the shorter banner */
+  .rb-hero .cc-figure{height:94%!important;}
+  @media(max-width:760px){
+    .rb-hero .cc-logo{top:5%!important;width:min(60%,340px)!important;}
+    .rb-hero .cc-figure{height:58%!important;}
+  }
   main section{background:transparent;}
   .rb-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
   /* hero */
