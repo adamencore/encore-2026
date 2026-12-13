@@ -61,7 +61,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/mikado.css">
 <link rel="stylesheet" href="/fonts/instrument-serif.css">
-<link rel="stylesheet" href="/fonts/pinyon-script.css">
 
 <style>
   :root{
@@ -726,7 +725,7 @@
 <style>
   /* ===== Story-graphic theme: black stage, warm spotlight, copper serif, peach text ===== */
   :root{--rb-copper:#cc9870;--rb-peach:#f8d4bc;--rb-logo:#d8d4cc;--rb-ink:#000;
-    --rb-serif:"Instrument Serif",Georgia,"Times New Roman",serif;--rb-script:"Pinyon Script","Snell Roundhand",cursive;}
+    --rb-serif:"Instrument Serif",Georgia,"Times New Roman",serif;--rb-script:"Instrument Serif",Georgia,serif;}
   body{background:#000!important;}
   main{background:#000;color:var(--rb-peach);}
   @media(min-width:761px){ .rb-hero .cc-stage{max-height:min(34vh,380px)!important;} }
@@ -744,7 +743,7 @@
   .rb-h1{font-family:var(--rb-serif)!important;font-weight:400!important;text-transform:uppercase;color:var(--rb-copper)!important;font-size:clamp(46px,8.6vw,96px)!important;line-height:.95!important;letter-spacing:.005em!important;margin:0 auto 12px!important;}
   .rb-sub{font-family:var(--rb-serif);font-size:clamp(19px,2.3vw,24px);color:var(--rb-peach);margin:0 auto 20px;max-width:640px;line-height:1.3;}
   .rb-date{font-family:var(--rb-serif);text-transform:uppercase;font-size:clamp(22px,3vw,32px);color:var(--rb-peach);letter-spacing:.01em;line-height:1.05;margin:0;}
-  .rb-script{font-family:var(--rb-script);font-size:clamp(22px,2.8vw,30px);color:var(--rb-peach);margin:2px 0 24px;line-height:1.2;}
+  .rb-script{font-family:var(--rb-script);font-style:italic;font-size:clamp(22px,2.8vw,30px);color:var(--rb-peach);margin:2px 0 24px;line-height:1.2;}
   .rb-hero .seller-note{color:rgba(248,212,188,.72)!important;}
   /* buttons */
   main .btn-accent,.rb-more-btn,.rb-gfm-btn{background:var(--rb-copper)!important;color:#140c06!important;border-color:var(--rb-copper)!important;}
@@ -768,14 +767,14 @@
   /* photos: frameless, angled, shadowed (story 2) */
   .snap{background:transparent!important;padding:0!important;border-radius:2px!important;box-shadow:0 22px 40px -14px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04)!important;}
   .snap img{border-radius:2px;}
-  .snap figcaption{position:absolute;left:0;right:0;bottom:-34px;color:var(--rb-peach)!important;font-family:var(--rb-script)!important;font-style:normal!important;font-size:22px!important;}
+  .snap figcaption{position:absolute;left:0;right:0;bottom:-34px;color:var(--rb-peach)!important;font-family:var(--rb-script)!important;font-style:italic!important;font-size:21px!important;}
   .snap-family{position:relative;transform:rotate(3deg)!important;margin-bottom:34px!important;}
   .s1{transform:rotate(-4deg) translateY(6px)!important;}
   .s2{transform:rotate(3.5deg) translateY(-8px)!important;}
   .s3{transform:rotate(-2.5deg) translateY(10px)!important;}
   .s4{transform:rotate(4deg) translateY(-4px)!important;}
   .snap:hover{transform:rotate(0) translateY(-4px) scale(1.02)!important;}
-  .scrap-cap{font-family:var(--rb-script)!important;font-style:normal!important;font-size:26px!important;color:var(--rb-peach)!important;}
+  .scrap-cap{font-family:var(--rb-script)!important;font-style:italic!important;font-size:24px!important;color:var(--rb-peach)!important;}
   /* details card */
   .rb-card{background:#0b0b0b!important;border:1px solid rgba(204,152,112,.35)!important;}
   .rb-dl div{border-top-color:rgba(204,152,112,.25)!important;}
@@ -944,19 +943,6 @@
           <p>Share <strong>encorepa.org/rowen</strong> with friends and family. Every seat makes a difference.</p>
         </div>
         <button class="btn btn-light rb-share-btn" type="button" id="shareBtn">Share this page</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== A WELCOMING HOUSE (audience code of conduct, carried on every ticketing page) ===== -->
-  <section class="rb-house" aria-label="A welcoming house">
-    <div class="wrap">
-      <div class="house-note reveal">
-        <h3>A welcoming house</h3>
-        <p>Most of the people you meet at an Encore performance are here because they love this work. Our cast is made up of Young Artists, and much of our front of house is run by volunteers and parents.</p>
-        <p>We ask every guest to treat our Young Artists, our crew, our volunteers and our staff with kindness, and to extend the same courtesy to the guests seated around them.</p>
-        <p>Encore Performing Arts is dedicated to a safe, inclusive and respectful environment. We reserve the right to refuse admission, or to ask a guest to leave without a refund, when someone is abusive, harassing or disruptive toward our company, our volunteers, our staff or other guests. We make that decision rarely and never lightly, and we will always act to protect the people on our stage and in our aisles.</p>
-        <p>If something happens during your visit, please tell any staff member or volunteer. We would far rather hear about it and put it right. You can also read our <a href="/tolerance-at-encore">statement on inclusion</a> and our <a href="/terms-and-conditions">terms and conditions</a>.</p>
       </div>
     </div>
   </section>
