@@ -60,6 +60,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/mikado.css">
+<link rel="stylesheet" href="/fonts/instrument-serif.css">
+<link rel="stylesheet" href="/fonts/pinyon-script.css">
 
 <style>
   :root{
@@ -720,6 +722,86 @@
   .rb-final p{color:rgba(240,236,232,.85);margin-bottom:24px;}
   .rb-final .rb-soon{margin-top:14px;}
 </style>
+
+<style>
+  /* ===== Story-graphic theme: black stage, warm spotlight, copper serif, peach text ===== */
+  :root{--rb-copper:#cc9870;--rb-peach:#f8d4bc;--rb-logo:#d8d4cc;--rb-ink:#000;
+    --rb-serif:"Instrument Serif",Georgia,"Times New Roman",serif;--rb-script:"Pinyon Script","Snell Roundhand",cursive;}
+  body{background:#000!important;}
+  main{background:#000;color:var(--rb-peach);}
+  @media(min-width:761px){ .rb-hero .cc-stage{max-height:min(34vh,380px)!important;} }
+  main section{background:transparent;}
+  .rb-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  /* hero */
+  .rb-hero .cc-banner-body{background:#000;}
+  .rb-eyebrow{display:inline-block;font-family:var(--rb-serif);text-transform:uppercase;letter-spacing:.14em;font-size:clamp(15px,1.6vw,18px);color:var(--rb-peach);margin-bottom:6px;}
+  .rb-h1{font-family:var(--rb-serif)!important;font-weight:400!important;text-transform:uppercase;color:var(--rb-copper)!important;font-size:clamp(46px,8.6vw,96px)!important;line-height:.95!important;letter-spacing:.005em!important;margin:0 auto 12px!important;}
+  .rb-sub{font-family:var(--rb-serif);font-size:clamp(19px,2.3vw,24px);color:var(--rb-peach);margin:0 auto 20px;max-width:640px;line-height:1.3;}
+  .rb-date{font-family:var(--rb-serif);text-transform:uppercase;font-size:clamp(22px,3vw,32px);color:var(--rb-peach);letter-spacing:.01em;line-height:1.05;margin:0;}
+  .rb-script{font-family:var(--rb-script);font-size:clamp(22px,2.8vw,30px);color:var(--rb-peach);margin:2px 0 24px;line-height:1.2;}
+  .rb-hero .seller-note{color:rgba(248,212,188,.72)!important;}
+  /* buttons */
+  main .btn-accent,.rb-more-btn,.rb-gfm-btn{background:var(--rb-copper)!important;color:#140c06!important;border-color:var(--rb-copper)!important;}
+  main .btn-accent:hover,.rb-more-btn:hover,.rb-gfm:hover .rb-gfm-btn{background:var(--rb-peach)!important;color:#140c06!important;}
+  main .btn-light{background:transparent!important;color:var(--rb-peach)!important;border:1.5px solid rgba(248,212,188,.55)!important;}
+  main .btn-light:hover{border-color:var(--rb-peach)!important;}
+  /* spotlight glow, like the stories */
+  .rb-about{position:relative;overflow:hidden;}
+  .rb-about::before{content:"";position:absolute;left:-12%;top:-140px;width:70%;height:620px;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(255,244,226,.16),rgba(255,244,226,.05) 55%,transparent);filter:blur(6px);}
+  .rb-about::after{content:"";position:absolute;right:-10%;top:-80px;width:55%;height:900px;pointer-events:none;transform:rotate(18deg);
+    background:linear-gradient(180deg,rgba(255,250,240,.07),transparent 70%);}
+  .rb-about .wrap{position:relative;z-index:1;}
+  main h2{font-family:var(--rb-serif)!important;font-weight:400!important;text-transform:uppercase;color:var(--rb-copper)!important;letter-spacing:.01em;}
+  main h2 em{font-style:normal;color:inherit;}
+  .rb-copy h2{font-size:clamp(44px,6vw,72px)!important;line-height:.95!important;}
+  .rb-copy .big,.rb-copy p{color:var(--rb-peach)!important;}
+  .rb-copy .big{font-family:var(--rb-serif);font-size:clamp(22px,2.4vw,27px)!important;line-height:1.35!important;}
+  main .pill{background:transparent!important;border:1px solid rgba(204,152,112,.5)!important;color:var(--rb-copper)!important;}
+  main .pill .dot{background:var(--rb-copper)!important;}
+  /* photos: frameless, angled, shadowed (story 2) */
+  .snap{background:transparent!important;padding:0!important;border-radius:2px!important;box-shadow:0 22px 40px -14px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04)!important;}
+  .snap img{border-radius:2px;}
+  .snap figcaption{position:absolute;left:0;right:0;bottom:-34px;color:var(--rb-peach)!important;font-family:var(--rb-script)!important;font-style:normal!important;font-size:22px!important;}
+  .snap-family{position:relative;transform:rotate(3deg)!important;margin-bottom:34px!important;}
+  .s1{transform:rotate(-4deg) translateY(6px)!important;}
+  .s2{transform:rotate(3.5deg) translateY(-8px)!important;}
+  .s3{transform:rotate(-2.5deg) translateY(10px)!important;}
+  .s4{transform:rotate(4deg) translateY(-4px)!important;}
+  .snap:hover{transform:rotate(0) translateY(-4px) scale(1.02)!important;}
+  .scrap-cap{font-family:var(--rb-script)!important;font-style:normal!important;font-size:26px!important;color:var(--rb-peach)!important;}
+  /* details card */
+  .rb-card{background:#0b0b0b!important;border:1px solid rgba(204,152,112,.35)!important;}
+  .rb-dl div{border-top-color:rgba(204,152,112,.25)!important;}
+  .rb-dl dt{color:var(--rb-copper)!important;}
+  .rb-dl dd,.rb-dl dd a{color:var(--rb-peach)!important;}
+  .rb-note{color:rgba(248,212,188,.7)!important;}
+  .rb-card .rb-soon,.rb-card .rb-soon a{color:var(--rb-peach)!important;}
+  /* GoFundMe card */
+  .rb-gfm{background:#0b0b0b!important;border-color:rgba(204,152,112,.35)!important;box-shadow:0 24px 50px -26px rgba(0,0,0,.9)!important;}
+  .rb-gfm-k{color:var(--rb-copper)!important;font-family:var(--rb-serif);font-weight:400!important;font-size:15px!important;letter-spacing:.14em!important;}
+  .rb-gfm-h{font-family:var(--rb-serif)!important;font-weight:400!important;text-transform:uppercase;color:var(--rb-copper)!important;font-size:clamp(30px,3.4vw,40px)!important;line-height:1!important;}
+  .rb-gfm-p{color:var(--rb-peach)!important;}
+  .rb-gfm:focus-visible{outline-color:var(--rb-copper)!important;}
+  /* share */
+  .rb-share{border-color:rgba(204,152,112,.5)!important;}
+  .rb-share p{color:var(--rb-peach)!important;}
+  .rb-share p strong{color:var(--rb-copper);}
+  .rb-share-btn{background:transparent!important;color:var(--rb-peach)!important;border:1.5px solid rgba(248,212,188,.55)!important;}
+  /* house note */
+  .rb-house .house-note{background:#0b0b0b!important;border-color:rgba(204,152,112,.3)!important;border-left-color:var(--rb-copper)!important;}
+  .rb-house .house-note h3{color:var(--rb-copper)!important;font-family:var(--rb-serif)!important;font-weight:400!important;text-transform:uppercase;font-size:24px!important;}
+  .rb-house .house-note p,.rb-house .house-note a{color:var(--rb-peach)!important;border-color:var(--rb-peach)!important;}
+  /* final + other performances */
+  .rb-final{background:#000!important;}
+  .rb-final h2{font-size:clamp(34px,4.6vw,54px)!important;line-height:1!important;}
+  .rb-final p{color:var(--rb-peach)!important;}
+  .rb-more{background:radial-gradient(120% 120% at 15% 0%,#1c1712 0%,#0b0b0b 60%)!important;border:1px solid rgba(204,152,112,.3);}
+  .rb-more h2{font-size:clamp(32px,3.8vw,46px)!important;line-height:1!important;}
+  .rb-more p{color:var(--rb-peach)!important;}
+  .rb-more p strong{color:var(--rb-copper)!important;}
+  @media(max-width:760px){ .snap figcaption{bottom:-32px;font-size:20px!important;} }
+</style>
 </head>
 <body>
 <!-- ========== NAV ========== -->
@@ -769,9 +851,11 @@
   <div class="cc-banner-body">
     <div class="wrap">
       <div class="cc-banner-inner">
-        <span class="sh-badge rb-badge"><span class="dot"></span>Special Benefit Performance</span>
-        <h1 class="rb-h1">A Christmas Carol: Benefit Performance for <em>Rowen Stucki</em></h1>
-        <p class="rb-when"><strong>Wednesday, December 16 at 5:00 PM</strong><span class="rb-sep" aria-hidden="true">&middot;</span><span>Historic Electric Theater, St. George</span></p>
+        <span class="rb-eyebrow">Special Benefit Performance</span>
+        <h1 class="rb-h1"><span class="rb-vh">A Christmas Carol: </span>A Benefit for Rowen</h1>
+        <p class="rb-sub">A special performance of A Christmas Carol for Rowen Stucki and her family</p>
+        <p class="rb-date">Wednesday, December 16 at 5 PM</p>
+        <p class="rb-script">at the Electric Theater</p>
         <div class="sh-actions">
             <a href="https://encoreperformingarts.thundertix.com/performances/3299691/section/71479?event_id=272819" class="btn btn-accent rb-cta" target="_blank" rel="noopener" data-ticket>Get Benefit Tickets &rarr;</a>
             <a href="#about" class="btn btn-light">About Rowen</a>
@@ -789,7 +873,7 @@
       <div class="rb-about-grid">
         <div class="rb-copy reveal">
           <span class="pill" style="margin-bottom:16px;"><span class="dot"></span>About this performance</span>
-          <h2 id="about-h">Lifting up one of <em>our own</em></h2>
+          <h2 id="about-h">Every seat helps!</h2>
           <p class="big">Encore Performing Arts is adding a special 5:00 PM performance of A Christmas Carol on Wednesday, December 16 to support Rowen Stucki, one of our Young Artists who suffered critical injuries in a tragic car accident and is currently receiving care in Salt Lake City.</p>
           <p>All proceeds from this performance will go directly to Rowen and her family.</p>
           <p>Come enjoy the show and help lift up a wonderful member of our Encore family.</p>
