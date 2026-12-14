@@ -151,6 +151,26 @@
   }
   .nav-toggle{margin-left:auto;}
 h2 em{color:var(--teal)}
+  /* Post-registration next steps */
+  .next-steps{scroll-margin-top:140px;margin:8px 0 72px;padding:36px 32px;border-radius:22px;background:#f4efe9;border:1px solid rgba(34,53,61,.12);}
+  .next-steps:focus{outline:none;}
+  .ns-eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#2f616e;margin-bottom:6px;}
+  .next-steps h2{font-size:clamp(26px,4vw,36px);margin:0 0 10px;color:#22353d;}
+  .ns-lede{margin:0 0 24px;color:#304a54;max-width:62ch;}
+  .ns-list{list-style:none;margin:0;padding:0;display:grid;gap:16px;}
+  .ns-list>li{display:grid;grid-template-columns:44px 1fr;gap:16px;background:#fff;border-radius:16px;padding:22px 22px 24px;}
+  .ns-num{width:40px;height:40px;border-radius:50%;background:#22353d;color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;}
+  .ns-list h3{margin:6px 0 6px;font-size:20px;color:#22353d;}
+  .ns-list p{margin:0 0 14px;color:#304a54;}
+  .ns-sub{margin-top:18px!important;}
+  .ns-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .ns-btn{display:inline-block;padding:13px 22px;border-radius:999px;background:#22353d;color:#fff;font-weight:700;text-decoration:none;border:2px solid #22353d;transition:background .2s,color .2s;}
+  .ns-btn:hover{background:#2f616e;border-color:#2f616e;}
+  .ns-btn-ghost{background:transparent;color:#22353d;}
+  .ns-btn-ghost:hover{background:#22353d;color:#fff;border-color:#22353d;}
+  .ns-foot{margin:22px 0 0;font-size:15px;color:#304a54;}
+  .ns-foot a{color:#22353d;font-weight:600;}
+  @media(max-width:560px){.next-steps{padding:26px 18px;}.ns-list>li{grid-template-columns:1fr;gap:10px;padding:20px 18px;}.ns-btn{display:block;text-align:center;}}
 </style>
 </head>
 <body>
@@ -166,7 +186,8 @@ h2 em{color:var(--teal)}
     <div class="crumbs"><a href="/">Home</a> › <a href="/aspire-performing-co">Aspire Performing Co.</a> › Register</div>
     <div class="eyebrow">Aspire Performing Co. &middot; Spring 2027</div>
     <h1>Register for <em>Aspire</em> auditions</h1>
-    <p>Bright Lights of Broadway. Vocal auditions are Monday, December 14, by time slot. Register below, then reserve your vocal audition time here: <a href="https://calendly.com/production-encorepa/aspire-bright-lights-of-broadway-2027" target="_blank" rel="noopener" style="color:var(--charcoal);font-weight:600;text-decoration:underline;text-underline-offset:2px;">calendly.com/production-encorepa/aspire-bright-lights-of-broadway-2027</a>. The dance call is Tuesday, December 15, by age group. Both are at the Electric Theater.</p>
+    <p>Bright Lights of Broadway. Vocal auditions are Monday, December 14, by time slot. The dance call is Tuesday, December 15, by age group. Both are at the Electric Theater.</p>
+    <p><b>Register first.</b> Once your registration goes through, this page shows your next steps: reserving your audition times and uploading your audition song. Those links open in a new tab, so you can always come back here for the rest.</p>
     <p>Please bring a printed headshot and resume to your vocal audition. Bring appropriate dance attire and shoes to the dance call.</p>
   </div>
 </header>
@@ -175,6 +196,38 @@ h2 em{color:var(--teal)}
   <!-- Elfsight Form Builder | Aspire Registration -->
   <div class="elfsight-app-5f66fe3e-df90-45c0-b6a4-0725468fc908" data-elfsight-app-lazy></div>
   <script src="https://elfsightcdn.com/platform.js" async></script>
+
+  <!-- Post-registration next steps. Hidden until the Elfsight form reports success (or this device registered before).
+       Audition-time links live ONLY here, never on public pages, so nobody books a slot without registering. -->
+  <section class="next-steps" id="next-steps" hidden aria-labelledby="ns-h" tabindex="-1">
+    <div class="ns-eyebrow">You're registered</div>
+    <h2 id="ns-h">Your next steps</h2>
+    <p class="ns-lede">Complete both steps below. Each link opens in a new tab, so this page stays right here and you can come back for the other one.</p>
+    <ol class="ns-list">
+      <li>
+        <span class="ns-num">1</span>
+        <div>
+          <h3>Reserve your audition times</h3>
+          <p>Vocal auditions are Monday, December 14, 4:00 to 8:00 PM, by time slot.</p>
+          <a class="ns-btn" href="https://calendly.com/production-encorepa/aspire-bright-lights-of-broadway-2027" target="_blank" rel="noopener">Choose your vocal audition time</a>
+          <p class="ns-sub">Dance call is Tuesday, December 15, by age group:</p>
+          <div class="ns-row">
+            <a class="ns-btn ns-btn-ghost" href="https://calendly.com/production-encorepa/aspire-bright-lights-of-broadway" target="_blank" rel="noopener">Dance call, ages 5 to 12</a>
+            <a class="ns-btn ns-btn-ghost" href="https://calendly.com/production-encorepa/aspire-bright-lights-of-broadway-dance-call-13-18" target="_blank" rel="noopener">Dance call, ages 13 to 18</a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <span class="ns-num">2</span>
+        <div>
+          <h3>Upload your audition song</h3>
+          <p>Send us the track your Young Artist will sing to.</p>
+          <a class="ns-btn" href="https://forms.gle/n7RxESPCzPVNe6AN7" target="_blank" rel="noopener">Upload your audition song</a>
+        </div>
+      </li>
+    </ol>
+    <p class="ns-foot">Please bring a printed headshot and resume to your vocal audition, and appropriate dance attire and shoes to the dance call. Registering another Young Artist? <a href="#" id="ns-again">Show the form again</a>.</p>
+  </section>
 </div>
 
 <footer>
@@ -285,6 +338,59 @@ h2 em{color:var(--teal)}
     });
     setTimeout(go, 1000);
   }, true);
+})();
+</script>
+<script>
+/* Aspire registration next steps.
+   1. Any Calendly or Google Form link inside the Elfsight success message opens in a new tab,
+      so clicking one never navigates away from the other.
+   2. When the form reports success, show the #next-steps panel and remember it on this device,
+      so a family who leaves and comes back still has every link. */
+(function(){
+  var KEY='aspire-bl-2027-registered';
+  var panel=document.getElementById('next-steps');
+  var LINK_RE=/calendly\.com|forms\.gle|docs\.google\.com\/forms/i;
+  var DONE_RE=/registered for bright lights|you\u2019re registered|you're registered/i;
+  var shown=false;
+  function remember(){try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}}
+  function wasRegistered(){try{var t=+localStorage.getItem(KEY);return t&&(Date.now()-t)<1000*60*60*24*45;}catch(e){return false;}}
+  function show(scroll){
+    if(!panel)return;
+    panel.hidden=false;
+    if(scroll&&!shown){setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'start'});panel.focus({preventScroll:true});},400);}
+    shown=true;
+  }
+  document.addEventListener('click',function(e){
+    var path=e.composedPath?e.composedPath():[e.target];
+    for(var i=0;i<path.length;i++){
+      var el=path[i];
+      if(el&&el.tagName==='A'&&el.href&&LINK_RE.test(el.href)){
+        el.setAttribute('target','_blank');el.setAttribute('rel','noopener');
+        if(!panel||!panel.contains(el)){remember();show(false);}
+        break;
+      }
+    }
+  },true);
+  function textOf(root){
+    var t=root.textContent||'';
+    if(root.shadowRoot)t+=' '+textOf(root.shadowRoot);
+    var all=root.querySelectorAll?root.querySelectorAll('*'):[];
+    for(var i=0;i<all.length;i++){if(all[i].shadowRoot)t+=' '+textOf(all[i].shadowRoot);}
+    return t;
+  }
+  var timer=setInterval(function(){
+    var apps=document.querySelectorAll('[class*="elfsight-app-"],[class*="eapps-form"]');
+    for(var i=0;i<apps.length;i++){
+      if(DONE_RE.test(textOf(apps[i]))){remember();show(true);clearInterval(timer);return;}
+    }
+  },700);
+  if(wasRegistered())show(false);
+  var again=document.getElementById('ns-again');
+  if(again)again.addEventListener('click',function(e){
+    e.preventDefault();
+    try{localStorage.removeItem(KEY);}catch(err){}
+    location.reload();
+  });
 })();
 </script>
 </body>
