@@ -7,7 +7,7 @@ def fill(pg, i, slot_idx):
     pg.select_option("#f-gender","Female"); pg.fill("#f-school","Dixie High"); pg.fill("#f-gradelevel","10th"); pg.select_option("#f-shirt","Adult Small")
     pg.fill("#f-pfirst", f"Parent{i}"); pg.fill("#f-plast","Test"); pg.fill("#f-addr","1 Main St"); pg.fill("#f-zip","84780"); pg.fill("#f-pphone","4355550100"); pg.fill("#f-email", f"family{i}@example.com")
     pg.set_input_files("#f-head","headshot.jpg"); pg.set_input_files("#f-res","resume.pdf")
-    pg.fill("#f-conf","None"); pg.check("input[name=agree_commitment]"); pg.check("input[name=agree_terms]")
+    pg.fill("#f-conf","None"); pg.fill("#f-songtitle","Somewhere That's Green"); pg.fill("#f-songlink","https://www.youtube.com/watch?v=example"); pg.fill("#f-songstart","0:45"); pg.fill("#f-songstop","1:50"); pg.fill("#f-songnotes","Skip the second verse"); pg.check("input[name=agree_commitment]"); pg.check("input[name=agree_terms]")
     radios=pg.locator("input[name=slot_choice]:not([disabled])"); radios.nth(slot_idx).check(force=True)
     return radios.nth(slot_idx).get_attribute("data-time")
 with sync_playwright() as p:

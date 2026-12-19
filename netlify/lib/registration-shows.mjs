@@ -7,6 +7,7 @@ export default {
     "ages": "15 to 18",
     "fee": "$395",
     "calendly": "",
+    "songs": [],
     "slots": [
       {
         "label": "Vocal audition",

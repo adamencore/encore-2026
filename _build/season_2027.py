@@ -362,6 +362,11 @@ REG_SHOWS = {
   "little-shop-2027-registration": dict(
     slug="little-shop", show="Little Shop of Horrors", program="Signature Series", ages="15 to 18", fee="$395",
     calendly="",  # not used once slots are set: families pick a time on the form
+    # Audition song: leave songs empty for free choice. To limit auditioners to the music
+    # director's list, put the titles here and the form shows a dropdown instead, with no
+    # link or upload (Encore supplies those tracks). Entries can be "Title" or
+    # dict(title="Title", track="https://..."), so the team knows which track to pull up.
+    songs=[],
     # TEST ASSUMPTION (Adam, 2026-12-19): 5-minute vocal slots, one Young Artist each, 6 to 9pm Jan 6.
     slots=[dict(label="Vocal audition", date="2027-01-06", dayLabel="Wednesday, January 6", start="18:00", end="21:00",
                 minutes=5, capacity=1, tz="-07:00")],
@@ -390,7 +395,7 @@ FORM_CSS = """
 .regform .one{margin-bottom:14px}
 .regform label{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px 4px}
 .regform label .opt{font-weight:400;text-transform:none;letter-spacing:0}
-.regform input[type=text],.regform input[type=email],.regform input[type=tel],.regform input[type=date],.regform input[type=number],.regform select,.regform textarea{width:100%;min-height:54px;border:2px solid var(--sand);border-radius:18px;padding:12px 16px;font:400 18px var(--sans);color:var(--ink);background:var(--cream)}
+.regform input[type=text],.regform input[type=email],.regform input[type=tel],.regform input[type=date],.regform input[type=number],.regform input[type=url],.regform select,.regform textarea{width:100%;min-height:54px;border:2px solid var(--sand);border-radius:18px;padding:12px 16px;font:400 18px var(--sans);color:var(--ink);background:var(--cream)}
 .regform textarea{min-height:110px;resize:vertical}
 .regform input[type=file]{width:100%;font:400 16px var(--sans);padding:12px;border:2px dashed var(--sand);border-radius:18px;background:var(--cream)}
 .regform :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
@@ -422,6 +427,20 @@ FORM_CSS = """
 """
 
 def reg_page(form_name, r):
+    if r.get("songs"):
+        opts = "".join(f"<option>{e(x['title'] if isinstance(x, dict) else x)}</option>" for x in r["songs"])
+        song_title_field = ('<div class="one"><label for="f-songtitle">Song <span class="opt">(choose from the music director&rsquo;s list)</span></label>'
+                            f'<select id="f-songtitle" name="song_title"><option value="">Choose a song</option>{opts}</select></div>')
+        song_track_fields = ""
+        song_size_note = ""
+        song_intro = "Our music director has chosen the audition songs for this show, and we have the tracks ready. Choose the one you would like to sing, and tell us where to start and stop."
+    else:
+        song_track_fields = ('<div class="row"><div><label for="f-songlink">Track link <span class="opt">(optional)</span></label><input id="f-songlink" name="song_link" type="url" placeholder="https://"></div>'
+                             '<div><label for="f-song">Or upload the track <span class="opt">(optional)</span></label><input id="f-song" name="song_file" type="file" accept="audio/*,.mp3,.m4a,.wav"></div></div>')
+        song_size_note = '<p class="help">All your files together need to stay under 8 MB. A long or high quality audio file can be bigger than that, so a link is the easier choice.</p>'
+        song_intro = "If you have your accompaniment track ready, share it here. Paste a link (YouTube, a karaoke track, Google Drive or Dropbox) or upload the audio file. You can skip this and bring it on audition night."
+        song_title_field = ('<div class="one"><label for="f-songtitle">Song title <span class="opt">(optional)</span></label>'
+                            '<input id="f-songtitle" name="song_title" type="text" placeholder="Song and show it is from"></div>')
     s = next(x for x in SHOWS if x["slug"] == r["slug"])
     url = f"https://www.encorepa.org/{r['slug']}-registration"
     title = f"Register for {r['show']} Auditions | Encore Performing Arts"
@@ -476,7 +495,19 @@ def reg_page(form_name, r):
       <fieldset><legend>Headshot and resume</legend>
         <div class="row"><div><label for="f-head">Headshot</label><input id="f-head" name="headshot" type="file" accept="image/*" required></div>
         <div><label for="f-res">Resume</label><input id="f-res" name="resume" type="file" accept=".pdf,.doc,.docx,image/*" required></div></div>
-        <p class="help">A phone photo is fine for the headshot. Keep each file under 4 MB. Please also bring printed copies to your audition.</p>
+        <p class="help">A phone photo is fine for the headshot. Please also bring printed copies to your audition.</p>
+      </fieldset>
+      <fieldset><legend>Audition song <span class="opt" style="font:400 16px var(--sans)">(optional)</span></legend>
+        <p class="help" style="margin:0 4px 14px">{song_intro}</p>
+        <label class="check"><input type="checkbox" id="f-nosong" name="song_not_chosen" value="Yes"><span>I have not chosen my audition song yet.</span></label>
+        <div id="songFields">
+        {song_title_field}
+        {song_track_fields}
+        <div class="row"><div><label for="f-songstart">Start the track at <span class="opt">(optional)</span></label><input id="f-songstart" name="song_start" type="text" inputmode="numeric" placeholder="For example, 0:45"></div>
+        <div><label for="f-songstop">Stop the track at <span class="opt">(optional)</span></label><input id="f-songstop" name="song_stop" type="text" inputmode="numeric" placeholder="For example, 1:50"></div></div>
+        <div class="one"><label for="f-songnotes">Notes for the accompanist <span class="opt">(optional)</span></label><textarea id="f-songnotes" name="song_notes" placeholder="For example: start after the intro, skip the second verse, end on the big note"></textarea></div>
+        {song_size_note}
+        </div>
       </fieldset>
       <fieldset><legend>A little more</legend>
         <div class="one"><label for="f-exp">Performing experience <span class="opt">(optional)</span></label><textarea id="f-exp" name="experience" placeholder="Shows, roles, classes or training"></textarea></div>
@@ -539,10 +570,12 @@ def reg_page(form_name, r):
   if(/[?&]registered=1/.test(location.search)){thanks();return;}
   load();
 
+  var ns=document.getElementById('f-nosong'), sf=document.getElementById('songFields');
+  if(ns&&sf){ns.addEventListener('change',function(){sf.hidden=ns.checked;[].forEach.call(sf.querySelectorAll('input,select,textarea'),function(i){i.disabled=ns.checked;});});}
   f.addEventListener('submit',function(ev){
     ev.preventDefault(); err.style.display='none';
-    var max=4*1024*1024, big=[].some.call(f.querySelectorAll('input[type=file]'),function(i){return i.files[0]&&i.files[0].size>max;});
-    if(big){say('One of your files is over 4 MB. Please choose a smaller file and try again.');return;}
+    var tot=0; [].forEach.call(f.querySelectorAll('input[type=file]'),function(i){if(i.files[0])tot+=i.files[0].size;});
+    if(tot>8*1024*1024){say('Your files add up to more than 8 MB. Please use smaller files, or paste a link to your audition song instead of uploading it.');return;}
     var pick=f.querySelector('input[name=slot_choice]:checked');
     if(!pick){say('Please choose a vocal audition time.');document.getElementById('slotSet').scrollIntoView({behavior:'smooth'});return;}
     var b=document.getElementById('regBtn'); b.disabled=true; b.textContent='Saving your time...';
