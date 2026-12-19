@@ -26,7 +26,10 @@ This file lives in _build/, which _redirects keeps from being served.
 import argparse, os, re, shutil, sys, tempfile, json
 from pathlib import Path
 
-KEEP = {"a-christmas-carol-2027.html", "directors-2027-season-x7k.html"}
+KEEP = {"a-christmas-carol-2027.html", "directors-2027-season-x7k.html", "villains-night-2027.html",
+        # 2027 camp pages are real pages whose slugs end in -2027 (source of truth sheet).
+        "january-camp-2027.html", "march-camp-2027.html", "april-camp-2027.html", "june-camp-2027.html",
+        "july-camp-2027.html", "august-camp-2027.html", "october-camp-2027.html", "november-camp-2027.html"}
 TEXT_EXT = {".html", ".js", ".json", ".xml", ".txt", ".css"}
 SKIP_DIRS = {".git", "_build", "studio", "node_modules"}
 ROBOTS_RE = re.compile(r'[ \t]*<meta name="robots" content="[^"]*">\n?')
