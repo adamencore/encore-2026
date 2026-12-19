@@ -14,6 +14,7 @@
 */
 import SHOWS from "../lib/registration-shows.mjs";
 import { availability, hold, change, lookup, roster, buildSlots, slotText } from "../lib/registration-core.mjs";
+import { usesSheet, updateTime } from "../lib/registration-sheet.mjs";
 import { regStore } from "../lib/registration-store.mjs";
 
 const json = (body, status = 200) =>
@@ -72,6 +73,9 @@ export default async (req) => {
     const reg = await lookup(store, b.token || "");
     if (!reg) return json({ ok: false, reason: "bad-token" }, 404);
     const r = await change(store, SHOWS[reg.form], b.token, b.slotId);
+    if (r.ok && r.slot && usesSheet(SHOWS[reg.form])) {
+      try { await updateTime(SHOWS[reg.form], r.reg.regId, r.slot); } catch (e) { console.error("[registration] sheet time change", e.message); }
+    }
     return json(r.ok ? { ok: true, time: slotText(buildSlots(SHOWS[reg.form]).find((s) => s.id === r.reg.slotId)) } : r, r.ok ? 200 : 409);
   }
 

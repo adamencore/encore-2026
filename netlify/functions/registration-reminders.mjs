@@ -7,9 +7,10 @@
 */
 import SHOWS from "../lib/registration-shows.mjs";
 import { roster, slotText } from "../lib/registration-core.mjs";
+import { usesSheet, markReminded } from "../lib/registration-sheet.mjs";
 import { regStore } from "../lib/registration-store.mjs";
 
-const SITE = () => process.env.URL || "https://www.encorepa.org";
+const SITE = () => (process.env.CONTEXT && process.env.CONTEXT !== "production" && (process.env.DEPLOY_PRIME_URL || process.env.DEPLOY_URL)) || process.env.URL || "https://www.encorepa.org";
 
 export function tomorrowInDenver(now = new Date()) {
   const d = new Date(now.toLocaleString("en-US", { timeZone: "America/Denver" }));
@@ -30,7 +31,7 @@ export async function dueReminders(store, now = new Date()) {
 }
 
 export function reminderEmail(show, r) {
-  const change = `${SITE()}/${show.slug}-registration?change=${r.token}`;
+  const change = `${SITE()}/${show.page || show.slug + "-registration"}?change=${r.token}`;
   return {
     subject: `Tomorrow: ${show.show} audition at ${r.slot.time}`,
     html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#222;max-width:600px">
@@ -45,13 +46,17 @@ export default async () => {
   const due = await dueReminders(store);
   if (!process.env.RESEND_API_KEY) { console.log(`[reminders] ${due.length} due; RESEND_API_KEY not set, none sent`); return; }
   for (const { form, show, r } of due) {
-    const { subject, html } = reminderEmail(show, r);
+    const { subject: s0, html } = reminderEmail(show, r);
+    const subject = (show.test ? "[TEST] " : "") + s0;
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, "content-type": "application/json" },
       body: JSON.stringify({ from: process.env.REGISTRATION_FROM || "Encore Performing Arts <hello@encorepa.org>", to: [r.email], subject, html, reply_to: "hello@encorepa.org" }),
     });
-    if (res.ok) await store.setJSON(`reg/${form}/${r.regId}`, { ...r, slot: undefined, remindedFor: r.slot.date });
+    if (res.ok) {
+      await store.setJSON(`reg/${form}/${r.regId}`, { ...r, slot: undefined, remindedFor: r.slot.date });
+      if (usesSheet(show)) { try { await markReminded(show, r.regId); } catch (e) { console.error("[reminders] sheet", e.message); } }
+    }
     else console.error("[reminders]", r.email, res.status);
   }
 };

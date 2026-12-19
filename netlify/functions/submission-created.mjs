@@ -28,8 +28,10 @@
 import SHOWS from "../lib/registration-shows.mjs";
 import { confirm, buildSlots, slotText } from "../lib/registration-core.mjs";
 import { regStore } from "../lib/registration-store.mjs";
+import { usesSheet, recordRegistration } from "../lib/registration-sheet.mjs";
 
-const SITE = () => process.env.URL || "https://www.encorepa.org";
+// On a deploy preview, links in emails point back at the preview, not the live site.
+const SITE = () => (process.env.CONTEXT && process.env.CONTEXT !== "production" && (process.env.DEPLOY_PRIME_URL || process.env.DEPLOY_URL)) || process.env.URL || "https://www.encorepa.org";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -75,11 +77,13 @@ ${show.virtual ? `<p>${esc(show.virtual)}</p>` : ""}
   return { subject, html };
 }
 
-function teamEmail(show, d, formName, booking) {
+function teamEmail(show, d, formName, booking, saved) {
   const skip = new Set(["form-name", "bot-field", "ip", "user_agent", "referrer"]);
   const rows = Object.entries(d)
     .filter(([k]) => !skip.has(k))
     .map(([k, v]) => {
+      const drive = saved && saved.files[k];
+      if (drive) return `<tr><td style="padding:4px 10px 4px 0;vertical-align:top"><b>${esc(k)}</b></td><td style="padding:4px 0"><a href="${esc(drive.url)}">${esc(drive.name)}</a> (Drive)</td></tr>`;
       const url = fileUrl(v);
       const val = url && /^https?:/.test(url) ? `<a href="${esc(url)}">open file</a>` : esc(typeof v === "object" ? JSON.stringify(v) : v);
       return `<tr><td style="padding:4px 10px 4px 0;vertical-align:top"><b>${esc(k)}</b></td><td style="padding:4px 0">${val}</td></tr>`;
@@ -87,11 +91,12 @@ function teamEmail(show, d, formName, booking) {
     .join("");
   return {
     subject: `New ${show.show} registration: ${d.artist_first || ""} ${d.artist_last || ""}`.trim(),
-    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px"><p>New registration from the <b>${esc(formName)}</b> form.${booking && booking.time ? ` Audition time: <b>${esc(booking.time)}</b>.` : booking && booking.problem ? ` <b style="color:#a00">Time slot problem: ${esc(booking.problem)}. Please contact the family.</b>` : ""} All submissions are also in Netlify, under Forms.</p><table>${rows}</table></div>`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px"><p>New registration from the <b>${esc(formName)}</b> form.${booking && booking.time ? ` Audition time: <b>${esc(booking.time)}</b>.` : booking && booking.problem ? ` <b style="color:#a00">Time slot problem: ${esc(booking.problem)}. Please contact the family.</b>` : ""} ${saved ? (saved.errors.length ? ` <b style="color:#a00">Could not save everything to Google: ${esc(saved.errors.join("; "))}.</b>` : " Saved to the show's registration sheet and Drive folder.") : ""} All submissions are also in Netlify, under Forms.</p><table>${rows}</table></div>`,
   };
 }
 
-async function send(to, { subject, html }, replyTo) {
+async function send(to, { subject, html }, replyTo, test) {
+  if (test) subject = "[TEST] " + subject;
   const key = process.env.RESEND_API_KEY;
   const from = process.env.REGISTRATION_FROM || "Encore Performing Arts <hello@encorepa.org>";
   const res = await fetch("https://api.resend.com/emails", {
@@ -127,21 +132,28 @@ export const handler = async (event) => {
       });
       if (r.ok) {
         const slot = buildSlots(show).find((s) => s.id === r.reg.slotId);
-        booking = { time: slotText(slot), changeUrl: `${SITE()}/${show.slug}-registration?change=${r.reg.token}` };
+        booking = { time: slotText(slot), slot, regId: r.reg.regId, changeUrl: `${SITE()}/${show.page || show.slug + "-registration"}?change=${r.reg.token}` };
       } else booking = { problem: r.reason };
     }
   }
 
+  // Files into the show's Drive folders, one row onto its sheet.
+  let saved = null;
+  if (usesSheet(show)) {
+    saved = await recordRegistration(show, d, { regId: (booking && booking.regId) || "", slot: booking && booking.slot });
+    if (saved.errors.length) console.error("[registration] google", formName, saved.errors.join(" | "));
+  }
+
   if (!process.env.RESEND_API_KEY) {
     console.log(`[registration] ${formName}: saved in Netlify Forms; RESEND_API_KEY not set, no emails sent`);
-    return { statusCode: 200, body: JSON.stringify({ saved: true, email: "not configured", booking }) };
+    return { statusCode: 200, body: JSON.stringify({ saved: true, email: "not configured", booking, google: saved && { files: saved.files, errors: saved.errors } }) };
   }
   const notify = process.env.REGISTRATION_NOTIFY || "hello@encorepa.org";
   const errors = [];
   if (d.email) {
-    try { await send(d.email, familyEmail(show, d, booking)); } catch (e) { errors.push("family: " + e.message); }
+    try { await send(d.email, familyEmail(show, d, booking), undefined, show.test); } catch (e) { errors.push("family: " + e.message); }
   }
-  try { await send(notify, teamEmail(show, d, formName, booking), d.email); } catch (e) { errors.push("team: " + e.message); }
+  try { await send(notify, teamEmail(show, d, formName, booking, saved), d.email, show.test); } catch (e) { errors.push("team: " + e.message); }
   if (errors.length) console.error("[registration]", formName, errors.join(" | "));
   return { statusCode: 200, body: JSON.stringify({ sent: !errors.length, errors, booking }) };
 };
