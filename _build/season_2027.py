@@ -33,9 +33,10 @@ SHOWS = [
             ("Feb 3 to 6", "<b>Performances</b> Wednesday to Friday at 7:00pm, Saturday at 2:00 and 7:00pm")]),
  dict(slug="little-shop", title="Little Shop of Horrors", short="Little Shop of Horrors", logo="little-shop",
       program="Signature Series", ages="15 to 18", fee="$395", season="Spring 2027",
-      photo="/img/gallery/hadestown-company", pos="50% 40%", alt="Teen Young Artists performing as a company on the Encore stage", aud="Jan 6 &amp; 7", og="/img/shows/little-shop/og.jpg",
+      photo="/img/shows/little-shop/brick", pos="62% 50%", alt="An illustrated red brick wall with the shadow of a giant plant", aud="Jan 6 to 8", og="/img/shows/little-shop/og.jpg",
+      event_photo="/img/shows/little-shop/brick", brick=True, logo_src="/img/shows/little-shop/logo-cream.webp",
       syn="Seymour works in a failing flower shop on Skid Row until a strange plant makes him famous. The plant wants something in return, and it is not plant food. Sharp, funny and a little bit dark.",
-      start="2027-03-18", end="2027-03-22", perf_label="Mar 18\u201322", reg="/little-shop-registration",
+      start="2027-03-18", end="2027-03-22", perf_label="Mar 18\u201322", reg=None,
       rows=[("Wed, Jan 6", "<b>Vocal auditions,</b> 6:00 to 9:00pm, St. George Academy"),
             ("Thu, Jan 7", "<b>Dance call,</b> 6:00 to 9:00pm, St. George Academy"),
             ("Fri, Jan 8", "<b>Callbacks</b> by invitation, 5:00 to 9:00pm, St. George Academy"),
@@ -49,7 +50,7 @@ SHOWS = [
       photo="/img/aspire/aspire-11", pos="50% 80%", alt="Aspire Performing Co. Young Artists reaching skyward on the Electric Theater stage", aud="Complete",
       og=None,
       syn="Aspire Performing Co.\u2019s spring showcase: a song and dance celebration of the biggest numbers on Broadway, performed by Young Artists ages 5 to 18 as one company.",
-      start="2027-04-23", end="2027-04-24", perf_label="Apr 23 &amp; 24", reg="/aspire-registration", more="/aspire-performing-co",
+      start="2027-04-23", end="2027-04-24", perf_label="Apr 23 &amp; 24", reg=None, closed=True, more="/aspire-performing-co",
       rows=[("Dec 14 &amp; 15", "<b>Auditions</b> at the Electric Theater"),
             ("Thu, Jan 14", "<b>Season launch</b> at 6:00pm, Electric Theater"),
             ("Thursdays", "<b>Weekly rehearsals</b> through April 15, in a 2-hour window between 4:00 and 8:00pm depending on group"),
@@ -134,6 +135,66 @@ SHOWS = [
             ("Nov 29 to Dec 18", "<b>Performances</b> at 7:00pm, with 2:00pm Saturday matinees")]),
 ]
 
+# Camps from the same sheet. Show titles are not set yet ("Show announced soon").
+CAMP_PHOTOS = ["the-big-finish", "the-ensemble-sings", "dancing-partners", "in-the-spotlight", "four-in-costume", "a-big-note", "the-dance-line", "arm-in-arm"]
+def camp(slug, month, season, start, label, rows, i):
+    return dict(slug=slug, title=f"Encore {month} Camp", short=f"{month} Camp", logo=None, camp=True,
+        program="Camp", ages="6 to 11", fee=None, ticket="$10", season=season,
+        photo=f"/img/blog/a-christmas-carol-jr-camp-2026/{CAMP_PHOTOS[i % len(CAMP_PHOTOS)]}", pos="50% 40%",
+        alt="Young Artists performing at an Encore camp", aud="See dates", og=None,
+        syn="One week, one show. Encore camps are for Young Artists ages 6 to 11: audition, rehearse for a week, then take the Electric Theater stage on the final night. The show for this camp will be announced soon.",
+        start=start, end=start, perf_label=label, reg=None, rows=rows)
+CAMPS = [
+ camp("january-camp-2027", "January", "Winter 2027", "2027-01-15", "Jan 15", [
+   ("Fri, Jan 8", "<b>Auditions,</b> 4:00 to 6:00pm, St. George Academy"),
+   ("Sat, Jan 9", "<b>First rehearsal and parent meeting</b> at 9:30am, Electric Theater"),
+   ("Jan 9 to 14", "<b>Rehearsals</b> Saturday 10am to 1pm, Monday to Thursday 6:00 to 8:30pm, at the Electric Theater"),
+   ("Fri, Jan 15", "<b>Dress rehearsal,</b> 2:00 to 5:00pm"),
+   ("Fri, Jan 15", "<b>Performance</b> at 7:00pm, Electric Theater")], 0),
+ camp("march-camp-2027", "March", "Spring 2027", "2027-03-11", "Mar 11", [
+   ("Fri, Mar 5", "<b>Auditions,</b> 4:00 to 6:00pm, Electric Theater"),
+   ("Sat, Mar 6", "<b>First rehearsal and parent meeting</b> at 9:30am, Electric Theater"),
+   ("Mar 6 to 10", "<b>Rehearsals</b> Saturday and Monday to Wednesday, 10am to 1pm, at the Electric Theater"),
+   ("Thu, Mar 11", "<b>Dress rehearsal,</b> 10am to 2pm"),
+   ("Thu, Mar 11", "<b>Performance</b> at 6:00pm, Electric Theater")], 1),
+ camp("april-camp-2027", "April", "Spring 2027", "2027-04-17", "Apr 17", [
+   ("Fri, Apr 9", "<b>Auditions,</b> 4:00 to 6:00pm, Electric Theater"),
+   ("Sat, Apr 10", "<b>First rehearsal and parent meeting,</b> 10:00 to 10:30am, Electric Theater"),
+   ("Apr 12 to 15", "<b>Rehearsals</b> Monday to Thursday, 6:00 to 8:30pm, at the Electric Theater"),
+   ("Fri, Apr 16", "<b>Dress rehearsal,</b> 3:00 to 6:00pm"),
+   ("Sat, Apr 17", "<b>Performance</b> at 2:00pm, Electric Theater")], 2),
+ camp("june-camp-2027", "June", "Summer 2027", "2027-06-10", "Jun 10", [
+   ("Thu, Jun 3", "<b>Auditions,</b> 5:00 to 7:00pm, St. George Academy"),
+   ("Fri, Jun 4", "<b>Parent meeting</b> at 5:30pm, St. George Academy"),
+   ("Jun 4 to 9", "<b>Rehearsals</b> Friday, Saturday and Monday to Wednesday, 10am to 1pm, at St. George Academy"),
+   ("Thu, Jun 10", "<b>Dress rehearsal,</b> 10am to 3pm, Electric Theater"),
+   ("Thu, Jun 10", "<b>Performance</b> at 7:00pm, Electric Theater")], 3),
+ camp("july-camp-2027", "July", "Summer 2027", "2027-07-13", "Jul 13", [
+   ("Tue, Jul 6", "<b>Auditions,</b> 3:00 to 5:00pm, St. George Academy"),
+   ("Wed, Jul 7", "<b>First rehearsal,</b> with the parent meeting at 5:30pm at the end, St. George Academy"),
+   ("Jul 7 to 12", "<b>Rehearsals</b> Wednesday to Friday and Monday, 3:00 to 6:00pm, at St. George Academy"),
+   ("Tue, Jul 13", "<b>Dress rehearsal,</b> 10am to 2pm, Electric Theater"),
+   ("Tue, Jul 13", "<b>Performance</b> at 7:00pm, Electric Theater")], 4),
+ camp("august-camp-2027", "August", "Summer 2027", "2027-08-19", "Aug 19", [
+   ("Thu, Aug 12", "<b>Auditions,</b> 6:00 to 8:00pm, Electric Theater"),
+   ("Fri, Aug 13", "<b>Parent meeting</b> at 5:30pm, Electric Theater"),
+   ("Aug 13 to 18", "<b>Rehearsals</b> Friday and Monday to Wednesday 6:00 to 8:30pm, Saturday 10am to 1pm, at the Electric Theater"),
+   ("Thu, Aug 19", "<b>Dress rehearsal,</b> 4:00 to 6:00pm"),
+   ("Thu, Aug 19", "<b>Performance</b> at 7:30pm, Electric Theater")], 5),
+ camp("october-camp-2027", "October", "Fall 2027", "2027-10-06", "Oct 6", [
+   ("Wed, Sep 29", "<b>Auditions,</b> 6:00 to 8:00pm, Electric Theater"),
+   ("Thu, Sep 30", "<b>Parent meeting</b> at 5:30pm, Electric Theater"),
+   ("Sep 30 to Oct 5", "<b>Rehearsals</b> Thursday to Saturday and Monday to Tuesday, 6:00 to 8:30pm (Saturday 10am to 1pm), at the Electric Theater"),
+   ("Wed, Oct 6", "<b>Dress rehearsal,</b> 4:00 to 6:00pm"),
+   ("Wed, Oct 6", "<b>Performance</b> at 7:30pm, Electric Theater")], 6),
+ camp("november-camp-2027", "November", "Fall 2027", "2027-11-11", "Nov 11", [
+   ("Thu, Nov 4", "<b>Auditions,</b> 6:00 to 8:00pm, Electric Theater"),
+   ("Fri, Nov 5", "<b>Parent meeting</b> at 5:30pm, Electric Theater"),
+   ("Nov 5 to 10", "<b>Rehearsals</b> Friday, Saturday and Monday to Wednesday, 6:00 to 8:30pm (Saturday 10am to 1pm), at the Electric Theater"),
+   ("Thu, Nov 11", "<b>Dress rehearsal,</b> 4:00 to 6:00pm"),
+   ("Thu, Nov 11", "<b>Performance</b> at 7:30pm, Electric Theater")], 7),
+]
+
 def e(s): return html.escape(s, quote=False)
 def ea(s): return html.escape(s, quote=True)
 
@@ -160,6 +221,12 @@ EXTRA_CSS = """
 .event-b .note a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .art-logo{display:flex;align-items:center;justify-content:center;background:#0f0f10;padding:clamp(28px,4vw,56px)}
 .art-logo img{width:100%;height:auto;max-height:340px;object-fit:contain}
+.sec-brick{background:#5c1b18 url(/img/shows/little-shop/brick.jpg) center/cover;color:var(--cream)}
+.sec-brick .state,.sec-brick .about-copy{color:var(--cream)}
+.sec-brick .state em{color:#ffb3bd}
+.sec-brick .kicker{color:#ffd7dc}
+.sec-brick .art-logo{background:transparent!important}
+.sec-brick .art-logo img{filter:drop-shadow(6px 9px 10px rgba(25,6,8,.6))}
 .season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .sz{display:flex;flex-direction:column;background:#0f0f10;color:var(--cream);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .2s}
 .sz:hover{transform:translateY(-4px)}
@@ -169,6 +236,15 @@ EXTRA_CSS = """
 .sz-b small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
 .sz-b b{font:400 28px/1.05 var(--serif);letter-spacing:-.02em}
 .sz-b span{font-size:15px;line-height:1.4;color:var(--mist)}
+.sz-photo{padding:0;position:relative}
+.sz-photo picture,.sz-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+body:has(.season-dark){background:#0b0b0c}
+.season-dark .sec{background:#0b0b0c;color:var(--cream)}
+.season-dark .sec .h2,.season-dark .sec h2{color:var(--cream)}
+.season-dark .sec .lede{color:var(--mist)}
+.season-dark .sec .kicker{color:var(--sky)}
+.season-dark .sz{background:#1a1a1c;outline:1px solid rgba(251,246,242,.08)}
+.season-dark .pbanner .wave path,.season-dark .cta .wave path{fill:#0b0b0c}
 .sz-b em{font-style:normal;font-weight:700;font-size:14px;margin-top:auto;padding-top:8px;color:#fff}
 @media (max-width:980px){.event{grid-template-columns:1fr}.event-ph{min-height:300px}.season-grid{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.ev-rows li{grid-template-columns:1fr;gap:2px}.ev-btns .pill{min-width:0;width:100%}.season-grid,.facts{grid-template-columns:1fr}}
@@ -213,6 +289,8 @@ def show_page(s):
     url = f"https://www.encorepa.org/{s['slug']}"
     title = f"{s['short']} 2027 | Encore Performing Arts"
     desc = f"{s['title']}, {s['program']}, ages {s['ages']}. Performances {html.unescape(s['perf_label']).replace(chr(8211),' to ')}, 2027 at the Electric Theater in St. George, Utah. Audition dates, rehearsals and details."
+    if s.get("camp"):
+        desc = f"{s['title']} for Young Artists ages 6 to 11: auditions, a week of rehearsals and a performance on {html.unescape(s['perf_label'])}, 2027 at the Electric Theater in St. George, Utah."
     og = "https://www.encorepa.org" + (s["og"] or "/og-image.jpg")
     ld = {"@context": "https://schema.org", "@type": "TheaterEvent", "name": s["title"], "description": s["syn"],
           "startDate": s["start"], "endDate": s["end"], "eventStatus": "https://schema.org/EventScheduled",
@@ -229,10 +307,20 @@ def show_page(s):
         btn = '<span class="pill pill-soon" aria-disabled="true">Registration opens soon</span>'
         kick = f"2027 season &middot; {s['program']}"
     tickets_line = "Tickets go on sale closer to opening night."
+    brick_bg = ' style="background:#7a2420 url(/img/shows/little-shop/brick.jpg) 70% 50%/cover"' if s.get("brick") else ""
+    if s["logo"]:
+        lsrc = s.get("logo_src") or f'/img/shows/season-2027/{s["logo"]}.webp'
+        logo_h2 = f'<img class="ev-logo" src="{lsrc}" alt="{ea(s["short"])}" loading="lazy">'
+        about_art = f'<div class="art art-logo"{brick_bg}><img src="{lsrc}" alt="{ea(s["short"])} logo" loading="lazy"></div>'
+    else:
+        logo_h2 = e(s["title"])
+        about_art = '<div class="art">' + pic(s["photo"], s["alt"], ' loading="lazy" decoding="async"') + '</div>'
     facts = [("Performances", s["perf_label"], "2027 &middot; Electric Theater"),
              ("Ages", s["ages"], s["program"]),
              ("Auditions", s["aud"], "Held in December" if s["aud"] == "Complete" else ("Register now" if s["reg"] else "Registration opens soon")),
-             ("Fee", s["fee"], "If cast") if s["fee"] else ("Tickets", "Coming soon", "Sold through ThunderTix")]
+             ("Fee", s["fee"], "If cast") if s["fee"] else ("Tickets", s.get("ticket") or "Coming soon", "Sold through ThunderTix")]
+    if s.get("camp"):
+        facts[2] = ("Auditions", s["rows"][0][0].split(", ")[-1], "Show announced soon")
     facts_html = "".join(f'<div class="fact"><small>{a}</small><b>{b}</b><span>{c}</span></div>' for a, b, c in facts)
     rows = "\n".join(f"          <li><small>{d}</small><span>{t}</span></li>" for d, t in s["rows"])
     banner_btn = btn if reg or s.get("closed") else '<a class="pill" href="#schedule">See the dates</a>'
@@ -259,10 +347,10 @@ def show_page(s):
 <section class="sec" id="schedule" aria-labelledby="sch-h">
   <div class="wrap">
     <div class="event">
-      <div class="event-ph">{pic(s['photo'], '', ' loading="lazy" decoding="async"')}</div>
+      <div class="event-ph">{pic(s.get('event_photo') or s['photo'], '', ' loading="lazy" decoding="async"')}</div>
       <div class="event-b">
         <p class="kicker">{s['season']}</p>
-        <h2 id="sch-h"><img class="ev-logo" src="/img/shows/season-2027/{s['logo']}.webp" alt="{ea(s['short'])}" loading="lazy"></h2>
+        <h2 id="sch-h">{logo_h2}</h2>
         <p>Every audition, rehearsal and curtain call. Performances are at {ET}. {tickets_line}</p>
         <ul class="ev-rows">
 {rows}
@@ -274,7 +362,7 @@ def show_page(s):
   </div>
 </section>
 
-<section class="sec" aria-labelledby="about-h" style="padding-top:0">
+<section class="sec{' sec-brick' if s.get('brick') else ''}" aria-labelledby="about-h"{'' if s.get('brick') else ' style="padding-top:0"'}>
   <div class="wrap about-grid">
     <div>
       <p class="kicker">About the show</p>
@@ -282,15 +370,15 @@ def show_page(s):
       <p class="about-copy">{e(s['syn'])}</p>
       <p class="about-copy">We are looking for Young Artists ages {s['ages']} who are excited to sing, dance, act and bring this story to life. Whether you have performed with us for years or are stepping into the spotlight for the first time, this is a chance to grow your skills, make friends and build something together.</p>
     </div>
-    <div class="art art-logo"><img src="/img/shows/season-2027/{s['logo']}.webp" alt="{ea(s['short'])} logo" loading="lazy"></div>
+    {about_art}
   </div>
 </section>
 
 <section class="cta" aria-labelledby="cta-h">
   <div class="cta-ph">{pic('/img/gallery/a-christmas-carol-fezziwig', '', ' loading="lazy" decoding="async"')}</div>
   <div class="wrap cta-in">
-    <h2 id="cta-h">Nine shows. One season.</h2>
-    <p>See every production in Encore&rsquo;s 2027 season, from winter through Christmas.</p>
+    <h2 id="cta-h">The whole 2027 season</h2>
+    <p>See every Encore production and camp in 2027, from winter through Christmas.</p>
     <div class="cta-btns"><a class="pill" href="/season">See the 2027 season</a><a class="pill pill-light" href="/contact">Ask a question</a></div>
   </div>
   <svg class="wave wave-bot" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L0 48 C 300 24 640 70 980 46 C 1200 30 1340 28 1440 36 L1440 80 Z"/></svg>
@@ -303,19 +391,24 @@ def season_page():
     title = "The 2027 Season | Encore Performing Arts"
     desc = "Encore Performing Arts' 2027 season in St. George, Utah: The Little Mermaid Jr., Little Shop of Horrors, Bright Lights of Broadway, Charlie and the Chocolate Factory, Finding Nemo Jr., The Addams Family, Villains Night, Annie Jr. and A Christmas Carol."
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Encore Performing Arts 2027 season",
-          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://www.encorepa.org/{s['slug']}", "name": s["title"]} for i, s in enumerate(SHOWS)]}
-    cards = "\n".join(
-        f'      <a class="sz" href="/{s["slug"]}"><span class="sz-logo"><img src="/img/shows/season-2027/{s["logo"]}.webp" alt="" loading="lazy"></span>'
-        f'<span class="sz-b"><small>{s["season"]} &middot; {s["program"]}</small><b>{e(s["short"])}</b><span>Ages {s["ages"]} &middot; Performances {s["perf_label"]}</span>'
-        f'<em>{"Registration open" if s["reg"] and not s.get("closed") else "Dates and details"} &rarr;</em></span></a>' for s in SHOWS)
-    main = f"""<main id="main">
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"https://www.encorepa.org/{s['slug']}", "name": s["title"]} for i, s in enumerate(SHOWS + CAMPS)]}
+    def card(s):
+        art = (f'<span class="sz-logo"><img src="/img/shows/season-2027/{s["logo"]}.webp" alt="" loading="lazy"></span>' if s["logo"]
+               else f'<span class="sz-logo sz-photo">{pic(s["photo"], "", ' loading="lazy" decoding="async"')}</span>')
+        sub = f'Ages {s["ages"]} &middot; Performance {s["perf_label"]}' if s.get("camp") else f'Ages {s["ages"]} &middot; Performances {s["perf_label"]}'
+        return (f'      <a class="sz" href="/{s["slug"]}">{art}'
+                f'<span class="sz-b"><small>{s["season"]} &middot; {s["program"]}</small><b>{e(s["short"])}</b><span>{sub}</span>'
+                f'<em>Dates and details &rarr;</em></span></a>')
+    cards = "\n".join(card(s) for s in SHOWS)
+    camp_cards = "\n".join(card(s) for s in CAMPS)
+    main = f"""<main id="main" class="season-dark">
 <section class="pbanner" data-par-host>
   <div class="pb-ph" data-par="0.35" style="--pos:50% 40%">{pic('/img/shows/cc-banner', 'The company of A Christmas Carol on the Electric Theater stage', ' fetchpriority="high" decoding="async"')}</div>
   <div class="wrap pb-in" data-par="0.14" data-par-fade>
     <p class="kicker">Announcing our 2027 season</p>
-    <h1>Nine shows. One stage. Your Young Artist.</h1>
-    <p class="lede">From The Little Mermaid in February to A Christmas Carol in December, here is every Encore production in 2027, with audition dates, rehearsal schedules and performances.</p>
-    <div class="pb-acts"><a class="pill" href="#shows">See the shows</a><a class="pill pill-light" href="/little-shop">Little Shop auditions</a></div>
+    <h1>Nine shows. Eight camps. One stage.</h1>
+    <p class="lede">From The Little Mermaid in February to A Christmas Carol in December, here is every Encore production and camp in 2027, with audition dates, rehearsal schedules and performances.</p>
+    <div class="pb-acts"><a class="pill" href="#shows">See the shows</a><a class="pill pill-light" href="#camps">See the camps</a></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 360 0 760 130 1080 60 C 1240 26 1360 40 1440 52 L1440 120 L0 120 Z"/></svg>
 </section>
@@ -324,10 +417,22 @@ def season_page():
   <div class="wrap">
     <div class="split-head">
       <div><p class="kicker">The 2027 season</p><h2 class="h2" id="shows-h">Every show, <em>all year</em></h2></div>
-      <p class="lede">Tap a show for its audition dates, rehearsal schedule and performances. Registration opens show by show; right now it is open for Little Shop of Horrors.</p>
+      <p class="lede">Tap a show for its audition dates, rehearsal schedule and performances. Registration opens show by show, and we will announce each one here.</p>
     </div>
     <div class="season-grid">
 {cards}
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="camps" aria-labelledby="camps-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="split-head">
+      <div><p class="kicker">Encore camps &middot; Ages 6 to 11</p><h2 class="h2" id="camps-h">One week, <em>one show</em></h2></div>
+      <p class="lede">Eight camps through the year. Young Artists audition, rehearse for a week and perform on the Electric Theater stage on the final night. Each camp&rsquo;s show is announced closer to the date.</p>
+    </div>
+    <div class="season-grid">
+{camp_cards}
     </div>
   </div>
 </section>
@@ -345,7 +450,7 @@ def season_page():
     return head(title, desc, url, "https://www.encorepa.org/og-image.jpg", ld) + NAV + main + FOOT + "\n" + KEEP_SCRIPTS + "\n</body>\n</html>\n"
 
 if __name__ == "__main__":
-    for s in SHOWS:
+    for s in SHOWS + CAMPS:
         (ROOT / f"{s['slug']}.html").write_text(show_page(s))
         print("wrote", s["slug"])
     (ROOT / "season.html").write_text(season_page())

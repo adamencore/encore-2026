@@ -228,6 +228,12 @@
 .event-b .note a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .art-logo{display:flex;align-items:center;justify-content:center;background:#0f0f10;padding:clamp(28px,4vw,56px)}
 .art-logo img{width:100%;height:auto;max-height:340px;object-fit:contain}
+.sec-brick{background:#5c1b18 url(/img/shows/little-shop/brick.jpg) center/cover;color:var(--cream)}
+.sec-brick .state,.sec-brick .about-copy{color:var(--cream)}
+.sec-brick .state em{color:#ffb3bd}
+.sec-brick .kicker{color:#ffd7dc}
+.sec-brick .art-logo{background:transparent!important}
+.sec-brick .art-logo img{filter:drop-shadow(6px 9px 10px rgba(25,6,8,.6))}
 .season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .sz{display:flex;flex-direction:column;background:#0f0f10;color:var(--cream);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .2s}
 .sz:hover{transform:translateY(-4px)}
@@ -237,6 +243,15 @@
 .sz-b small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
 .sz-b b{font:400 28px/1.05 var(--serif);letter-spacing:-.02em}
 .sz-b span{font-size:15px;line-height:1.4;color:var(--mist)}
+.sz-photo{padding:0;position:relative}
+.sz-photo picture,.sz-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+body:has(.season-dark){background:#0b0b0c}
+.season-dark .sec{background:#0b0b0c;color:var(--cream)}
+.season-dark .sec .h2,.season-dark .sec h2{color:var(--cream)}
+.season-dark .sec .lede{color:var(--mist)}
+.season-dark .sec .kicker{color:var(--sky)}
+.season-dark .sz{background:#1a1a1c;outline:1px solid rgba(251,246,242,.08)}
+.season-dark .pbanner .wave path,.season-dark .cta .wave path{fill:#0b0b0c}
 .sz-b em{font-style:normal;font-weight:700;font-size:14px;margin-top:auto;padding-top:8px;color:#fff}
 @media (max-width:980px){.event{grid-template-columns:1fr}.event-ph{min-height:300px}.season-grid{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.ev-rows li{grid-template-columns:1fr;gap:2px}.ev-btns .pill{min-width:0;width:100%}.season-grid,.facts{grid-template-columns:1fr}}
@@ -266,27 +281,27 @@
 
 <main id="main">
 <section class="pbanner" data-par-host>
-  <div class="pb-ph" data-par="0.35" style="--pos:50% 40%"><picture><source type="image/webp" srcset="/img/gallery/hadestown-company.webp"><img src="/img/gallery/hadestown-company.jpg" alt="Teen Young Artists performing as a company on the Encore stage" fetchpriority="high" decoding="async"></picture></div>
+  <div class="pb-ph" data-par="0.35" style="--pos:62% 50%"><picture><source type="image/webp" srcset="/img/shows/little-shop/brick.webp"><img src="/img/shows/little-shop/brick.jpg" alt="An illustrated red brick wall with the shadow of a giant plant" fetchpriority="high" decoding="async"></picture></div>
   <div class="wrap pb-in" data-par="0.14" data-par-fade>
-    <p class="kicker">2027 season &middot; Registration open</p>
+    <p class="kicker">2027 season &middot; Signature Series</p>
     <h1>Little Shop of Horrors</h1>
     <p class="lede">Seymour works in a failing flower shop on Skid Row until a strange plant makes him famous. The plant wants something in return, and it is not plant food. Sharp, funny and a little bit dark.</p>
-    <div class="pb-acts"><a class="pill" href="/little-shop-registration">Register for auditions</a><a class="pill pill-light" href="/season">The 2027 season</a></div>
+    <div class="pb-acts"><a class="pill" href="#schedule">See the dates</a><a class="pill pill-light" href="/season">The 2027 season</a></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 360 0 760 130 1080 60 C 1240 26 1360 40 1440 52 L1440 120 L0 120 Z"/></svg>
 </section>
 
 <section class="facts-wrap" aria-label="At a glance">
-  <div class="wrap"><div class="facts"><div class="fact"><small>Performances</small><b>Mar 18–22</b><span>2027 &middot; Electric Theater</span></div><div class="fact"><small>Ages</small><b>15 to 18</b><span>Signature Series</span></div><div class="fact"><small>Auditions</small><b>Jan 6 &amp; 7</b><span>Register now</span></div><div class="fact"><small>Fee</small><b>$395</b><span>If cast</span></div></div></div>
+  <div class="wrap"><div class="facts"><div class="fact"><small>Performances</small><b>Mar 18–22</b><span>2027 &middot; Electric Theater</span></div><div class="fact"><small>Ages</small><b>15 to 18</b><span>Signature Series</span></div><div class="fact"><small>Auditions</small><b>Jan 6 to 8</b><span>Registration opens soon</span></div><div class="fact"><small>Fee</small><b>$395</b><span>If cast</span></div></div></div>
 </section>
 
 <section class="sec" id="schedule" aria-labelledby="sch-h">
   <div class="wrap">
     <div class="event">
-      <div class="event-ph"><picture><source type="image/webp" srcset="/img/gallery/hadestown-company.webp"><img src="/img/gallery/hadestown-company.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="event-ph"><picture><source type="image/webp" srcset="/img/shows/little-shop/brick.webp"><img src="/img/shows/little-shop/brick.jpg" alt="" loading="lazy" decoding="async"></picture></div>
       <div class="event-b">
         <p class="kicker">Spring 2027</p>
-        <h2 id="sch-h"><img class="ev-logo" src="/img/shows/season-2027/little-shop.webp" alt="Little Shop of Horrors" loading="lazy"></h2>
+        <h2 id="sch-h"><img class="ev-logo" src="/img/shows/little-shop/logo-cream.webp" alt="Little Shop of Horrors" loading="lazy"></h2>
         <p>Every audition, rehearsal and curtain call. Performances are at the Electric Theater, 68 E Tabernacle St, St. George. Tickets go on sale closer to opening night.</p>
         <ul class="ev-rows">
           <li><small>Wed, Jan 6</small><span><b>Vocal auditions,</b> 6:00 to 9:00pm, St. George Academy</span></li>
@@ -298,14 +313,14 @@
           <li><small>Wed, Mar 17</small><span><b>Sensory-friendly performance</b> at 5:00pm</span></li>
           <li><small>Mar 18 to 22</small><span><b>Performances</b> Thursday and Friday at 7:00pm, Saturday at 2:00 and 7:00pm, Monday at 7:00pm</span></li>
         </ul>
-        <div class="ev-btns"><a class="pill" href="/little-shop-registration">Register for auditions</a></div>
-        <p class="note">Register first, and your confirmation email will include the link to choose your audition time. Can&rsquo;t attend in person? Write to <a href="mailto:production@encorepa.org">production@encorepa.org</a> about a virtual audition.</p>
+        <div class="ev-btns"><span class="pill pill-soon" aria-disabled="true">Registration opens soon</span></div>
+        
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" aria-labelledby="about-h" style="padding-top:0">
+<section class="sec sec-brick" aria-labelledby="about-h">
   <div class="wrap about-grid">
     <div>
       <p class="kicker">About the show</p>
@@ -313,15 +328,15 @@
       <p class="about-copy">Seymour works in a failing flower shop on Skid Row until a strange plant makes him famous. The plant wants something in return, and it is not plant food. Sharp, funny and a little bit dark.</p>
       <p class="about-copy">We are looking for Young Artists ages 15 to 18 who are excited to sing, dance, act and bring this story to life. Whether you have performed with us for years or are stepping into the spotlight for the first time, this is a chance to grow your skills, make friends and build something together.</p>
     </div>
-    <div class="art art-logo"><img src="/img/shows/season-2027/little-shop.webp" alt="Little Shop of Horrors logo" loading="lazy"></div>
+    <div class="art art-logo" style="background:#7a2420 url(/img/shows/little-shop/brick.jpg) 70% 50%/cover"><img src="/img/shows/little-shop/logo-cream.webp" alt="Little Shop of Horrors logo" loading="lazy"></div>
   </div>
 </section>
 
 <section class="cta" aria-labelledby="cta-h">
   <div class="cta-ph"><picture><source type="image/webp" srcset="/img/gallery/a-christmas-carol-fezziwig.webp"><img src="/img/gallery/a-christmas-carol-fezziwig.jpg" alt="" loading="lazy" decoding="async"></picture></div>
   <div class="wrap cta-in">
-    <h2 id="cta-h">Nine shows. One season.</h2>
-    <p>See every production in Encore&rsquo;s 2027 season, from winter through Christmas.</p>
+    <h2 id="cta-h">The whole 2027 season</h2>
+    <p>See every Encore production and camp in 2027, from winter through Christmas.</p>
     <div class="cta-btns"><a class="pill" href="/season">See the 2027 season</a><a class="pill pill-light" href="/contact">Ask a question</a></div>
   </div>
   <svg class="wave wave-bot" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L0 48 C 300 24 640 70 980 46 C 1200 30 1340 28 1440 36 L1440 80 Z"/></svg>

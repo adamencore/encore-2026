@@ -36,7 +36,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/fonts/mikado.css">
 <link rel="stylesheet" href="/css/e27.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Encore Performing Arts 2027 season", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.encorepa.org/little-mermaid", "name": "Disney’s The Little Mermaid Jr."}, {"@type": "ListItem", "position": 2, "url": "https://www.encorepa.org/little-shop", "name": "Little Shop of Horrors"}, {"@type": "ListItem", "position": 3, "url": "https://www.encorepa.org/bright-lights-of-broadway", "name": "Bright Lights of Broadway"}, {"@type": "ListItem", "position": 4, "url": "https://www.encorepa.org/charlie-and-the-chocolate-factory", "name": "Roald Dahl’s Charlie and the Chocolate Factory"}, {"@type": "ListItem", "position": 5, "url": "https://www.encorepa.org/finding-nemo", "name": "Disney and Pixar’s Finding Nemo Jr."}, {"@type": "ListItem", "position": 6, "url": "https://www.encorepa.org/addams-family", "name": "The Addams Family"}, {"@type": "ListItem", "position": 7, "url": "https://www.encorepa.org/villains-night-2027", "name": "Villains Night"}, {"@type": "ListItem", "position": 8, "url": "https://www.encorepa.org/annie", "name": "Annie Jr."}, {"@type": "ListItem", "position": 9, "url": "https://www.encorepa.org/a-christmas-carol-2027", "name": "A Christmas Carol: A New Musical"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Encore Performing Arts 2027 season", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.encorepa.org/little-mermaid", "name": "Disney’s The Little Mermaid Jr."}, {"@type": "ListItem", "position": 2, "url": "https://www.encorepa.org/little-shop", "name": "Little Shop of Horrors"}, {"@type": "ListItem", "position": 3, "url": "https://www.encorepa.org/bright-lights-of-broadway", "name": "Bright Lights of Broadway"}, {"@type": "ListItem", "position": 4, "url": "https://www.encorepa.org/charlie-and-the-chocolate-factory", "name": "Roald Dahl’s Charlie and the Chocolate Factory"}, {"@type": "ListItem", "position": 5, "url": "https://www.encorepa.org/finding-nemo", "name": "Disney and Pixar’s Finding Nemo Jr."}, {"@type": "ListItem", "position": 6, "url": "https://www.encorepa.org/addams-family", "name": "The Addams Family"}, {"@type": "ListItem", "position": 7, "url": "https://www.encorepa.org/villains-night-2027", "name": "Villains Night"}, {"@type": "ListItem", "position": 8, "url": "https://www.encorepa.org/annie", "name": "Annie Jr."}, {"@type": "ListItem", "position": 9, "url": "https://www.encorepa.org/a-christmas-carol-2027", "name": "A Christmas Carol: A New Musical"}, {"@type": "ListItem", "position": 10, "url": "https://www.encorepa.org/january-camp-2027", "name": "Encore January Camp"}, {"@type": "ListItem", "position": 11, "url": "https://www.encorepa.org/march-camp-2027", "name": "Encore March Camp"}, {"@type": "ListItem", "position": 12, "url": "https://www.encorepa.org/april-camp-2027", "name": "Encore April Camp"}, {"@type": "ListItem", "position": 13, "url": "https://www.encorepa.org/june-camp-2027", "name": "Encore June Camp"}, {"@type": "ListItem", "position": 14, "url": "https://www.encorepa.org/july-camp-2027", "name": "Encore July Camp"}, {"@type": "ListItem", "position": 15, "url": "https://www.encorepa.org/august-camp-2027", "name": "Encore August Camp"}, {"@type": "ListItem", "position": 16, "url": "https://www.encorepa.org/october-camp-2027", "name": "Encore October Camp"}, {"@type": "ListItem", "position": 17, "url": "https://www.encorepa.org/november-camp-2027", "name": "Encore November Camp"}]}</script>
 <style>
 /* Show ticketing pages, 2027 design. Shared styles live in /css/e27.css. */
 .sec{padding:clamp(110px,12.5vw,210px) 0}
@@ -228,6 +228,12 @@
 .event-b .note a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .art-logo{display:flex;align-items:center;justify-content:center;background:#0f0f10;padding:clamp(28px,4vw,56px)}
 .art-logo img{width:100%;height:auto;max-height:340px;object-fit:contain}
+.sec-brick{background:#5c1b18 url(/img/shows/little-shop/brick.jpg) center/cover;color:var(--cream)}
+.sec-brick .state,.sec-brick .about-copy{color:var(--cream)}
+.sec-brick .state em{color:#ffb3bd}
+.sec-brick .kicker{color:#ffd7dc}
+.sec-brick .art-logo{background:transparent!important}
+.sec-brick .art-logo img{filter:drop-shadow(6px 9px 10px rgba(25,6,8,.6))}
 .season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .sz{display:flex;flex-direction:column;background:#0f0f10;color:var(--cream);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .2s}
 .sz:hover{transform:translateY(-4px)}
@@ -237,6 +243,15 @@
 .sz-b small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
 .sz-b b{font:400 28px/1.05 var(--serif);letter-spacing:-.02em}
 .sz-b span{font-size:15px;line-height:1.4;color:var(--mist)}
+.sz-photo{padding:0;position:relative}
+.sz-photo picture,.sz-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+body:has(.season-dark){background:#0b0b0c}
+.season-dark .sec{background:#0b0b0c;color:var(--cream)}
+.season-dark .sec .h2,.season-dark .sec h2{color:var(--cream)}
+.season-dark .sec .lede{color:var(--mist)}
+.season-dark .sec .kicker{color:var(--sky)}
+.season-dark .sz{background:#1a1a1c;outline:1px solid rgba(251,246,242,.08)}
+.season-dark .pbanner .wave path,.season-dark .cta .wave path{fill:#0b0b0c}
 .sz-b em{font-style:normal;font-weight:700;font-size:14px;margin-top:auto;padding-top:8px;color:#fff}
 @media (max-width:980px){.event{grid-template-columns:1fr}.event-ph{min-height:300px}.season-grid{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.ev-rows li{grid-template-columns:1fr;gap:2px}.ev-btns .pill{min-width:0;width:100%}.season-grid,.facts{grid-template-columns:1fr}}
@@ -264,14 +279,14 @@
   </div>
 </div>
 
-<main id="main">
+<main id="main" class="season-dark">
 <section class="pbanner" data-par-host>
   <div class="pb-ph" data-par="0.35" style="--pos:50% 40%"><picture><source type="image/webp" srcset="/img/shows/cc-banner.webp"><img src="/img/shows/cc-banner.jpg" alt="The company of A Christmas Carol on the Electric Theater stage" fetchpriority="high" decoding="async"></picture></div>
   <div class="wrap pb-in" data-par="0.14" data-par-fade>
     <p class="kicker">Announcing our 2027 season</p>
-    <h1>Nine shows. One stage. Your Young Artist.</h1>
-    <p class="lede">From The Little Mermaid in February to A Christmas Carol in December, here is every Encore production in 2027, with audition dates, rehearsal schedules and performances.</p>
-    <div class="pb-acts"><a class="pill" href="#shows">See the shows</a><a class="pill pill-light" href="/little-shop">Little Shop auditions</a></div>
+    <h1>Nine shows. Eight camps. One stage.</h1>
+    <p class="lede">From The Little Mermaid in February to A Christmas Carol in December, here is every Encore production and camp in 2027, with audition dates, rehearsal schedules and performances.</p>
+    <div class="pb-acts"><a class="pill" href="#shows">See the shows</a><a class="pill pill-light" href="#camps">See the camps</a></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 360 0 760 130 1080 60 C 1240 26 1360 40 1440 52 L1440 120 L0 120 Z"/></svg>
 </section>
@@ -280,18 +295,37 @@
   <div class="wrap">
     <div class="split-head">
       <div><p class="kicker">The 2027 season</p><h2 class="h2" id="shows-h">Every show, <em>all year</em></h2></div>
-      <p class="lede">Tap a show for its audition dates, rehearsal schedule and performances. Registration opens show by show; right now it is open for Little Shop of Horrors.</p>
+      <p class="lede">Tap a show for its audition dates, rehearsal schedule and performances. Registration opens show by show, and we will announce each one here.</p>
     </div>
     <div class="season-grid">
       <a class="sz" href="/little-mermaid"><span class="sz-logo"><img src="/img/shows/season-2027/little-mermaid.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Winter 2027 &middot; Junior Series</small><b>The Little Mermaid Jr.</b><span>Ages 6 to 13 &middot; Performances Feb 3–6</span><em>Dates and details &rarr;</em></span></a>
-      <a class="sz" href="/little-shop"><span class="sz-logo"><img src="/img/shows/season-2027/little-shop.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Spring 2027 &middot; Signature Series</small><b>Little Shop of Horrors</b><span>Ages 15 to 18 &middot; Performances Mar 18–22</span><em>Registration open &rarr;</em></span></a>
-      <a class="sz" href="/bright-lights-of-broadway"><span class="sz-logo"><img src="/img/shows/season-2027/bright-lights.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Spring 2027 &middot; Aspire Performing Co.</small><b>Bright Lights of Broadway</b><span>Ages 5 to 18 &middot; Performances Apr 23 &amp; 24</span><em>Registration open &rarr;</em></span></a>
+      <a class="sz" href="/little-shop"><span class="sz-logo"><img src="/img/shows/season-2027/little-shop.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Spring 2027 &middot; Signature Series</small><b>Little Shop of Horrors</b><span>Ages 15 to 18 &middot; Performances Mar 18–22</span><em>Dates and details &rarr;</em></span></a>
+      <a class="sz" href="/bright-lights-of-broadway"><span class="sz-logo"><img src="/img/shows/season-2027/bright-lights.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Spring 2027 &middot; Aspire Performing Co.</small><b>Bright Lights of Broadway</b><span>Ages 5 to 18 &middot; Performances Apr 23 &amp; 24</span><em>Dates and details &rarr;</em></span></a>
       <a class="sz" href="/charlie-and-the-chocolate-factory"><span class="sz-logo"><img src="/img/shows/season-2027/charlie.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Spring 2027 &middot; Emerging Artists</small><b>Charlie and the Chocolate Factory</b><span>Ages 11 to 15 &middot; Performances May 6–8</span><em>Dates and details &rarr;</em></span></a>
       <a class="sz" href="/finding-nemo"><span class="sz-logo"><img src="/img/shows/season-2027/finding-nemo.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Summer 2027 &middot; Emerging Artists</small><b>Finding Nemo Jr.</b><span>Ages 6 to 14 &middot; Performances Jul 17–23</span><em>Dates and details &rarr;</em></span></a>
       <a class="sz" href="/addams-family"><span class="sz-logo"><img src="/img/shows/season-2027/addams-family.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Late summer 2027 &middot; Signature Series</small><b>The Addams Family</b><span>Ages 13 to 18 &middot; Performances Sep 10–18</span><em>Dates and details &rarr;</em></span></a>
       <a class="sz" href="/villains-night-2027"><span class="sz-logo"><img src="/img/shows/season-2027/villains-night.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Fall 2027 &middot; Aspire Performing Co.</small><b>Villains Night</b><span>Ages 5 to 18 &middot; Performances Oct 28 &amp; 29</span><em>Dates and details &rarr;</em></span></a>
       <a class="sz" href="/annie"><span class="sz-logo"><img src="/img/shows/season-2027/annie.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Fall 2027 &middot; Junior Series</small><b>Annie Jr.</b><span>Ages 7 to 13 &middot; Performances Nov 19 &amp; 20</span><em>Dates and details &rarr;</em></span></a>
       <a class="sz" href="/a-christmas-carol-2027"><span class="sz-logo"><img src="/img/shows/season-2027/christmas-carol.webp" alt="" loading="lazy"></span><span class="sz-b"><small>Christmas 2027 &middot; Show with a Pro</small><b>A Christmas Carol</b><span>Ages 7 to 18 &middot; Performances Nov 29–Dec 18</span><em>Dates and details &rarr;</em></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="camps" aria-labelledby="camps-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="split-head">
+      <div><p class="kicker">Encore camps &middot; Ages 6 to 11</p><h2 class="h2" id="camps-h">One week, <em>one show</em></h2></div>
+      <p class="lede">Eight camps through the year. Young Artists audition, rehearse for a week and perform on the Electric Theater stage on the final night. Each camp&rsquo;s show is announced closer to the date.</p>
+    </div>
+    <div class="season-grid">
+      <a class="sz" href="/january-camp-2027"><span class="sz-logo sz-photo"><picture><source type="image/webp" srcset="/img/blog/a-christmas-carol-jr-camp-2026/the-big-finish.webp"><img src="/img/blog/a-christmas-carol-jr-camp-2026/the-big-finish.jpg" alt="" loading="lazy" decoding="async"></picture></span><span class="sz-b"><small>Winter 2027 &middot; Camp</small><b>January Camp</b><span>Ages 6 to 11 &middot; Performance Jan 15</span><em>Dates and details &rarr;</em></span></a>
+      <a class="sz" href="/march-camp-2027"><span class="sz-logo sz-photo"><picture><source type="image/webp" srcset="/img/blog/a-christmas-carol-jr-camp-2026/the-ensemble-sings.webp"><img src="/img/blog/a-christmas-carol-jr-camp-2026/the-ensemble-sings.jpg" alt="" loading="lazy" decoding="async"></picture></span><span class="sz-b"><small>Spring 2027 &middot; Camp</small><b>March Camp</b><span>Ages 6 to 11 &middot; Performance Mar 11</span><em>Dates and details &rarr;</em></span></a>
+      <a class="sz" href="/april-camp-2027"><span class="sz-logo sz-photo"><picture><source type="image/webp" srcset="/img/blog/a-christmas-carol-jr-camp-2026/dancing-partners.webp"><img src="/img/blog/a-christmas-carol-jr-camp-2026/dancing-partners.jpg" alt="" loading="lazy" decoding="async"></picture></span><span class="sz-b"><small>Spring 2027 &middot; Camp</small><b>April Camp</b><span>Ages 6 to 11 &middot; Performance Apr 17</span><em>Dates and details &rarr;</em></span></a>
+      <a class="sz" href="/june-camp-2027"><span class="sz-logo sz-photo"><picture><source type="image/webp" srcset="/img/blog/a-christmas-carol-jr-camp-2026/in-the-spotlight.webp"><img src="/img/blog/a-christmas-carol-jr-camp-2026/in-the-spotlight.jpg" alt="" loading="lazy" decoding="async"></picture></span><span class="sz-b"><small>Summer 2027 &middot; Camp</small><b>June Camp</b><span>Ages 6 to 11 &middot; Performance Jun 10</span><em>Dates and details &rarr;</em></span></a>
+      <a class="sz" href="/july-camp-2027"><span class="sz-logo sz-photo"><picture><source type="image/webp" srcset="/img/blog/a-christmas-carol-jr-camp-2026/four-in-costume.webp"><img src="/img/blog/a-christmas-carol-jr-camp-2026/four-in-costume.jpg" alt="" loading="lazy" decoding="async"></picture></span><span class="sz-b"><small>Summer 2027 &middot; Camp</small><b>July Camp</b><span>Ages 6 to 11 &middot; Performance Jul 13</span><em>Dates and details &rarr;</em></span></a>
+      <a class="sz" href="/august-camp-2027"><span class="sz-logo sz-photo"><picture><source type="image/webp" srcset="/img/blog/a-christmas-carol-jr-camp-2026/a-big-note.webp"><img src="/img/blog/a-christmas-carol-jr-camp-2026/a-big-note.jpg" alt="" loading="lazy" decoding="async"></picture></span><span class="sz-b"><small>Summer 2027 &middot; Camp</small><b>August Camp</b><span>Ages 6 to 11 &middot; Performance Aug 19</span><em>Dates and details &rarr;</em></span></a>
+      <a class="sz" href="/october-camp-2027"><span class="sz-logo sz-photo"><picture><source type="image/webp" srcset="/img/blog/a-christmas-carol-jr-camp-2026/the-dance-line.webp"><img src="/img/blog/a-christmas-carol-jr-camp-2026/the-dance-line.jpg" alt="" loading="lazy" decoding="async"></picture></span><span class="sz-b"><small>Fall 2027 &middot; Camp</small><b>October Camp</b><span>Ages 6 to 11 &middot; Performance Oct 6</span><em>Dates and details &rarr;</em></span></a>
+      <a class="sz" href="/november-camp-2027"><span class="sz-logo sz-photo"><picture><source type="image/webp" srcset="/img/blog/a-christmas-carol-jr-camp-2026/arm-in-arm.webp"><img src="/img/blog/a-christmas-carol-jr-camp-2026/arm-in-arm.jpg" alt="" loading="lazy" decoding="async"></picture></span><span class="sz-b"><small>Fall 2027 &middot; Camp</small><b>November Camp</b><span>Ages 6 to 11 &middot; Performance Nov 11</span><em>Dates and details &rarr;</em></span></a>
     </div>
   </div>
 </section>
