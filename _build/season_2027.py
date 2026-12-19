@@ -231,7 +231,7 @@ EXTRA_CSS = """
 .sz{display:flex;flex-direction:column;background:#0f0f10;color:var(--cream);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .2s}
 .sz:hover{transform:translateY(-4px)}
 .sz-logo{display:flex;align-items:center;justify-content:center;height:190px;padding:22px}
-.sz-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.sz-logo img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:lighten}
 .sz-b{padding:18px 22px 22px;background:var(--slate);flex:1;display:flex;flex-direction:column;gap:6px}
 .sz-b small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
 .sz-b b{font:400 28px/1.05 var(--serif);letter-spacing:-.02em}
