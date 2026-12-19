@@ -322,14 +322,22 @@
         <div class="row"><div><label for="f-first">First name</label><input id="f-first" name="artist_first" type="text" required autocomplete="off"></div>
         <div><label for="f-last">Last name</label><input id="f-last" name="artist_last" type="text" required autocomplete="off"></div></div>
         <div class="row"><div><label for="f-dob">Date of birth</label><input id="f-dob" name="artist_dob" type="date" required></div>
-        <div><label for="f-grade">School and grade <span class="opt">(optional)</span></label><input id="f-grade" name="artist_school" type="text"></div></div>
+        <div><label for="f-gender">Gender <span class="opt">(optional)</span></label><select id="f-gender" name="artist_gender"><option value="">Choose one</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></div></div>
+        <div class="row"><div><label for="f-school">School</label><input id="f-school" name="artist_school" type="text" required list="schoolList" autocomplete="off"><datalist id="schoolList"><option value="Homeschool"><option value="Crimson Cliffs High"><option value="Desert Hills High"><option value="Dixie High"><option value="Pine View High"><option value="Snow Canyon High"><option value="Career Tech High"><option value="George Washington Academy"><option value="Vista School"><option value="Utah Arts Academy"></datalist></div>
+        <div><label for="f-gradelevel">Grade</label><input id="f-gradelevel" name="artist_grade" type="text" required placeholder="For example, 10th"></div></div>
+        <div class="row"><div><label for="f-shirt">T-shirt size</label><select id="f-shirt" name="artist_shirt" required><option value="">Choose a size</option><option>Youth XS</option><option>Youth Small</option><option>Youth Medium</option><option>Youth Large</option><option>Youth XL</option><option>Adult XS</option><option>Adult Small</option><option>Adult Medium</option><option>Adult Large</option><option>Adult XL</option><option>Adult XXL</option></select></div>
+        <div><label for="f-pants">Pant size <span class="opt">(optional)</span></label><input id="f-pants" name="artist_pants" type="text" placeholder="For example, 28x30"></div></div>
         <div class="row"><div><label for="f-aemail">Young Artist email <span class="opt">(optional)</span></label><input id="f-aemail" name="artist_email" type="email"></div>
         <div><label for="f-aphone">Young Artist phone <span class="opt">(optional)</span></label><input id="f-aphone" name="artist_phone" type="tel"></div></div>
       </fieldset>
       <fieldset><legend>Parent or guardian</legend>
-        <div class="row"><div><label for="f-pname">Full name</label><input id="f-pname" name="parent_name" type="text" required autocomplete="name"></div>
-        <div><label for="f-pphone">Phone</label><input id="f-pphone" name="parent_phone" type="tel" required autocomplete="tel"></div></div>
-        <div class="one"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"><p class="help">Your confirmation and audition time link go here.</p></div>
+        <div class="row"><div><label for="f-pfirst">First name</label><input id="f-pfirst" name="parent_first" type="text" required autocomplete="given-name"></div>
+        <div><label for="f-plast">Last name</label><input id="f-plast" name="parent_last" type="text" required autocomplete="family-name"></div></div>
+        <div class="row"><div><label for="f-pphone">Phone</label><input id="f-pphone" name="parent_phone" type="tel" required autocomplete="tel"></div>
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div></div>
+        <p class="help" style="margin-bottom:14px">Your confirmation and audition time link go to this email.</p>
+        <div class="row"><div><label for="f-addr">Home address</label><input id="f-addr" name="address" type="text" required autocomplete="street-address"></div>
+        <div><label for="f-zip">Zip code</label><input id="f-zip" name="zip" type="text" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></div></div>
       </fieldset>
       <fieldset id="slotSet"><legend>Choose your vocal audition time</legend>
         <p class="help" id="slotIntro">Pick one open time. Each time is for one Young Artist. Times fill as families register.</p>

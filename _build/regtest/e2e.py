@@ -4,7 +4,8 @@ B="http://localhost:8811"
 def fill(pg, i, slot_idx):
     pg.goto(B+"/little-shop-registration"); pg.wait_for_selector("input[name=slot_choice]")
     pg.fill("#f-first", f"Test{i}"); pg.fill("#f-last","Artist"); pg.fill("#f-dob","2010-05-0%d"%(i%9+1))
-    pg.fill("#f-pname", f"Parent {i}"); pg.fill("#f-pphone","4355550100"); pg.fill("#f-email", f"family{i}@example.com")
+    pg.select_option("#f-gender","Female"); pg.fill("#f-school","Dixie High"); pg.fill("#f-gradelevel","10th"); pg.select_option("#f-shirt","Adult Small")
+    pg.fill("#f-pfirst", f"Parent{i}"); pg.fill("#f-plast","Test"); pg.fill("#f-addr","1 Main St"); pg.fill("#f-zip","84780"); pg.fill("#f-pphone","4355550100"); pg.fill("#f-email", f"family{i}@example.com")
     pg.set_input_files("#f-head","headshot.jpg"); pg.set_input_files("#f-res","resume.pdf")
     pg.fill("#f-conf","None"); pg.check("input[name=agree_commitment]"); pg.check("input[name=agree_terms]")
     radios=pg.locator("input[name=slot_choice]:not([disabled])"); radios.nth(slot_idx).check(force=True)

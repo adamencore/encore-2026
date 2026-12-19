@@ -122,7 +122,7 @@ export const handler = async (event) => {
     else {
       const store = await regStore();
       const r = await confirm(store, formName, d.hold_id, {
-        name: `${d.artist_first || ""} ${d.artist_last || ""}`.trim(), parent: d.parent_name || "", phone: d.parent_phone || "",
+        name: `${d.artist_first || ""} ${d.artist_last || ""}`.trim(), parent: `${d.parent_first || ""} ${d.parent_last || ""}`.trim() || d.parent_name || "", phone: d.parent_phone || "",
         dob: d.artist_dob || "", email: String(d.email || "").toLowerCase(),
       });
       if (r.ok) {
