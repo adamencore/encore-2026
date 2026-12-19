@@ -1,0 +1,8 @@
+{
+  "name": "encore-2026",
+  "private": true,
+  "description": "encorepa.org. Static site, no build step. Dependencies here are only for Netlify Functions.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

@@ -16,6 +16,30 @@
 # General audition form retired 2026-11-23 (Adam: never use it). Every show gets its own /<slug>-registration page.
 /audition-registration  /auditions  302!
 
+# --- 2027 design launched: old preview URLs go to the live pages ------------
+/a-christmas-carol-tickets-2027   /a-christmas-carol-tickets   301!
+/about-2027   /about   301!
+/asl-interpreted-performances-2027   /asl-interpreted-performances   301!
+/aspire-performing-co-2027   /aspire-performing-co   301!
+/auditions-2027   /auditions   301!
+/camps-2027   /camps   301!
+/classes-2027   /classes   301!
+/contact-2027   /contact   301!
+/core-community-2027   /core-community   301!
+/donate-2027   /donate   301!
+/emerging-artists-2027   /emerging-artists   301!
+/home-2027   /   301!
+/junior-2027   /junior   301!
+/page-to-stage-2027   /page-to-stage   301!
+/past-shows-2027   /past-shows   301!
+/peter-pan-jr-tickets-2027   /peter-pan-jr-tickets   301!
+/programs-2027   /programs   301!
+/senior-2027   /senior   301!
+/sensory-friendly-performances-2027   /sensory-friendly-performances   301!
+/tickets-2027   /tickets   301!
+/blog-2027   /blog   301!
+/blog-2027/*   /blog/:splat   301!
+
 # --- Aspire spring 2027 preview went live 2026-11-20 -------------------------
 /aspire-spring-2027-preview   /aspire-performing-co   301
 
