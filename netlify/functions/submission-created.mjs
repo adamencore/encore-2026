@@ -26,6 +26,10 @@
 */
 
 import SHOWS from "../lib/registration-shows.mjs";
+import { confirm, buildSlots, slotText } from "../lib/registration-core.mjs";
+import { regStore } from "../lib/registration-store.mjs";
+
+const SITE = () => process.env.URL || "https://www.encorepa.org";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -36,10 +40,13 @@ function fileUrl(v) {
   return v.url || "";
 }
 
-function familyEmail(show, d) {
+function familyEmail(show, d, booking) {
   const name = d.artist_first ? esc(d.artist_first) : "your Young Artist";
   const list = (rows) => rows.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("");
-  const step = show.calendly
+  const step = booking && booking.time
+    ? `<p style="font-size:18px"><b>Your vocal audition time: ${esc(booking.time)}</b></p>
+       <p>Need a different time? <a href="${esc(booking.changeUrl)}">Choose another open time here</a>. The link is just for your family, so please don't share it.</p>`
+    : show.calendly
     ? `<p><b>IMPORTANT: Your next step is to sign up for a vocal audition time.</b><br>
        Reserve your spot here: <a href="${esc(show.calendly)}">${esc(show.calendly)}</a><br>
        Spots are first come, first served, so please book today.</p>`
@@ -60,13 +67,15 @@ ${show.virtual ? `<p>${esc(show.virtual)}</p>` : ""}
 <p>We can't wait to see your young artist shine on stage.</p>
 <p>The Encore Team<br>Encore Performing Arts &middot; (435) 414-0049 &middot; <a href="https://www.encorepa.org/${esc(show.slug)}">encorepa.org/${esc(show.slug)}</a></p>
 </div>`;
-  const subject = show.calendly
+  const subject = booking && booking.time
+    ? `You're registered: ${show.show} audition ${booking.time}`
+    : show.calendly
     ? `Action needed: reserve your ${show.show} audition time`
     : `You're registered for ${show.show} auditions`;
   return { subject, html };
 }
 
-function teamEmail(show, d, formName) {
+function teamEmail(show, d, formName, booking) {
   const skip = new Set(["form-name", "bot-field", "ip", "user_agent", "referrer"]);
   const rows = Object.entries(d)
     .filter(([k]) => !skip.has(k))
@@ -78,7 +87,7 @@ function teamEmail(show, d, formName) {
     .join("");
   return {
     subject: `New ${show.show} registration: ${d.artist_first || ""} ${d.artist_last || ""}`.trim(),
-    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px"><p>New registration from the <b>${esc(formName)}</b> form. All submissions are also in Netlify, under Forms.</p><table>${rows}</table></div>`,
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px"><p>New registration from the <b>${esc(formName)}</b> form.${booking && booking.time ? ` Audition time: <b>${esc(booking.time)}</b>.` : booking && booking.problem ? ` <b style="color:#a00">Time slot problem: ${esc(booking.problem)}. Please contact the family.</b>` : ""} All submissions are also in Netlify, under Forms.</p><table>${rows}</table></div>`,
   };
 }
 
@@ -105,16 +114,34 @@ export const handler = async (event) => {
   if (!show) return { statusCode: 200, body: "not a registration form" };
 
   const d = payload.data || {};
+
+  // Confirm the audition time the family picked (held when they pressed Submit).
+  let booking = null;
+  if (show.slots && show.slots.length) {
+    if (!d.hold_id) booking = { problem: "no time was chosen" };
+    else {
+      const store = await regStore();
+      const r = await confirm(store, formName, d.hold_id, {
+        name: `${d.artist_first || ""} ${d.artist_last || ""}`.trim(), parent: d.parent_name || "", phone: d.parent_phone || "",
+        dob: d.artist_dob || "", email: String(d.email || "").toLowerCase(),
+      });
+      if (r.ok) {
+        const slot = buildSlots(show).find((s) => s.id === r.reg.slotId);
+        booking = { time: slotText(slot), changeUrl: `${SITE()}/${show.slug}-registration?change=${r.reg.token}` };
+      } else booking = { problem: r.reason };
+    }
+  }
+
   if (!process.env.RESEND_API_KEY) {
     console.log(`[registration] ${formName}: saved in Netlify Forms; RESEND_API_KEY not set, no emails sent`);
-    return { statusCode: 200, body: "saved, email not configured" };
+    return { statusCode: 200, body: JSON.stringify({ saved: true, email: "not configured", booking }) };
   }
   const notify = process.env.REGISTRATION_NOTIFY || "hello@encorepa.org";
   const errors = [];
   if (d.email) {
-    try { await send(d.email, familyEmail(show, d)); } catch (e) { errors.push("family: " + e.message); }
+    try { await send(d.email, familyEmail(show, d, booking)); } catch (e) { errors.push("family: " + e.message); }
   }
-  try { await send(notify, teamEmail(show, d, formName), d.email); } catch (e) { errors.push("team: " + e.message); }
+  try { await send(notify, teamEmail(show, d, formName, booking), d.email); } catch (e) { errors.push("team: " + e.message); }
   if (errors.length) console.error("[registration]", formName, errors.join(" | "));
-  return { statusCode: 200, body: errors.length ? "saved, email errors" : "sent" };
+  return { statusCode: 200, body: JSON.stringify({ sent: !errors.length, errors, booking }) };
 };

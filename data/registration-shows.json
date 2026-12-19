@@ -6,6 +6,18 @@
     "ages": "15 to 18",
     "fee": "$395",
     "calendly": "",
+    "slots": [
+      {
+        "label": "Vocal audition",
+        "date": "2027-01-06",
+        "dayLabel": "Wednesday, January 6",
+        "start": "18:00",
+        "end": "21:00",
+        "minutes": 5,
+        "capacity": 1,
+        "tz": "-07:00"
+      }
+    ],
     "auditions": [
       [
         "Vocal auditions",

@@ -361,7 +361,10 @@ if __name__ == "__main__":
 REG_SHOWS = {
   "little-shop-2027-registration": dict(
     slug="little-shop", show="Little Shop of Horrors", program="Signature Series", ages="15 to 18", fee="$395",
-    calendly="",  # Calendly link for vocal audition times; the email says it is coming if blank
+    calendly="",  # not used once slots are set: families pick a time on the form
+    # TEST ASSUMPTION (Adam, 2026-12-19): 5-minute vocal slots, one Young Artist each, 6 to 9pm Jan 6.
+    slots=[dict(label="Vocal audition", date="2027-01-06", dayLabel="Wednesday, January 6", start="18:00", end="21:00",
+                minutes=5, capacity=1, tz="-07:00")],
     auditions=[["Vocal auditions", "Wednesday, January 6, 6:00 to 9:00pm"],
                ["Dance call", "Thursday, January 7, 6:00 to 9:00pm"],
                ["Callbacks", "Friday, January 8, 5:00 to 9:00pm, by invitation only"]],
@@ -405,6 +408,14 @@ FORM_CSS = """
 .reg-side b{color:#fff}
 .reg-side p{font-size:15px;line-height:1.5;color:var(--mist);margin:0}
 .reg-side a{color:#fff;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.slot{position:relative}
+.slot input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.slot span{display:block;text-align:center;padding:12px 4px;border-radius:14px;border:2px solid var(--sand);background:var(--cream);font:700 15px var(--sans)}
+.slot input:checked+span{background:var(--teal);border-color:var(--teal);color:var(--cream)}
+.slot input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.slot.full span{opacity:.35;text-decoration:line-through}
+.slot-day{grid-column:1/-1;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:6px 4px 0}
 .reg-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:980px){.reg-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.regform .row{grid-template-columns:1fr}}
@@ -426,7 +437,7 @@ def reg_page(form_name, r):
   <div class="wrap pb-in" data-par="0.14" data-par-fade>
     <p class="kicker">{e(r['program'])} &middot; Ages {r['ages']}</p>
     <h1>Register for {e(r['show'])} auditions</h1>
-    <p class="lede">Fill out the form below. Your confirmation email will have the link to choose your vocal audition time, plus everything to prepare.</p>
+    <p class="lede">Fill out the form below. Choose your vocal audition time as you register. Your confirmation email has your time and everything to prepare.</p>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 360 0 760 130 1080 60 C 1240 26 1360 40 1440 52 L1440 120 L0 120 Z"/></svg>
 </section>
@@ -448,6 +459,11 @@ def reg_page(form_name, r):
         <div class="row"><div><label for="f-pname">Full name</label><input id="f-pname" name="parent_name" type="text" required autocomplete="name"></div>
         <div><label for="f-pphone">Phone</label><input id="f-pphone" name="parent_phone" type="tel" required autocomplete="tel"></div></div>
         <div class="one"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"><p class="help">Your confirmation and audition time link go here.</p></div>
+      </fieldset>
+      <fieldset id="slotSet"><legend>Choose your vocal audition time</legend>
+        <p class="help" id="slotIntro">Pick one open time. Each time is for one Young Artist. Times fill as families register.</p>
+        <div class="slots" id="slotGrid" role="radiogroup" aria-labelledby="slotIntro"><p class="help">Loading open times...</p></div>
+        <input type="hidden" name="audition_time" id="f-time"><input type="hidden" name="hold_id" id="f-hold">
       </fieldset>
       <fieldset><legend>Headshot and resume</legend>
         <div class="row"><div><label for="f-head">Headshot</label><input id="f-head" name="headshot" type="file" accept="image/*" required></div>
@@ -477,19 +493,59 @@ def reg_page(form_name, r):
     script = """<script>
 (function(){
   var f=document.getElementById('regForm'); if(!f) return;
-  var done=/[?&]registered=1/.test(location.search);
-  function thanks(){f.innerHTML='<h2 style="font:400 clamp(30px,3vw,42px)/1.1 var(--serif);margin:0 0 14px">You&rsquo;re registered.</h2><p style="font-size:18px;line-height:1.5;margin:0 0 10px">Thank you! Check your email for your confirmation, the link to choose your vocal audition time, and everything to prepare.</p><p style="font-size:16px;line-height:1.5;margin:0">Nothing in your inbox within an hour? Check your spam folder, then email <a href="mailto:hello@encorepa.org">hello@encorepa.org</a>.</p>';f.scrollIntoView({behavior:'smooth',block:'start'});}
-  if(done){thanks();return;}
+  var FORM=f.getAttribute('name'), API='/api/registration';
+  var q=new URLSearchParams(location.search), grid=document.getElementById('slotGrid'), err=document.getElementById('regErr');
+  function say(t){err.innerHTML=t;err.style.display='block';}
+  function draw(slots,current){
+    var day='',h='';
+    slots.forEach(function(s){
+      if(s.dayLabel!==day){day=s.dayLabel;h+='<p class="slot-day">'+s.label+' &middot; '+s.dayLabel+'</p>';}
+      var full=s.left<1&&s.id!==current;
+      h+='<label class="slot'+(full?' full':'')+'"><input type="radio" name="slot_choice" value="'+s.id+'" data-time="'+s.dayLabel+' at '+s.time+'"'+(full?' disabled':'')+(s.id===current?' checked':'')+'><span>'+s.time+'</span></label>';
+    });
+    grid.innerHTML=h||'<p class="help">All times are full. Email <a href="mailto:hello@encorepa.org">hello@encorepa.org</a> to join the waitlist.</p>';
+  }
+  function load(){return fetch(API+'/slots?form='+encodeURIComponent(FORM)).then(function(r){return r.json();}).then(function(d){draw(d.slots||[]);}).catch(function(){grid.innerHTML='<p class="help">Open times could not load. Please refresh the page.</p>';});}
+  function thanks(time){f.innerHTML='<h2 style="font:400 clamp(30px,3vw,42px)/1.1 var(--serif);margin:0 0 14px">You&rsquo;re registered.</h2>'+(time?'<p style="font-size:20px;margin:0 0 12px"><b>Vocal audition: '+time+'</b></p>':'')+'<p style="font-size:18px;line-height:1.5;margin:0 0 10px">Thank you! A confirmation email is on its way with your time, everything to prepare, and a link to change your time if you need to.</p><p style="font-size:16px;line-height:1.5;margin:0">Nothing in your inbox within an hour? Check your spam folder, then email <a href="mailto:hello@encorepa.org">hello@encorepa.org</a>.</p>';f.scrollIntoView({behavior:'smooth',block:'start'});}
+
+  /* Change-your-time mode, from the link in the confirmation email */
+  if(q.get('change')){
+    var tok=q.get('change');
+    fetch(API+'/me?token='+encodeURIComponent(tok)).then(function(r){return r.json();}).then(function(d){
+      if(!d.ok){f.innerHTML='<p style="font-size:18px">This link is not valid anymore. Email <a href="mailto:hello@encorepa.org">hello@encorepa.org</a> and we will help.</p>';return;}
+      f.innerHTML='<h2 style="font:400 clamp(28px,3vw,40px)/1.1 var(--serif);margin:0 0 10px">Change your audition time</h2><p style="font-size:18px;margin:0 0 6px">'+d.name+' is booked for <b id="curTime">'+d.time+'</b>.</p><p class="help" style="margin:0 0 14px">Pick a new open time below.</p><div class="slots" id="slotGrid2"></div><button type="button" id="chgBtn" style="margin-top:18px">Save new time</button><p class="reg-err" id="chgErr" role="alert"></p>';
+      grid=document.getElementById('slotGrid2');
+      var cur={};cur[d.slotId]=1;
+      draw([{id:d.slotId,dayLabel:d.time.split(' at ')[0],label:'Vocal audition',time:d.time.split(' at ')[1],left:1}].concat(d.open.map(function(o){return {id:o.id,dayLabel:o.dayLabel,label:'Vocal audition',time:o.time,left:1};})).sort(function(a,b){return a.id<b.id?-1:1;}),d.slotId);
+      document.getElementById('chgBtn').onclick=function(){
+        var pick=f.querySelector('input[name=slot_choice]:checked'); if(!pick) return;
+        fetch(API+'/change',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:tok,slotId:pick.value})}).then(function(r){return r.json();}).then(function(x){
+          var e=document.getElementById('chgErr');
+          if(x.ok){document.getElementById('curTime').textContent=x.time;e.style.display='block';e.style.color='inherit';e.textContent='Saved. Your new time is '+x.time+'.';}
+          else{e.style.display='block';e.textContent='That time was just taken. Please pick another.';}
+        });
+      };
+    });
+    return;
+  }
+  if(/[?&]registered=1/.test(location.search)){thanks();return;}
+  load();
+
   f.addEventListener('submit',function(ev){
+    ev.preventDefault(); err.style.display='none';
     var max=4*1024*1024, big=[].some.call(f.querySelectorAll('input[type=file]'),function(i){return i.files[0]&&i.files[0].size>max;});
-    if(big){ev.preventDefault();var er=document.getElementById('regErr');er.textContent='One of your files is over 4 MB. Please choose a smaller file and try again.';er.style.display='block';return;}
-    ev.preventDefault();
-    var b=document.getElementById('regBtn'); b.disabled=true; b.textContent='Sending...';
-    fetch('/',{method:'POST',body:new FormData(f)}).then(function(r){
-      if(!r.ok) throw new Error(r.status);
-      if(window.gtag) gtag('event','audition_registration',{show:f.getAttribute('name')});
-      thanks();
-    }).catch(function(){b.disabled=false;b.textContent='Submit registration';document.getElementById('regErr').style.display='block';});
+    if(big){say('One of your files is over 4 MB. Please choose a smaller file and try again.');return;}
+    var pick=f.querySelector('input[name=slot_choice]:checked');
+    if(!pick){say('Please choose a vocal audition time.');document.getElementById('slotSet').scrollIntoView({behavior:'smooth'});return;}
+    var b=document.getElementById('regBtn'); b.disabled=true; b.textContent='Saving your time...';
+    fetch(API+'/hold',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({form:FORM,slotId:pick.value,email:f.email.value,name:f.artist_first.value+' '+f.artist_last.value})})
+    .then(function(r){return r.json();}).then(function(h){
+      if(!h.ok){b.disabled=false;b.textContent='Submit registration';say(h.reason==='full'?'Sorry, that time was just taken. Please pick another open time.':'Something went wrong saving your time. Please try again.');load();throw 0;}
+      document.getElementById('f-hold').value=h.regId; document.getElementById('f-time').value=pick.getAttribute('data-time');
+      b.textContent='Sending...';
+      var fd=new FormData(f); fd.delete('slot_choice');
+      return fetch('/',{method:'POST',body:fd}).then(function(r){if(!r.ok) throw new Error(r.status); if(window.gtag) gtag('event','audition_registration',{show:FORM}); thanks(pick.getAttribute('data-time'));});
+    }).catch(function(e){if(e===0) return; b.disabled=false;b.textContent='Submit registration';say('Something went wrong sending your registration. Please try again, or email <a href="mailto:hello@encorepa.org">hello@encorepa.org</a> and we will register you.');});
   });
 })();
 </script>"""
