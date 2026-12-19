@@ -34,7 +34,7 @@ SHOWS = [
  dict(slug="little-shop", title="Little Shop of Horrors", short="Little Shop of Horrors", logo="little-shop",
       program="Signature Series", ages="15 to 18", fee="$395", season="Spring 2027",
       photo="/img/shows/little-shop/brick", pos="62% 50%", alt="An illustrated red brick wall with the shadow of a giant plant", aud="Jan 6 to 8", og="/img/shows/little-shop/og.jpg",
-      event_photo="/img/shows/little-shop/brick", brick=True, logo_src="/img/shows/little-shop/logo-cream.webp",
+      event_photo="/img/shows/little-shop/brick", brick=True, theme="brick", logo_src="/img/shows/little-shop/logo-cream.webp",
       syn="Seymour works in a failing flower shop on Skid Row until a strange plant makes him famous. The plant wants something in return, and it is not plant food. Sharp, funny and a little bit dark.",
       start="2027-03-18", end="2027-03-22", perf_label="Mar 18\u201322", reg=None,
       rows=[("Wed, Jan 6", "<b>Vocal auditions,</b> 6:00 to 9:00pm, St. George Academy"),
@@ -59,7 +59,8 @@ SHOWS = [
             ("Apr 23 &amp; 24", "<b>Performances</b> Friday and Saturday at 5:00 and 7:30pm")]),
  dict(slug="charlie-and-the-chocolate-factory", title="Roald Dahl\u2019s Charlie and the Chocolate Factory", short="Charlie and the Chocolate Factory", logo="charlie",
       program="Emerging Artists", ages="11 to 15", fee=None, season="Spring 2027",
-      photo="/img/gallery/matilda-blocks", pos="50% 40%", alt="Young Artists performing on the Encore stage", aud="Feb 20", og=None,
+      photo="/img/shows/charlie/hero", pos="50% 100%", alt="An illustrated factory skyline at dusk under a purple and gold sky", aud="Feb 20", og="/img/shows/charlie/og.jpg",
+      event_photo="/img/shows/charlie/skyline", theme="charlie", logo_src="/img/shows/charlie/logo-cream.webp",
       syn="Charlie Bucket finds the last golden ticket and walks into Willy Wonka\u2019s factory with four other winners. Only one of them is going to understand what the prize really is.",
       start="2027-05-06", end="2027-05-08", perf_label="May 6\u20138", reg=None,
       rows=[("Sat, Feb 20", "<b>Vocal auditions</b> 10am to 2pm and <b>dance call</b> 2:00 to 4:00pm, St. George Academy"),
@@ -227,6 +228,15 @@ EXTRA_CSS = """
 .sec-brick .kicker{color:#ffd7dc}
 .sec-brick .art-logo{background:transparent!important}
 .sec-brick .art-logo img{filter:drop-shadow(6px 9px 10px rgba(25,6,8,.6))}
+.sec-charlie{background:linear-gradient(rgba(38,14,56,.62),rgba(38,14,56,.62)),#4a2466 url(/img/shows/charlie/glow.jpg) center/cover;color:var(--cream)}
+.sec-charlie .state,.sec-charlie .about-copy{color:var(--cream)}
+.sec-charlie .state em{color:#ffd98a}
+.sec-charlie .kicker{color:#ffd98a}
+.pb-charlie .pb-in .kicker{color:#ffd98a}
+.pb-charlie::before{background:linear-gradient(90deg,rgba(22,10,30,.92) 0%,rgba(22,10,30,.82) 38%,rgba(22,10,30,.25) 78%),linear-gradient(180deg,rgba(22,10,30,.45) 0%,rgba(22,10,30,0) 30%)}
+@media (max-width:760px){.pb-charlie::before{background:linear-gradient(180deg,rgba(22,10,30,.5) 0%,rgba(22,10,30,.86) 60%)}}
+.sec-charlie .art-logo{background:transparent!important}
+.sec-charlie .art-logo img{filter:drop-shadow(6px 9px 12px rgba(30,10,45,.55))}
 .season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .sz{display:flex;flex-direction:column;background:#0f0f10;color:var(--cream);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .2s}
 .sz:hover{transform:translateY(-4px)}
@@ -307,7 +317,10 @@ def show_page(s):
         btn = '<span class="pill pill-soon" aria-disabled="true">Registration opens soon</span>'
         kick = f"2027 season &middot; {s['program']}"
     tickets_line = "Tickets go on sale closer to opening night."
-    brick_bg = ' style="background:#7a2420 url(/img/shows/little-shop/brick.jpg) 70% 50%/cover"' if s.get("brick") else ""
+    THEME_BG = {"brick": "#7a2420 url(/img/shows/little-shop/brick.jpg) 70% 50%/cover",
+                "charlie": "#4a2466 url(/img/shows/charlie/glow.jpg) center/cover"}
+    theme = s.get("theme")
+    brick_bg = f' style="background:{THEME_BG[theme]}"' if theme else ""
     if s["logo"]:
         lsrc = s.get("logo_src") or f'/img/shows/season-2027/{s["logo"]}.webp'
         logo_h2 = f'<img class="ev-logo" src="{lsrc}" alt="{ea(s["short"])}" loading="lazy">'
@@ -329,7 +342,7 @@ def show_page(s):
     if reg and not s.get("closed"):
         virtual = '<p class="note">Register first, and your confirmation email will include the link to choose your audition time. Can&rsquo;t attend in person? Write to <a href="mailto:production@encorepa.org">production@encorepa.org</a> about a virtual audition.</p>'
     main = f"""<main id="main">
-<section class="pbanner" data-par-host>
+<section class="pbanner{(' pb-' + theme) if theme else ''}" data-par-host>
   <div class="pb-ph" data-par="0.35" style="--pos:{s['pos']}">{pic(s['photo'], s['alt'], ' fetchpriority="high" decoding="async"')}</div>
   <div class="wrap pb-in" data-par="0.14" data-par-fade>
     <p class="kicker">{kick}</p>
@@ -362,7 +375,7 @@ def show_page(s):
   </div>
 </section>
 
-<section class="sec{' sec-brick' if s.get('brick') else ''}" aria-labelledby="about-h"{'' if s.get('brick') else ' style="padding-top:0"'}>
+<section class="sec{(' sec-' + theme) if theme else ''}" aria-labelledby="about-h"{'' if theme else ' style="padding-top:0"'}>
   <div class="wrap about-grid">
     <div>
       <p class="kicker">About the show</p>
