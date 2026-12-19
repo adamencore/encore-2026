@@ -72,7 +72,8 @@ SHOWS = [
             ("May 6 to 8", "<b>Performances</b> Thursday at 7:00pm, Friday at 5:00 and 7:00pm, Saturday at 2:00 and 7:00pm")]),
  dict(slug="finding-nemo", title="Disney and Pixar\u2019s Finding Nemo Jr.", short="Finding Nemo Jr.", logo="finding-nemo",
       program="Emerging Artists", ages="6 to 14", fee=None, season="Summer 2027",
-      photo="/img/hero/moana", pos="50% 45%", alt="Young Artists in an ocean scene on the Encore stage", aud="May 15", og="/img/shows/finding-nemo/og.jpg",
+      photo="/img/shows/finding-nemo/light-rays", pos="50% 35%", alt="Watercolor rays of light through blue and turquoise water", aud="May 15", og="/img/shows/finding-nemo/og-light-rays.jpg",
+      event_photo="/img/shows/finding-nemo/light-rays", theme="nemo", logo_src="/img/shows/finding-nemo/logo-white.webp",
       syn="Marlin loses Nemo to the open ocean and sets out to find him, with a forgetful blue tang named Dory alongside. Sharks, jellyfish and the long way home.",
       start="2027-07-17", end="2027-07-23", perf_label="Jul 17\u201323", reg=None,
       rows=[("Sat, May 15", "<b>Vocal auditions</b> 10am to 2pm and <b>dance call</b> 2:00 to 4:00pm, St. George Academy"),
@@ -237,6 +238,13 @@ EXTRA_CSS = """
 @media (max-width:760px){.pb-charlie::before{background:linear-gradient(180deg,rgba(22,10,30,.5) 0%,rgba(22,10,30,.86) 60%)}}
 .sec-charlie .art-logo{background:transparent!important}
 .sec-charlie .art-logo img{filter:drop-shadow(6px 9px 12px rgba(30,10,45,.55))}
+.sec-nemo{background:linear-gradient(rgba(6,34,74,.66),rgba(6,34,74,.66)),#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover;color:var(--cream)}
+.sec-nemo .state,.sec-nemo .about-copy{color:var(--cream)}
+.sec-nemo .state em,.sec-nemo .kicker,.pb-nemo .pb-in .kicker{color:#c4f5ec}
+.pb-nemo::before{background:linear-gradient(90deg,rgba(5,30,66,.84) 0%,rgba(5,30,66,.74) 58%,rgba(5,30,66,.1) 94%),linear-gradient(180deg,rgba(5,30,66,.5) 0%,rgba(5,30,66,0) 30%)}
+@media (max-width:980px){.pb-nemo::before{background:linear-gradient(180deg,rgba(5,30,66,.5) 0%,rgba(5,30,66,.72) 45%)}}
+.sec-nemo .art-logo{background:transparent!important}
+.sec-nemo .art-logo img{filter:drop-shadow(0 6px 14px rgba(5,30,66,.5))}
 .season-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .sz{display:flex;flex-direction:column;background:#0f0f10;color:var(--cream);border-radius:24px;overflow:hidden;text-decoration:none;transition:transform .2s}
 .sz:hover{transform:translateY(-4px)}
@@ -318,7 +326,8 @@ def show_page(s):
         kick = f"2027 season &middot; {s['program']}"
     tickets_line = "Tickets go on sale closer to opening night."
     THEME_BG = {"brick": "#7a2420 url(/img/shows/little-shop/wall.jpg) 70% 50%/cover",
-                "charlie": "#4a2466 url(/img/shows/charlie/glow.jpg) center/cover"}
+                "charlie": "#4a2466 url(/img/shows/charlie/glow.jpg) center/cover",
+                "nemo": "#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover"}
     theme = s.get("theme")
     brick_bg = f' style="background:{THEME_BG[theme]}"' if theme else ""
     if s["logo"]:
