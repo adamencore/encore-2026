@@ -1,0 +1,120 @@
+/*
+  netlify/functions/submission-created.mjs
+
+  Netlify runs this automatically after every verified Netlify Forms submission
+  (the function name "submission-created" is what subscribes it to that event).
+
+  For audition registration forms listed in netlify/lib/registration-shows.mjs it:
+    1. emails the family a confirmation (show recap, when and where, what to
+       prepare, the audition time link, the "if cast" commitment), following
+       claude/elfsight-registration-email-template.md in the project
+    2. emails the team a copy with every answer and links to the uploaded files
+
+  Every other form (sensory list, ASL list) is ignored here.
+
+  Environment variables (Netlify > Site configuration > Environment variables):
+    RESEND_API_KEY        Resend API key. Required to send; without it the
+                          submission is still saved in Netlify Forms and this
+                          function only logs.
+    REGISTRATION_FROM     optional, default "Encore Performing Arts <hello@encorepa.org>".
+                          The domain must be verified in Resend.
+    REGISTRATION_NOTIFY   optional, default "hello@encorepa.org". Team copy.
+
+  Show details live in netlify/lib/registration-shows.mjs, which
+  _build/season_2027.py writes from the source of truth sheet. Edit the sheet
+  data there and re-run the script; never edit the generated file by hand.
+*/
+
+import SHOWS from "../lib/registration-shows.mjs";
+
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function fileUrl(v) {
+  if (!v) return "";
+  if (typeof v === "string") return v;
+  return v.url || "";
+}
+
+function familyEmail(show, d) {
+  const name = d.artist_first ? esc(d.artist_first) : "your Young Artist";
+  const list = (rows) => rows.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("");
+  const step = show.calendly
+    ? `<p><b>IMPORTANT: Your next step is to sign up for a vocal audition time.</b><br>
+       Reserve your spot here: <a href="${esc(show.calendly)}">${esc(show.calendly)}</a><br>
+       Spots are first come, first served, so please book today.</p>`
+    : `<p><b>IMPORTANT: Watch your inbox for your audition time link.</b> We will email it to you shortly, and spots are first come, first served.</p>`;
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#222;max-width:600px">
+<p>Hello,</p>
+<p>Thank you for registering ${name} for <b>${esc(show.show)}</b> auditions with Encore Performing Arts. We received your registration, headshot and resume.</p>
+${step}
+<h3 style="margin:24px 0 6px">Audition details</h3>
+<ul style="padding-left:18px;margin:0">${list(show.auditions)}<li><b>Location:</b> ${esc(show.location)}</li></ul>
+<p>Please arrive 10 minutes before your time to check in.</p>
+<h3 style="margin:24px 0 6px">Come ready</h3>
+<ul style="padding-left:18px;margin:0">${show.prepare.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+${show.virtual ? `<p>${esc(show.virtual)}</p>` : ""}
+<h3 style="margin:24px 0 6px">If cast</h3>
+<ul style="padding-left:18px;margin:0">${list(show.cast)}</ul>
+<p>Need to change your time, or have a question? Just reply to this email and we'll help.</p>
+<p>We can't wait to see your young artist shine on stage.</p>
+<p>The Encore Team<br>Encore Performing Arts &middot; (435) 414-0049 &middot; <a href="https://www.encorepa.org/${esc(show.slug)}">encorepa.org/${esc(show.slug)}</a></p>
+</div>`;
+  const subject = show.calendly
+    ? `Action needed: reserve your ${show.show} audition time`
+    : `You're registered for ${show.show} auditions`;
+  return { subject, html };
+}
+
+function teamEmail(show, d, formName) {
+  const skip = new Set(["form-name", "bot-field", "ip", "user_agent", "referrer"]);
+  const rows = Object.entries(d)
+    .filter(([k]) => !skip.has(k))
+    .map(([k, v]) => {
+      const url = fileUrl(v);
+      const val = url && /^https?:/.test(url) ? `<a href="${esc(url)}">open file</a>` : esc(typeof v === "object" ? JSON.stringify(v) : v);
+      return `<tr><td style="padding:4px 10px 4px 0;vertical-align:top"><b>${esc(k)}</b></td><td style="padding:4px 0">${val}</td></tr>`;
+    })
+    .join("");
+  return {
+    subject: `New ${show.show} registration: ${d.artist_first || ""} ${d.artist_last || ""}`.trim(),
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px"><p>New registration from the <b>${esc(formName)}</b> form. All submissions are also in Netlify, under Forms.</p><table>${rows}</table></div>`,
+  };
+}
+
+async function send(to, { subject, html }, replyTo) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.REGISTRATION_FROM || "Encore Performing Arts <hello@encorepa.org>";
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+    body: JSON.stringify({ from, to: [to], subject, html, reply_to: replyTo || "hello@encorepa.org" }),
+  });
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+}
+
+export const handler = async (event) => {
+  let payload;
+  try {
+    payload = JSON.parse(event.body).payload;
+  } catch {
+    return { statusCode: 400, body: "bad payload" };
+  }
+  const formName = payload.form_name || payload.data?.["form-name"];
+  const show = SHOWS[formName];
+  if (!show) return { statusCode: 200, body: "not a registration form" };
+
+  const d = payload.data || {};
+  if (!process.env.RESEND_API_KEY) {
+    console.log(`[registration] ${formName}: saved in Netlify Forms; RESEND_API_KEY not set, no emails sent`);
+    return { statusCode: 200, body: "saved, email not configured" };
+  }
+  const notify = process.env.REGISTRATION_NOTIFY || "hello@encorepa.org";
+  const errors = [];
+  if (d.email) {
+    try { await send(d.email, familyEmail(show, d)); } catch (e) { errors.push("family: " + e.message); }
+  }
+  try { await send(notify, teamEmail(show, d, formName), d.email); } catch (e) { errors.push("team: " + e.message); }
+  if (errors.length) console.error("[registration]", formName, errors.join(" | "));
+  return { statusCode: 200, body: errors.length ? "saved, email errors" : "sent" };
+};
