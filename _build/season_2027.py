@@ -471,9 +471,35 @@ def season_page():
 </main>"""
     return head(title, desc, url, "https://www.encorepa.org/og-image.jpg", ld) + NAV + main + FOOT + "\n" + KEEP_SCRIPTS + "\n</body>\n</html>\n"
 
+# Show brand colours: each show page restyles the site's own elements (nav links,
+# buttons, kickers, fact labels, the schedule card, footer) in the show's palette,
+# the way the old show pages did with --show-deep/--show-tint.
+# teal: text on cream and the fill behind cream text; teal-d: hover and labels;
+# sky: light accent on dark; slate: the dark cards. All pairs checked at AA (4.5+).
+PALETTES = {
+    "little-mermaid":                    ("#2a7178", "#1f585e", "#8fd8d6", "#08201f"),
+    "little-shop":                       ("#a4302a", "#7a2420", "#f4a7a0", "#1d0b0c"),
+    "bright-lights-of-broadway":         ("#8a5a12", "#6a440c", "#f3c35c", "#17120a"),
+    "charlie-and-the-chocolate-factory": ("#7a2e86", "#5a1f63", "#ffd98a", "#1e1029"),
+    "finding-nemo":                      ("#1765a8", "#0f4c80", "#c4f5ec", "#061c2c"),
+    "addams-family":                     ("#5b4a78", "#43355c", "#c9bde3", "#15111c"),
+    "villains-night-2027":               ("#6b47b8", "#51338f", "#c3a6ff", "#140d22"),
+    "annie":                             ("#b3261e", "#8a1c16", "#ffb067", "#1f0b08"),
+    "a-christmas-carol-2027":            ("#1f5560", "#163f47", "#f0dcc2", "#0b1c21"),
+}
+
+def with_palette(slug, html_doc):
+    if slug not in PALETTES:
+        return html_doc
+    t, d, sk, sl = PALETTES[slug]
+    css = (f'<style id="show-palette">:root{{--teal:{t};--teal-d:{d};--sky:{sk};--slate:{sl}}}'
+           '.art-logo{background:var(--slate)}'
+           'img[src*="/season-2027/"]{mix-blend-mode:lighten}</style>\n')   # logo files carry a black box
+    return html_doc.replace("</head>", css + "</head>", 1)
+
 if __name__ == "__main__":
     for s in SHOWS + CAMPS:
-        (ROOT / f"{s['slug']}.html").write_text(show_page(s))
+        (ROOT / f"{s['slug']}.html").write_text(with_palette(s["slug"], show_page(s)))
         print("wrote", s["slug"])
     (ROOT / "season.html").write_text(season_page())
     print("wrote season")
