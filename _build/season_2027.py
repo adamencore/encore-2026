@@ -143,6 +143,26 @@ SHOWS = [
 
 # Camps from the same sheet. Show titles are not set yet ("Show announced soon").
 CAMP_PHOTOS = ["the-big-finish", "the-ensemble-sings", "dancing-partners", "in-the-spotlight", "four-in-costume", "a-big-note", "the-dance-line", "arm-in-arm"]
+
+# Adam 2026-12-19: each schedule row leads with what it is (gold caps), then the date and details.
+def sched_row(d, t):
+    import re as _re
+    m = _re.match(r'<b>Vocal auditions</b> (.+?) and <b>dance call</b> (.+?), (.+)$', t)
+    if m:
+        title, rest = "Vocal auditions and dance call", f"Vocals {m.group(1)}, dance {m.group(2)}, {m.group(3)}"
+    else:
+        m = _re.match(r'<b>(.+?)</b>\s*(.*)$', t, _re.S)
+        if not m:
+            return f'<small>{d}</small><span>{t}</span>'
+        title, rest = m.group(1).rstrip(' ,.:'), m.group(2).strip()
+        rest = _re.sub(r'^[,.:]\s*', '', rest)
+        rest = _re.sub(r'^are\s+', '', rest)
+        rest = _re.sub(r'^at (?=\d)', '', rest)
+        if rest[:1].islower():
+            rest = rest[0].upper() + rest[1:]
+    det = f'<b>{d}</b>' + (f' <i aria-hidden="true">&middot;</i> {rest}' if rest else '')
+    return f'<small>{title}</small><span>{det}</span>'
+
 def camp(slug, month, season, start, label, rows, i):
     return dict(slug=slug, title=f"Encore {month} Camp", short=f"{month} Camp", logo=None, camp=True,
         program="Camp", ages="6 to 11", fee=None, ticket="$10", season=season,
@@ -220,9 +240,11 @@ EXTRA_CSS = """
 .event-ph .ev-ph-logo{position:absolute;inset:auto;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);width:min(78%,440px);height:auto;max-height:72%;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
 .event-b .ev-season{font-size:clamp(34px,3.2vw,46px);line-height:1;letter-spacing:-.02em;color:var(--cream);margin:0}
 .ev-rows{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:10px}
-.ev-rows li{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(251,246,242,.16);font-size:16px;line-height:1.4}
+.ev-rows li{display:grid;grid-template-columns:1fr;gap:4px;padding:14px 0;border-top:1px solid rgba(251,246,242,.16);font-size:16px;line-height:1.45}
 .ev-rows small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);padding-top:3px}
 .ev-rows b{font-weight:700;color:#fff}
+.ev-rows span{color:var(--mist)}
+.ev-rows i{font-style:normal;margin:0 4px;opacity:.7}
 .ev-btns{display:flex;flex-wrap:wrap;gap:12px}
 .ev-btns .pill{min-width:220px}
 .pill-soon{background:transparent;border:2px dashed rgba(251,246,242,.5);color:var(--cream);cursor:default}
@@ -284,7 +306,7 @@ body:has(.season-dark){background:#0b0b0c}
 .season-dark .pbanner .wave path,.season-dark .cta .wave path{fill:#0b0b0c}
 .sz-b em{font-style:normal;font-weight:700;font-size:14px;margin-top:auto;padding-top:8px;color:#fff}
 @media (max-width:980px){.event{grid-template-columns:1fr}.event-ph{min-height:300px}.season-grid{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.ev-rows li{grid-template-columns:1fr;gap:2px}.ev-btns .pill{min-width:0;width:100%}.season-grid,.facts{grid-template-columns:1fr}}
+@media (max-width:560px){.ev-btns .pill{min-width:0;width:100%}.season-grid,.facts{grid-template-columns:1fr}}
 """
 
 head_end = SHELL.index("</head>")
@@ -374,7 +396,7 @@ def show_page(s):
     if s.get("camp"):
         facts[2] = ("Auditions", s["rows"][0][0].split(", ")[-1], "Show announced soon")
     facts_html = "".join(f'<div class="fact"><small>{a}</small><b>{b}</b><span>{c}</span></div>' for a, b, c in facts)
-    rows = "\n".join(f"          <li><small>{d}</small><span>{t}</span></li>" for d, t in s["rows"])
+    rows = "\n".join(f"          <li>{sched_row(d, t)}</li>" for d, t in s["rows"])
     banner_btn = btn if reg or s.get("closed") else '<a class="pill" href="#schedule">See the dates</a>'
     more = f'<p class="note">Learn more about <a href="{s["more"]}">Aspire Performing Co.</a></p>' if s.get("more") else ""
     virtual = ""
