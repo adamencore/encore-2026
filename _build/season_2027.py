@@ -563,3 +563,7 @@ if __name__ == "__main__":
         print("wrote", s["slug"])
     (ROOT / "season.html").write_text(season_page())
     print("wrote season")
+    # Adam 2026-12-19: photos always center on faces
+    import subprocess, sys as _sys
+    subprocess.run([_sys.executable, str(ROOT / "_build/face_focus.py")]
+                   + [f"{s['slug']}.html" for s in SHOWS + CAMPS] + ["season.html"], cwd=ROOT)

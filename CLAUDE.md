@@ -304,6 +304,15 @@ No em dashes and no emojis anywhere in page copy. Use commas, colons or a
 second sentence. Most pages comply; `sensory-friendly-performances.html`
 still has about 26 em dashes in its body copy.
 
+**Photos always center on faces** (Adam, 2026-12-19). Run
+`python3 _build/face_focus.py` after adding or changing any page with photos
+(or pass just the pages you touched). It finds faces with OpenCV YuNet and
+writes `object-position` on each `<img>` (or `--pos` on a `.pb-ph` banner),
+marked `data-focus="auto"` so reruns refresh it. A hand-set object-position
+without that marker is left alone. `season_2027.py` runs it on its own output.
+It cannot reach images inserted by JavaScript from catalogue arrays; set
+those by hand if a face is cut off.
+
 Images get EXIF stripped, including GPS, before they go in. When replacing
 an image, give it a new filename so caches break.
 
