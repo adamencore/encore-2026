@@ -216,6 +216,9 @@ EXTRA_CSS = """
 .event-b h2{margin:6px 0 0}
 .event-b > p{font-size:19px;line-height:1.5;font-weight:400;margin:18px 0 22px;color:var(--mist)}
 .ev-logo{display:block;width:min(100%,380px);height:auto;max-height:200px;object-fit:contain;object-position:left center}
+.event-ph.has-logo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.42) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 80%)}
+.event-ph .ev-ph-logo{position:absolute;inset:auto;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);width:min(78%,440px);height:auto;max-height:72%;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
+.event-b .ev-season{font-size:clamp(34px,3.2vw,46px);line-height:1;letter-spacing:-.02em;color:var(--cream);margin:0}
 .ev-rows{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:10px}
 .ev-rows li{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(251,246,242,.16);font-size:16px;line-height:1.4}
 .ev-rows small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);padding-top:3px}
@@ -355,9 +358,14 @@ def show_page(s):
     if s["logo"]:
         lsrc = s.get("logo_src") or f'/img/shows/season-2027/{s["logo"]}.webp'
         logo_h2 = f'<img class="ev-logo" src="{lsrc}" alt="{ea(s["short"])}" loading="lazy">'
+        # Adam 2026-12-19: the logo sits inside the schedule graphic, the text side opens with the season
+        ph_logo = f'<img class="ev-ph-logo" src="{lsrc}" alt="{ea(s["short"])} logo" loading="lazy">'
+        sched_head = f'<h2 id="sch-h" class="ev-season">{e(s["season"])}</h2>'
         about_art = f'<div class="art art-logo"{brick_bg}><img src="{lsrc}" alt="{ea(s["short"])} logo" loading="lazy"></div>'
     else:
         logo_h2 = e(s["title"])
+        ph_logo = ""
+        sched_head = f'<p class="kicker">{s["season"]}</p>\n        <h2 id="sch-h">{logo_h2}</h2>'
         about_art = '<div class="art">' + pic(s["photo"], s["alt"], ' loading="lazy" decoding="async"') + '</div>'
     facts = [("Performances", s["perf_label"], "2027 &middot; Electric Theater"),
              ("Ages", s["ages"], s["program"]),
@@ -395,10 +403,9 @@ def show_page(s):
 <section class="sec" id="schedule" aria-labelledby="sch-h">
   <div class="wrap">
     <div class="event">
-      <div class="event-ph">{pic(s.get('event_photo') or s['photo'], '', ' loading="lazy" decoding="async"')}</div>
+      <div class="event-ph{' has-logo' if s['logo'] else ''}">{pic(s.get('event_photo') or s['photo'], '', ' loading="lazy" decoding="async"')}{ph_logo}</div>
       <div class="event-b">
-        <p class="kicker">{s['season']}</p>
-        <h2 id="sch-h">{logo_h2}</h2>
+        {sched_head}
         <p>Every audition, rehearsal and curtain call. Performances are at {ET}. {tickets_line}</p>
         <ul class="ev-rows">
 {rows}

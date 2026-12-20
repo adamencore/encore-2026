@@ -217,6 +217,9 @@
 .event-b h2{margin:6px 0 0}
 .event-b > p{font-size:19px;line-height:1.5;font-weight:400;margin:18px 0 22px;color:var(--mist)}
 .ev-logo{display:block;width:min(100%,380px);height:auto;max-height:200px;object-fit:contain;object-position:left center}
+.event-ph.has-logo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.42) 0%,rgba(0,0,0,.12) 60%,rgba(0,0,0,0) 80%)}
+.event-ph .ev-ph-logo{position:absolute;inset:auto;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);width:min(78%,440px);height:auto;max-height:72%;object-fit:contain;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
+.event-b .ev-season{font-size:clamp(34px,3.2vw,46px);line-height:1;letter-spacing:-.02em;color:var(--cream);margin:0}
 .ev-rows{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-direction:column;gap:10px}
 .ev-rows li{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(251,246,242,.16);font-size:16px;line-height:1.4}
 .ev-rows small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);padding-top:3px}
@@ -327,10 +330,9 @@ body:has(.season-dark){background:#0b0b0c}
 <section class="sec" id="schedule" aria-labelledby="sch-h">
   <div class="wrap">
     <div class="event">
-      <div class="event-ph"><picture><source type="image/webp" srcset="/img/shows/finding-nemo/light-rays.webp"><img src="/img/shows/finding-nemo/light-rays.jpg" alt="" loading="lazy" decoding="async"></picture></div>
+      <div class="event-ph has-logo"><picture><source type="image/webp" srcset="/img/shows/finding-nemo/light-rays.webp"><img src="/img/shows/finding-nemo/light-rays.jpg" alt="" loading="lazy" decoding="async"></picture><img class="ev-ph-logo" src="/img/shows/finding-nemo/logo-white.webp" alt="Finding Nemo Jr. logo" loading="lazy"></div>
       <div class="event-b">
-        <p class="kicker">Summer 2027</p>
-        <h2 id="sch-h"><img class="ev-logo" src="/img/shows/finding-nemo/logo-white.webp" alt="Finding Nemo Jr." loading="lazy"></h2>
+        <h2 id="sch-h" class="ev-season">Summer 2027</h2>
         <p>Every audition, rehearsal and curtain call. Performances are at the Electric Theater, 68 E Tabernacle St, St. George. Tickets go on sale closer to opening night.</p>
         <ul class="ev-rows">
           <li><small>Sat, May 15</small><span><b>Vocal auditions</b> 10am to 2pm and <b>dance call</b> 2:00 to 4:00pm, St. George Academy</span></li>
