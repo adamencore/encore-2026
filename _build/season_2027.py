@@ -87,8 +87,8 @@ SHOWS = [
             ("Jul 17 to 23", "<b>Performances</b> at 7:00pm: Saturday, July 17 and Monday to Friday, July 19 to 23")]),
  dict(slug="addams-family", title="The Addams Family", short="The Addams Family", logo="addams-family",
       program="Signature Series", ages="13 to 18", fee=None, season="Late summer 2027",
-      photo="/img/shows/addams-family/wallpaper", pos="50% 45%", alt="Dark green damask wallpaper patterned with skeletons and crossed bones", aud="Jun 26", og="/img/shows/addams-family/og-wallpaper.jpg",
-      event_photo="/img/shows/addams-family/wallpaper-tall", theme="addams",
+      photo="/img/shows/addams-family/wallpaper", pos="50% 45%", alt="Dark green damask wallpaper patterned with skeletons and crossed bones", aud="Jun 26", og="/img/shows/addams-family/og-cream.jpg",
+      event_photo="/img/shows/addams-family/wallpaper-tall", theme="addams", logo_src="/img/shows/addams-family/logo-cream.webp",
       syn="Wednesday brings her boyfriend and his very ordinary parents home to dinner, and asks her family to act normal for one night. It does not go well, which is the point.",
       start="2027-09-10", end="2027-09-18", perf_label="Sep 10\u201318", reg=None,
       rows=[("Sat, Jun 26", "<b>Vocal auditions</b> 10am to 2pm and <b>dance call</b> 2:00 to 4:00pm, St. George Academy"),
@@ -245,6 +245,7 @@ EXTRA_CSS = """
 .sec-addams .state,.sec-addams .about-copy{color:var(--cream)}
 .sec-addams .state em,.sec-addams .kicker,.pb-addams .pb-in .kicker{color:#cdbfe6}
 .sec-addams .art-logo{background:transparent!important}
+.sec-addams .art-logo img{filter:drop-shadow(0 8px 14px rgba(2,14,14,.6))}
 .sec-nemo{background:linear-gradient(rgba(6,34,74,.66),rgba(6,34,74,.66)),#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover;color:var(--cream)}
 .sec-nemo .state,.sec-nemo .about-copy{color:var(--cream)}
 .sec-nemo .state em,.sec-nemo .kicker,.pb-nemo .pb-in .kicker{color:#c4f5ec}
