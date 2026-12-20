@@ -85,7 +85,8 @@ SHOWS = [
             ("Jul 17 to 23", "<b>Performances</b> at 7:00pm: Saturday, July 17 and Monday to Friday, July 19 to 23")]),
  dict(slug="addams-family", title="The Addams Family", short="The Addams Family", logo="addams-family",
       program="Signature Series", ages="13 to 18", fee=None, season="Late summer 2027",
-      photo="/img/gallery/thirteen-the-musical", pos="50% 40%", alt="Teen Young Artists performing on the Encore stage", aud="Jun 26", og="/img/shows/addams-family/og.jpg",
+      photo="/img/shows/addams-family/wallpaper", pos="50% 45%", alt="Dark green damask wallpaper patterned with skeletons and crossed bones", aud="Jun 26", og="/img/shows/addams-family/og-wallpaper.jpg",
+      event_photo="/img/shows/addams-family/wallpaper-tall", theme="addams",
       syn="Wednesday brings her boyfriend and his very ordinary parents home to dinner, and asks her family to act normal for one night. It does not go well, which is the point.",
       start="2027-09-10", end="2027-09-18", perf_label="Sep 10\u201318", reg=None,
       rows=[("Sat, Jun 26", "<b>Vocal auditions</b> 10am to 2pm and <b>dance call</b> 2:00 to 4:00pm, St. George Academy"),
@@ -238,6 +239,10 @@ EXTRA_CSS = """
 @media (max-width:760px){.pb-charlie::before{background:linear-gradient(180deg,rgba(22,10,30,.5) 0%,rgba(22,10,30,.86) 60%)}}
 .sec-charlie .art-logo{background:transparent!important}
 .sec-charlie .art-logo img{filter:drop-shadow(6px 9px 12px rgba(30,10,45,.55))}
+.sec-addams{background:linear-gradient(rgba(4,20,19,.45),rgba(4,20,19,.45)),#0a2a28 url(/img/shows/addams-family/wallpaper.jpg) center/cover;color:var(--cream)}
+.sec-addams .state,.sec-addams .about-copy{color:var(--cream)}
+.sec-addams .state em,.sec-addams .kicker,.pb-addams .pb-in .kicker{color:#cdbfe6}
+.sec-addams .art-logo{background:transparent!important}
 .sec-nemo{background:linear-gradient(rgba(6,34,74,.66),rgba(6,34,74,.66)),#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover;color:var(--cream)}
 .sec-nemo .state,.sec-nemo .about-copy{color:var(--cream)}
 .sec-nemo .state em,.sec-nemo .kicker,.pb-nemo .pb-in .kicker{color:#c4f5ec}
@@ -327,7 +332,8 @@ def show_page(s):
     tickets_line = "Tickets go on sale closer to opening night."
     THEME_BG = {"brick": "#7a2420 url(/img/shows/little-shop/wall.jpg) 70% 50%/cover",
                 "charlie": "#4a2466 url(/img/shows/charlie/glow.jpg) center/cover",
-                "nemo": "#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover"}
+                "nemo": "#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover",
+                "addams": "#0a2a28 url(/img/shows/addams-family/wallpaper.jpg) center/cover"}
     theme = s.get("theme")
     brick_bg = f' style="background:{THEME_BG[theme]}"' if theme else ""
     if s["logo"]:
@@ -482,7 +488,7 @@ PALETTES = {
     "bright-lights-of-broadway":         ("#8a5a12", "#6a440c", "#f3c35c", "#17120a"),
     "charlie-and-the-chocolate-factory": ("#7a2e86", "#5a1f63", "#ffd98a", "#1e1029"),
     "finding-nemo":                      ("#1765a8", "#0f4c80", "#c4f5ec", "#061c2c"),
-    "addams-family":                     ("#5b4a78", "#43355c", "#c9bde3", "#15111c"),
+    "addams-family":                     ("#1d6660", "#144c48", "#cdbfe6", "#071a19"),
     "villains-night-2027":               ("#6b47b8", "#51338f", "#c3a6ff", "#140d22"),
     "annie":                             ("#b3261e", "#8a1c16", "#ffb067", "#1f0b08"),
     "a-christmas-carol-2027":            ("#1f5560", "#163f47", "#f0dcc2", "#0b1c21"),
