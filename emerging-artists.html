@@ -329,8 +329,8 @@ a.pw-in:hover .pw-go svg{transform:translateX(4px)}
 <section class="sec open" id="open" aria-labelledby="open-h">
   <div class="wrap">
     <div class="split-head">
-      <div><p class="kicker">Now casting</p><h2 class="h2" id="open-h">What you can <em>audition for</em></h2></div>
-      <p class="lede">Shows and companies casting ages 12&ndash;14 right now. Cards disappear on their own once auditions close.</p>
+      <div><p class="kicker">This season</p><h2 class="h2" id="open-h">What you can <em>audition for</em></h2></div>
+      <p class="lede">Shows and companies for ages 12&ndash;14 this season. Each card disappears on its own once its date passes.</p>
     </div>
     <div class="off-list" id="offList" data-contact="/contact"></div>
     <p class="off-foot">See every <a href="/auditions">audition</a>, or look at our weekly <a href="/classes">classes</a>.</p>
@@ -434,7 +434,11 @@ a.pw-in:hover .pw-go svg{transform:translateX(4px)}
 /* OFFERINGS: what is open for this program. Each card hides automatically the day after "ends".
    img is relative to /img/ (a .webp and a .jpg with the same name). */
 window.OFFERINGS = [
-  {"title": "Bright Lights of Broadway", "type": "Audition", "when": "Auditions December 14 &amp; 15", "meta": "Aspire Performing Co. &middot; Ages 5 to 18", "ends": "2026-12-15", "link": "/aspire-performing-co", "img": "aspire/aspire-11"}
+  {"title": "Bright Lights of Broadway", "type": "Audition", "when": "Virtual auditions open through January 13", "meta": "Aspire Performing Co. &middot; Ages 5 to 18", "ends": "2027-01-13", "link": "/aspire-performing-co#virtual", "img": "aspire/bright-lights-card"},
+  {"title": "Disney&rsquo;s The Little Mermaid Jr.", "type": "On stage", "when": "Performances February 3 to 6", "meta": "Junior Series &middot; Ages 6 to 13", "ends": "2027-02-06", "link": "/little-mermaid", "img": "shows/little-mermaid/band"},
+  {"title": "Roald Dahl&rsquo;s Charlie and the Chocolate Factory", "type": "Audition", "when": "Auditions February 20", "meta": "Emerging Artists &middot; Ages 11 to 15", "ends": "2027-02-20", "link": "/charlie-and-the-chocolate-factory", "img": "shows/charlie/card"},
+  {"title": "Disney and Pixar&rsquo;s Finding Nemo Jr.", "type": "Audition", "when": "Auditions May 15", "meta": "Emerging Artists &middot; Ages 6 to 14", "ends": "2027-05-15", "link": "/finding-nemo", "img": "shows/finding-nemo/card-light-rays"},
+  {"title": "Annie Jr.", "type": "Audition", "when": "Auditions September 20", "meta": "Junior Series &middot; Ages 7 to 13", "ends": "2027-09-20", "link": "/annie", "img": "shows/annie/card"}
 ];
 </script>
 </main>
@@ -470,13 +474,13 @@ window.OFFERINGS = [
   document.querySelectorAll('[data-after]').forEach(function(el){ el.hidden=live(el.dataset.after); });
   var list=document.getElementById('offList');
   if(list && window.OFFERINGS){
-    var up=OFFERINGS.filter(function(o){ return o.type==='Audition' && live(o.ends); });
+    var up=OFFERINGS.filter(function(o){ return live(o.ends); });
     list.innerHTML=up.map(function(o){
       var perf=o.type==='Performances', ext=/^https?:/.test(o.link);
       return '<article class="off"><div class="off-ph"><picture><source type="image/webp" srcset="/img/'+o.img+'.webp"><img src="/img/'+o.img+'.jpg" alt="" loading="lazy" decoding="async"></picture>'+
         '<span class="off-type'+(perf?' perf':'')+'">'+o.type+'</span></div>'+
         '<div class="off-b"><h3>'+o.title+'</h3><p class="off-when">'+o.when+'</p><p class="off-meta">'+o.meta+'</p>'+
-        '<a class="pill" href="'+o.link+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+(perf?'Get tickets':'Audition details')+'</a></div></article>';
+        '<a class="pill" href="'+o.link+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+(perf?'Get tickets':o.type==='Audition'?'Audition details':'Show details')+'</a></div></article>';
     }).join('');
     if(!up.length){
       list.style.display='block';
