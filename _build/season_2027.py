@@ -51,7 +51,9 @@ SHOWS = [
       og=None,
       syn="Aspire Performing Co.\u2019s spring showcase: a song and dance celebration of the biggest numbers on Broadway, performed by Young Artists ages 5 to 18 as one company.",
       start="2027-04-23", end="2027-04-24", perf_label="Apr 23 &amp; 24", reg=None, closed=True, more="/aspire-performing-co",
-      rows=[("Dec 14 &amp; 15", "<b>Auditions</b> at the Electric Theater"),
+      virtual=dict(reg="/aspire-registration", form="https://forms.gle/EJ3bBuayvxa3Amam9", email="randy@encorepa.org"),
+      rows=[("Open now", "<b>Virtual auditions.</b> Register, fill out the virtual audition form, then email a vocal video and a dance video"),
+            ("Dec 14 &amp; 15", "<b>In-person auditions</b> at the Electric Theater (complete)"),
             ("Thu, Jan 14", "<b>Season launch</b> at 6:00pm, Electric Theater"),
             ("Thursdays", "<b>Weekly rehearsals</b> through April 15, in a 2-hour window between 4:00 and 8:00pm depending on group"),
             ("Apr 19 to 22", "<b>Tech rehearsals,</b> 4:00 to 9:00pm"),
@@ -329,6 +331,10 @@ def show_page(s):
     else:
         btn = '<span class="pill pill-soon" aria-disabled="true">Registration opens soon</span>'
         kick = f"2027 season &middot; {s['program']}"
+    vt = s.get("virtual")
+    if vt:   # in-person auditions done, video auditions still accepted (Adam, 2026-12-19)
+        btn = f'<a class="pill" href="{vt["reg"]}">Register for a virtual audition</a><a class="pill pill-light" href="{vt["form"]}" target="_blank" rel="noopener">Virtual audition form</a>'
+        kick = "2027 season &middot; Virtual auditions open"
     tickets_line = "Tickets go on sale closer to opening night."
     THEME_BG = {"brick": "#7a2420 url(/img/shows/little-shop/wall.jpg) 70% 50%/cover",
                 "charlie": "#4a2466 url(/img/shows/charlie/glow.jpg) center/cover",
@@ -345,7 +351,7 @@ def show_page(s):
         about_art = '<div class="art">' + pic(s["photo"], s["alt"], ' loading="lazy" decoding="async"') + '</div>'
     facts = [("Performances", s["perf_label"], "2027 &middot; Electric Theater"),
              ("Ages", s["ages"], s["program"]),
-             ("Auditions", s["aud"], "Held in December" if s["aud"] == "Complete" else ("Register now" if s["reg"] else "Registration opens soon")),
+             ("Auditions", "By video", "Virtual auditions open") if vt else ("Auditions", s["aud"], "Held in December" if s["aud"] == "Complete" else ("Register now" if s["reg"] else "Registration opens soon")),
              ("Fee", s["fee"], "If cast") if s["fee"] else ("Tickets", s.get("ticket") or "Coming soon", "Sold through ThunderTix")]
     if s.get("camp"):
         facts[2] = ("Auditions", s["rows"][0][0].split(", ")[-1], "Show announced soon")
@@ -354,7 +360,11 @@ def show_page(s):
     banner_btn = btn if reg or s.get("closed") else '<a class="pill" href="#schedule">See the dates</a>'
     more = f'<p class="note">Learn more about <a href="{s["more"]}">Aspire Performing Co.</a></p>' if s.get("more") else ""
     virtual = ""
-    if reg and not s.get("closed"):
+    if vt:
+        virtual = (f'<p class="note" id="virtual">Virtual auditions: <a href="{vt["reg"]}">register first</a>, then fill out the '
+                   f'<a href="{vt["form"]}" target="_blank" rel="noopener">virtual audition form</a> and email a vocal video and a dance video to '
+                   f'<a href="mailto:{vt["email"]}">{vt["email"]}</a>, with your Young Artist&rsquo;s name in the subject line.</p>')
+    elif reg and not s.get("closed"):
         virtual = '<p class="note">Register first, and your confirmation email will include the link to choose your audition time. Can&rsquo;t attend in person? Write to <a href="mailto:production@encorepa.org">production@encorepa.org</a> about a virtual audition.</p>'
     main = f"""<main id="main">
 <section class="pbanner{(' pb-' + theme) if theme else ''}" data-par-host>
