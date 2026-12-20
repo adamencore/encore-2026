@@ -113,7 +113,8 @@ SHOWS = [
             ("Oct 28 &amp; 29", "<b>Performances</b> at 5:00 and 7:30pm")]),
  dict(slug="annie", title="Annie Jr.", short="Annie Jr.", logo="annie",
       program="Junior Series", ages="7 to 13", fee=None, season="Fall 2027",
-      photo="/img/gallery/period-grocers-scene", pos="50% 40%", alt="Young Artists in a period street scene on the Encore stage", aud="Sep 20", og=None,
+      photo="/img/shows/annie/hero", pos="50% 100%", alt="An illustrated New York skyline under a red and orange sunset", aud="Sep 20", og="/img/shows/annie/og.jpg",
+      event_photo="/img/shows/annie/skyline", theme="annie", logo_src="/img/shows/annie/logo.webp",
       syn="Annie is sure her parents are coming back for her. Between Miss Hannigan\u2019s orphanage and Oliver Warbucks\u2019 mansion, she changes the minds of nearly everyone she meets.",
       start="2027-11-19", end="2027-11-20", perf_label="Nov 19 &amp; 20", reg=None,
       rows=[("Mon, Sep 20", "<b>Vocal auditions,</b> 5:00 to 9:00pm, St. George Academy"),
@@ -245,6 +246,13 @@ EXTRA_CSS = """
 .sec-addams .state,.sec-addams .about-copy{color:var(--cream)}
 .sec-addams .state em,.sec-addams .kicker,.pb-addams .pb-in .kicker{color:#cdbfe6}
 .sec-addams .art-logo{background:transparent!important}
+.sec-annie{background:linear-gradient(rgba(64,12,6,.6),rgba(64,12,6,.6)),#b8341a url(/img/shows/annie/sky.jpg) center/cover;color:var(--cream)}
+.sec-annie .state,.sec-annie .about-copy{color:var(--cream)}
+.sec-annie .state em,.sec-annie .kicker,.pb-annie .pb-in .kicker{color:#ffd9a0}
+.sec-annie .art-logo{background:transparent!important}
+.sec-annie .art-logo img{filter:drop-shadow(0 8px 14px rgba(50,8,4,.5))}
+.pb-annie::before{background:linear-gradient(90deg,rgba(40,8,4,.94) 0%,rgba(40,8,4,.9) 50%,rgba(40,8,4,.35) 85%),linear-gradient(180deg,rgba(40,8,4,.45) 0%,rgba(40,8,4,0) 30%)}
+@media (max-width:760px){.pb-annie::before{background:linear-gradient(180deg,rgba(40,8,4,.55) 0%,rgba(40,8,4,.88) 60%)}}
 .sec-addams .art-logo img{filter:drop-shadow(0 8px 14px rgba(2,14,14,.6))}
 .sec-nemo{background:linear-gradient(rgba(6,34,74,.66),rgba(6,34,74,.66)),#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover;color:var(--cream)}
 .sec-nemo .state,.sec-nemo .about-copy{color:var(--cream)}
@@ -340,7 +348,8 @@ def show_page(s):
     THEME_BG = {"brick": "#7a2420 url(/img/shows/little-shop/wall.jpg) 70% 50%/cover",
                 "charlie": "#4a2466 url(/img/shows/charlie/glow.jpg) center/cover",
                 "nemo": "#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover",
-                "addams": "#0a2a28 url(/img/shows/addams-family/wallpaper.jpg) center/cover"}
+                "addams": "#0a2a28 url(/img/shows/addams-family/wallpaper.jpg) center/cover",
+                "annie": "#d8461c url(/img/shows/annie/sky.jpg) center/cover"}
     theme = s.get("theme")
     brick_bg = f' style="background:{THEME_BG[theme]}"' if theme else ""
     if s["logo"]:
