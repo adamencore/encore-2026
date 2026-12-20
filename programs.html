@@ -76,6 +76,17 @@
 .ac li:nth-child(even) a:hover .ac-bar{background:var(--sky)}
 .ac-scale{position:relative;height:22px;margin:0 0 14px 220px}
 .ac-scale span{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:700;color:var(--sky)}
+.ac-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.ac-pick-l{font-weight:700;font-size:16px;margin-right:6px}
+.ac-age{min-width:44px;height:44px;padding:0 12px;border-radius:70px;border:1.5px solid rgba(251,246,242,.35);background:none;color:var(--cream);font:700 15px Mikado,system-ui,sans-serif;cursor:pointer}
+.ac-age[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.ac-count{min-height:1.4em;margin:6px 0 26px;font-size:16px;color:var(--mist)}
+.ac-h{font-family:Mikado,system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin:0 0 14px}
+.ac-h2{margin-top:44px}
+.ac-name small{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--mist);margin-top:2px}
+.ac li.off{display:none}
+.ac-shows .ac-bar{background:#2a6584}
+.ac-shows li:nth-child(even) .ac-bar{background:var(--teal)}
 .ac-note{margin:22px 0 0;font-size:15px;font-weight:400;color:var(--mist)}
 /* CTA */
 .cta{position:relative;color:var(--cream);overflow:hidden;isolation:isolate;background:var(--slate)}
@@ -103,7 +114,7 @@
   .row.flip .row-inset{right:-14px}
   .row-b .pill,.cta-btns .pill{min-width:0;width:100%}
   .ac-scale span:nth-child(even){display:none}
-  .ac-bar{min-width:84px;padding:0 12px}
+  .ac-bar{min-width:max-content;padding:0 12px}
 }
 </style>
 <script type="application/ld+json">
@@ -314,10 +325,16 @@
   <div class="wrap">
     <div class="split-head">
       <div><p class="kicker">At a glance</p><h2 class="h2" id="ages-h">Programs by age</h2></div>
-      <p class="lede">Find your Young Artist&rsquo;s age and see every program that fits.</p>
+      <p class="lede">Pick your Young Artist&rsquo;s age to see every program and 2027 show that fits.</p>
     </div>
-    <div class="ac-scale" aria-hidden="true"><span style="left:0.000%">6</span><span style="left:8.333%">7</span><span style="left:16.667%">8</span><span style="left:25.000%">9</span><span style="left:33.333%">10</span><span style="left:41.667%">11</span><span style="left:50.000%">12</span><span style="left:58.333%">13</span><span style="left:66.667%">14</span><span style="left:75.000%">15</span><span style="left:83.333%">16</span><span style="left:91.667%">17</span><span style="left:100.000%">18</span></div>
-    <ul class="ac"><li><a href="#camps"><span class="ac-name">Musical Theater Camps</span><span class="ac-track"><span class="ac-bar" style="left:0.000%;width:41.667%"><em>Ages 6&ndash;11</em></span></span></a></li><li><a href="#junior"><span class="ac-name">Junior</span><span class="ac-track"><span class="ac-bar" style="left:8.333%;width:50.000%"><em>Ages 7&ndash;13</em></span></span></a></li><li><a href="#emerging"><span class="ac-name">Emerging Artists</span><span class="ac-track"><span class="ac-bar" style="left:50.000%;width:16.667%"><em>Ages 12&ndash;14</em></span></span></a></li><li><a href="#senior"><span class="ac-name">Signature Shows</span><span class="ac-track"><span class="ac-bar" style="left:58.333%;width:41.667%"><em>Ages 13&ndash;18</em></span></span></a></li><li><a href="#aspire"><span class="ac-name">Aspire Performing Co.</span><span class="ac-track"><span class="ac-bar" style="left:0.000%;width:100.000%"><em>Ages 5 to 18</em></span></span></a></li><li><a href="#page"><span class="ac-name">Page to Stage</span><span class="ac-track"><span class="ac-bar" style="left:16.667%;width:83.333%"><em>Ages 8&ndash;18</em></span></span></a></li></ul>
+    <div class="ac-pick" role="group" aria-label="Show programs for an age"><span class="ac-pick-l">My Young Artist is</span><button type="button" class="ac-age" data-age="5" aria-pressed="false">5</button><button type="button" class="ac-age" data-age="6" aria-pressed="false">6</button><button type="button" class="ac-age" data-age="7" aria-pressed="false">7</button><button type="button" class="ac-age" data-age="8" aria-pressed="false">8</button><button type="button" class="ac-age" data-age="9" aria-pressed="false">9</button><button type="button" class="ac-age" data-age="10" aria-pressed="false">10</button><button type="button" class="ac-age" data-age="11" aria-pressed="false">11</button><button type="button" class="ac-age" data-age="12" aria-pressed="false">12</button><button type="button" class="ac-age" data-age="13" aria-pressed="false">13</button><button type="button" class="ac-age" data-age="14" aria-pressed="false">14</button><button type="button" class="ac-age" data-age="15" aria-pressed="false">15</button><button type="button" class="ac-age" data-age="16" aria-pressed="false">16</button><button type="button" class="ac-age" data-age="17" aria-pressed="false">17</button><button type="button" class="ac-age" data-age="18" aria-pressed="false">18</button><button type="button" class="ac-age ac-all" data-age="" aria-pressed="true">All ages</button></div>
+    <p class="ac-count" id="acCount" aria-live="polite"></p>
+    <h3 class="ac-h">Programs</h3>
+    <div class="ac-scale" aria-hidden="true"><span style="left:0.000%">5</span><span style="left:7.692%">6</span><span style="left:15.385%">7</span><span style="left:23.077%">8</span><span style="left:30.769%">9</span><span style="left:38.462%">10</span><span style="left:46.154%">11</span><span style="left:53.846%">12</span><span style="left:61.538%">13</span><span style="left:69.231%">14</span><span style="left:76.923%">15</span><span style="left:84.615%">16</span><span style="left:92.308%">17</span><span style="left:100.000%">18</span></div>
+    <ul class="ac"><li data-min="6" data-max="11"><a href="#camps"><span class="ac-name">Musical Theater Camps</span><span class="ac-track"><span class="ac-bar" style="left:7.692%;width:38.462%"><em>Ages 6&ndash;11</em></span></span></a></li><li data-min="7" data-max="13"><a href="#junior"><span class="ac-name">Junior</span><span class="ac-track"><span class="ac-bar" style="left:15.385%;width:46.154%"><em>Ages 7&ndash;13</em></span></span></a></li><li data-min="12" data-max="14"><a href="#emerging"><span class="ac-name">Emerging Artists</span><span class="ac-track"><span class="ac-bar" style="right:30.769%;width:15.385%"><em>Ages 12&ndash;14</em></span></span></a></li><li data-min="13" data-max="18"><a href="#senior"><span class="ac-name">Signature Shows</span><span class="ac-track"><span class="ac-bar" style="right:0.000%;width:38.462%"><em>Ages 13&ndash;18</em></span></span></a></li><li data-min="5" data-max="18"><a href="#aspire"><span class="ac-name">Aspire Performing Co.</span><span class="ac-track"><span class="ac-bar" style="left:0.000%;width:100.000%"><em>Ages 5&ndash;18</em></span></span></a></li><li data-min="8" data-max="18"><a href="#page"><span class="ac-name">Page to Stage</span><span class="ac-track"><span class="ac-bar" style="left:23.077%;width:76.923%"><em>Ages 8&ndash;18</em></span></span></a></li></ul>
+    <h3 class="ac-h ac-h2">2027 season shows</h3>
+    <div class="ac-scale" aria-hidden="true"><span style="left:0.000%">5</span><span style="left:7.692%">6</span><span style="left:15.385%">7</span><span style="left:23.077%">8</span><span style="left:30.769%">9</span><span style="left:38.462%">10</span><span style="left:46.154%">11</span><span style="left:53.846%">12</span><span style="left:61.538%">13</span><span style="left:69.231%">14</span><span style="left:76.923%">15</span><span style="left:84.615%">16</span><span style="left:92.308%">17</span><span style="left:100.000%">18</span></div>
+    <ul class="ac ac-shows"><li data-min="6" data-max="13"><a href="/little-mermaid"><span class="ac-name">The Little Mermaid Jr.<small>Cast is set &middot; on stage Feb 3 to 6</small></span><span class="ac-track"><span class="ac-bar" style="left:7.692%;width:53.846%"><em>Ages 6 to 13</em></span></span></a></li><li data-min="15" data-max="18"><a href="/little-shop"><span class="ac-name">Little Shop of Horrors<small>Auditions Jan 6 to 8</small></span><span class="ac-track"><span class="ac-bar" style="right:-0.000%;width:23.077%"><em>Ages 15 to 18</em></span></span></a></li><li data-min="5" data-max="18"><a href="/bright-lights-of-broadway"><span class="ac-name">Bright Lights of Broadway<small>Virtual auditions open</small></span><span class="ac-track"><span class="ac-bar" style="left:0.000%;width:100.000%"><em>Ages 5 to 18</em></span></span></a></li><li data-min="11" data-max="15"><a href="/charlie-and-the-chocolate-factory"><span class="ac-name">Charlie and the Chocolate Factory<small>Auditions Feb 20</small></span><span class="ac-track"><span class="ac-bar" style="left:46.154%;width:30.769%"><em>Ages 11 to 15</em></span></span></a></li><li data-min="6" data-max="14"><a href="/finding-nemo"><span class="ac-name">Finding Nemo Jr.<small>Auditions May 15</small></span><span class="ac-track"><span class="ac-bar" style="left:7.692%;width:61.538%"><em>Ages 6 to 14</em></span></span></a></li><li data-min="13" data-max="18"><a href="/addams-family"><span class="ac-name">The Addams Family<small>Auditions Jun 26</small></span><span class="ac-track"><span class="ac-bar" style="right:0.000%;width:38.462%"><em>Ages 13 to 18</em></span></span></a></li><li data-min="5" data-max="18"><a href="/villains-night-2027"><span class="ac-name">Villains Night<small>Auditions Jul 20</small></span><span class="ac-track"><span class="ac-bar" style="left:0.000%;width:100.000%"><em>Ages 5 to 18</em></span></span></a></li><li data-min="7" data-max="13"><a href="/annie"><span class="ac-name">Annie Jr.<small>Auditions Sep 20</small></span><span class="ac-track"><span class="ac-bar" style="left:15.385%;width:46.154%"><em>Ages 7 to 13</em></span></span></a></li><li data-min="7" data-max="18"><a href="/a-christmas-carol-2027"><span class="ac-name">A Christmas Carol<small>Auditions Sep 27</small></span><span class="ac-track"><span class="ac-bar" style="left:15.385%;width:84.615%"><em>Ages 7 to 18</em></span></span></a></li><li data-min="6" data-max="11"><a href="/season#camps"><span class="ac-name">Eight 2027 camps<small>January to November</small></span><span class="ac-track"><span class="ac-bar" style="left:7.692%;width:38.462%"><em>Ages 6 to 11</em></span></span></a></li></ul>
     <p class="ac-note">Ages are a guide. Not sure which fits? We&rsquo;re happy to help you choose.</p>
   </div>
 </section>
@@ -353,6 +370,13 @@
     </div>
   </div>
 </footer>
+<script>
+(function(){var b=document.querySelectorAll('.ac-age'),c=document.getElementById('acCount');if(!b.length)return;
+function pick(v){b.forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.age===v))});
+var n=0,sh=0;document.querySelectorAll('.ac li').forEach(function(li){var on=!v||(+li.dataset.min<=+v&&+v<=+li.dataset.max);li.classList.toggle('off',!on);if(on){if(li.closest('.ac-shows'))sh++;else n++;}});
+c.textContent=v?('At '+v+': '+n+(n==1?' program':' programs')+' and '+sh+(sh==1?' show or camp':' shows and camps')+' this season.'):'';}
+b.forEach(function(x){x.addEventListener('click',function(){pick(x.dataset.age)})});})();
+</script>
 <script src="/js/e27.js" defer></script>
 <script src="/js/ask-encore-2027.js" defer></script>
 
