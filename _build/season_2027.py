@@ -128,7 +128,7 @@ SHOWS = [
  dict(slug="a-christmas-carol-2027", title="A Christmas Carol: A New Musical", short="A Christmas Carol", logo="christmas-carol",
       program="Show with a Pro", ages="7 to 18", fee=None, season="Christmas 2027",
       photo="/img/shows/cc-banner", pos="50% 40%", alt="The company of A Christmas Carol dancing in the snowy London street set", aud="Sep 27",
-      og="/img/shows/a-christmas-carol-og.jpg",
+      og="/img/shows/christmas-carol-2027/og.jpg", theme="carol", event_photo="/img/shows/cc-bg",
       syn="Encore\u2019s own musical adaptation of Dickens, and our yearly Show with a Pro: Young Artists perform alongside professional actors who mentor them through the run. One night, three spirits, and a man given the chance to choose differently.",
       start="2027-11-29", end="2027-12-18", perf_label="Nov 29\u2013Dec 18", reg=None,
       rows=[("Mon, Sep 27", "<b>Vocal auditions,</b> 5:00 to 9:00pm, St. George Academy"),
@@ -276,6 +276,10 @@ EXTRA_CSS = """
 .sec-annie .state em,.sec-annie .kicker,.pb-annie .pb-in .kicker{color:#ffd9a0}
 .sec-annie .art-logo{background:transparent!important}
 .sec-annie .art-logo img{filter:drop-shadow(0 8px 14px rgba(50,8,4,.5))}
+.sec-carol{background:#050505 url(/img/shows/cc-bg.jpg) left bottom/cover;color:var(--cream)}
+.sec-carol .state,.sec-carol .about-copy{color:var(--cream)}
+.sec-carol .state em,.sec-carol .kicker{color:#f0dcc2}
+.sec-carol .art-logo{background:transparent!important}
 .pb-annie::before{background:linear-gradient(90deg,rgba(40,8,4,.94) 0%,rgba(40,8,4,.9) 50%,rgba(40,8,4,.35) 85%),linear-gradient(180deg,rgba(40,8,4,.45) 0%,rgba(40,8,4,0) 30%)}
 @media (max-width:760px){.pb-annie::before{background:linear-gradient(180deg,rgba(40,8,4,.55) 0%,rgba(40,8,4,.88) 60%)}}
 .sec-addams .art-logo img{filter:drop-shadow(0 8px 14px rgba(2,14,14,.6))}
@@ -374,7 +378,8 @@ def show_page(s):
                 "charlie": "#4a2466 url(/img/shows/charlie/glow.jpg) center/cover",
                 "nemo": "#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover",
                 "addams": "#0a2a28 url(/img/shows/addams-family/wallpaper.jpg) center/cover",
-                "annie": "#d8461c url(/img/shows/annie/sky.jpg) center/cover"}
+                "annie": "#d8461c url(/img/shows/annie/sky.jpg) center/cover",
+                "carol": "#050505 url(/img/shows/cc-bg.jpg) left bottom/cover"}
     theme = s.get("theme")
     brick_bg = f' style="background:{THEME_BG[theme]}"' if theme else ""
     if s["logo"]:
