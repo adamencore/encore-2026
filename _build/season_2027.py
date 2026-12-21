@@ -33,8 +33,8 @@ SHOWS = [
             ("Feb 3 to 6", "<b>Performances</b> Wednesday to Friday at 7:00pm, Saturday at 2:00 and 7:00pm")]),
  dict(slug="little-shop", title="Little Shop of Horrors", short="Little Shop of Horrors", logo="little-shop",
       program="Signature Series", ages="15 to 18", fee="$395", season="Spring 2027",
-      photo="/img/shows/little-shop/wall-audrey", pos="62% 50%", alt="An illustrated red brick wall with the shadow of a giant plant", aud="Jan 6 to 8", og="/img/shows/little-shop/og.jpg",
-      event_photo="/img/shows/little-shop/wall-audrey", brick=True, theme="brick", logo_src="/img/shows/little-shop/logo-cream.webp",
+      photo="/img/shows/little-shop/wall-audrey2", pos="62% 50%", alt="An illustrated red brick wall with the shadow of a giant plant", aud="Jan 6 to 8", og="/img/shows/little-shop/og.jpg",
+      event_photo="/img/shows/little-shop/wall-audrey2", brick=True, theme="brick", logo_src="/img/shows/little-shop/logo-cream.webp",
       syn="Seymour works in a failing flower shop on Skid Row until a strange plant makes him famous. The plant wants something in return, and it is not plant food. Sharp, funny and a little bit dark.",
       start="2027-03-18", end="2027-03-22", perf_label="Mar 18\u201322", reg=None,
       rows=[("Wed, Jan 6", "<b>Vocal auditions,</b> 6:00 to 9:00pm, St. George Academy"),
@@ -252,7 +252,7 @@ EXTRA_CSS = """
 .event-b .note a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .art-logo{display:flex;align-items:center;justify-content:center;background:#0f0f10;padding:clamp(28px,4vw,56px)}
 .art-logo img{width:100%;height:auto;max-height:340px;object-fit:contain}
-.sec-brick{background:#5c1b18 url(/img/shows/little-shop/wall-audrey.jpg) center/cover;color:var(--cream)}
+.sec-brick{background:#5c1b18 url(/img/shows/little-shop/wall-audrey2.jpg) center/cover;color:var(--cream)}
 .sec-brick .state,.sec-brick .about-copy{color:var(--cream)}
 .sec-brick .state em{color:#ffb3bd}
 .sec-brick .kicker{color:#ffd7dc}
@@ -374,7 +374,7 @@ def show_page(s):
         btn = f'<a class="pill" href="{vt["reg"]}">Register for a virtual audition</a><a class="pill pill-light" href="{vt["form"]}" target="_blank" rel="noopener">Virtual audition form</a>'
         kick = "2027 season &middot; Virtual auditions open"
     tickets_line = "Tickets go on sale closer to opening night."
-    THEME_BG = {"brick": "#7a2420 url(/img/shows/little-shop/wall-audrey.jpg) 70% 50%/cover",
+    THEME_BG = {"brick": "#7a2420 url(/img/shows/little-shop/wall-audrey2.jpg) 70% 50%/cover",
                 "charlie": "#4a2466 url(/img/shows/charlie/glow.jpg) center/cover",
                 "nemo": "#0d4a82 url(/img/shows/finding-nemo/light-rays.jpg) center/cover",
                 "addams": "#0a2a28 url(/img/shows/addams-family/wallpaper.jpg) center/cover",
