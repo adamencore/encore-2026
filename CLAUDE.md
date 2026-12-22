@@ -150,6 +150,8 @@ changes, change it on all five. It is the audience counterpart to the
 participant code of conduct in section 5 of `terms-and-conditions.html`, so the
 two should keep agreeing.
 
+**Homepage hero slideshow.** `index.html` `#heroPh` holds the slides and `#heroCtl` holds one `.hero-dot` button per slide. Adding a slide means adding a dot and updating every "Show photo N of M" label; on 2026-12-22 seven slides with six dots made the slideshow throw and go blank (cream behind the hero text). `show()` now tolerates a mismatch, but keep the counts equal.
+
 **Announcement bar.** Most pages carry a sticky `.annc` bar with a single
 `.annc-link`. It is per-page, not shared, so changing it means touching
 every page. It had drifted to seven different messages, several months
