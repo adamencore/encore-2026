@@ -152,3 +152,6 @@
 # Do not fork the page per group.
 /sunriver-promo    /christmas-carol-giveaway?group=sunriver    200
 /sunriver          /christmas-carol-giveaway?group=sunriver    200
+
+# Anastasia Page to Stage trip removed (Adam, 2026-12-22)
+/page-to-stage/anastasia   /page-to-stage   302!
