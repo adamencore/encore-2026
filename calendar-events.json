@@ -716,15 +716,6 @@
       "note": null
     },
     {
-      "show": "page-to-stage",
-      "type": "Workshop",
-      "title": "The Outsiders — workshop",
-      "start": "2026-11-11",
-      "end": null,
-      "time": "4:00–6:00 PM",
-      "note": "Page to Stage workshop · Electric Theater · St. George"
-    },
-    {
       "show": "peter-pan-jr",
       "type": "Rehearsal",
       "title": "Tech week",
@@ -732,15 +723,6 @@
       "end": "2026-11-18",
       "time": null,
       "note": null
-    },
-    {
-      "show": "page-to-stage",
-      "type": "Page to Stage",
-      "title": "The Outsiders — live show",
-      "start": "2026-11-14",
-      "end": null,
-      "time": null,
-      "note": "Page to Stage trip to see The Outsiders · venue TBA"
     },
     {
       "show": "peter-pan-jr",
@@ -786,6 +768,24 @@
       "end": "2026-12-19",
       "time": "7:30pm (2pm matinees)",
       "note": null
+    },
+    {
+      "show": "page-to-stage",
+      "type": "Workshop",
+      "title": "The Outsiders: workshop",
+      "start": "2027-01-20",
+      "end": null,
+      "time": "4:00–5:30 PM",
+      "note": "Page to Stage workshop · Electric Theater · St. George"
+    },
+    {
+      "show": "page-to-stage",
+      "type": "Page to Stage",
+      "title": "The Outsiders: live show",
+      "start": "2027-01-22",
+      "end": null,
+      "time": "7:30 PM",
+      "note": "Page to Stage trip to see The Outsiders · The Smith Center · Las Vegas"
     },
     {
       "show": "aspire-traditions",
