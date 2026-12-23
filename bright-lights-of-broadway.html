@@ -237,6 +237,13 @@
 .sec-brick .state,.sec-brick .about-copy{color:var(--cream)}
 .sec-brick .state em{color:#ffb3bd}
 .sec-brick .kicker{color:#ffd7dc}
+/* Creative team under About the show (Adam 2026-12-22) */
+.crew{grid-column:1/-1;margin-top:clamp(36px,4vw,60px);padding-top:clamp(30px,3vw,44px);border-top:1px solid rgba(251,246,242,.18)}
+.crew-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px 28px}
+.crew-grid li{display:flex;align-items:center;gap:16px}
+.crew-grid img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid rgba(251,246,242,.25)}
+.crew-grid b{display:block;font-size:18px;font-weight:700;line-height:1.2}
+.crew-grid span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:4px}
 .sec-brick .art-logo{background:transparent!important}
 .sec-brick .art-logo img{filter:drop-shadow(6px 9px 10px rgba(25,6,8,.6))}
 .sec-charlie{background:linear-gradient(rgba(38,14,56,.62),rgba(38,14,56,.62)),#4a2466 url(/img/shows/charlie/glow.jpg) center/cover;color:var(--cream)}
@@ -365,6 +372,7 @@ body:has(.season-dark){background:#0b0b0c}
       <p class="about-copy">We are looking for Young Artists ages 5 to 18 who are excited to sing, dance, act and bring this story to life. Whether you have performed with us for years or are stepping into the spotlight for the first time, this is a chance to grow your skills, make friends and build something together.</p>
     </div>
     <div class="art art-logo"><img src="/img/shows/season-2027/bright-lights.webp" alt="Bright Lights of Broadway logo" loading="lazy"></div>
+    
   </div>
 </section>
 

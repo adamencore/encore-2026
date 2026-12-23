@@ -37,6 +37,7 @@ SHOWS = [
       event_photo="/img/shows/little-shop/wall-audrey2", brick=True, theme="brick", logo_src="/img/shows/little-shop/logo-cream.webp",
       syn="Seymour works in a failing flower shop on Skid Row until a strange plant makes him famous. The plant wants something in return, and it is not plant food. Sharp, funny and a little bit dark.",
       start="2027-03-18", end="2027-03-22", perf_label="Mar 18\u201322", reg="/little-shop-registration",
+      team=[("randy-sly", "Randy Jo Sly", "Director"), ("leslie-scott", "Leslie Scott", "Music Director"), ("shannon-martin", "Shannon Martin", "Stage Manager")],
       rows=[("Wed, Jan 6", "<b>Vocal auditions,</b> 6:00 to 9:00pm, St. George Academy"),
             ("Thu, Jan 7", "<b>Dance call,</b> 6:00 to 9:00pm, St. George Academy"),
             ("Fri, Jan 8", "<b>Callbacks</b> by invitation, 5:00 to 9:00pm, St. George Academy"),
@@ -256,6 +257,13 @@ EXTRA_CSS = """
 .sec-brick .state,.sec-brick .about-copy{color:var(--cream)}
 .sec-brick .state em{color:#ffb3bd}
 .sec-brick .kicker{color:#ffd7dc}
+/* Creative team under About the show (Adam 2026-12-22) */
+.crew{grid-column:1/-1;margin-top:clamp(36px,4vw,60px);padding-top:clamp(30px,3vw,44px);border-top:1px solid rgba(251,246,242,.18)}
+.crew-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px 28px}
+.crew-grid li{display:flex;align-items:center;gap:16px}
+.crew-grid img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid rgba(251,246,242,.25)}
+.crew-grid b{display:block;font-size:18px;font-weight:700;line-height:1.2}
+.crew-grid span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:4px}
 .sec-brick .art-logo{background:transparent!important}
 .sec-brick .art-logo img{filter:drop-shadow(6px 9px 10px rgba(25,6,8,.6))}
 .sec-charlie{background:linear-gradient(rgba(38,14,56,.62),rgba(38,14,56,.62)),#4a2466 url(/img/shows/charlie/glow.jpg) center/cover;color:var(--cream)}
@@ -394,6 +402,11 @@ def show_page(s):
         ph_logo = ""
         sched_head = f'<p class="kicker">{s["season"]}</p>\n        <h2 id="sch-h">{logo_h2}</h2>'
         about_art = '<div class="art">' + pic(s["photo"], s["alt"], ' loading="lazy" decoding="async"') + '</div>'
+    team_html = ""
+    if s.get("team"):
+        team_html = '<div class="crew"><p class="kicker">The creative team</p><ul class="crew-grid">' + "".join(
+            f'<li><img src="/img/team/{slug}.webp" alt="{ea(name)}" loading="lazy" decoding="async"><div><b>{e(name)}</b><span>{e(role)}</span></div></li>'
+            for slug, name, role in s["team"]) + '</ul></div>'
     facts = [("Performances", s["perf_label"], "2027 &middot; Electric Theater"),
              ("Ages", s["ages"], s["program"]),
              ("Auditions", "By video", "Virtual auditions open") if vt else ("Auditions", s["aud"], "Held in December" if s["aud"] == "Complete" else ("Register now" if s["reg"] else "Registration opens soon")),
@@ -453,6 +466,7 @@ def show_page(s):
       <p class="about-copy">We are looking for Young Artists ages {s['ages']} who are excited to sing, dance, act and bring this story to life. Whether you have performed with us for years or are stepping into the spotlight for the first time, this is a chance to grow your skills, make friends and build something together.</p>
     </div>
     {about_art}
+    {team_html}
   </div>
 </section>
 
