@@ -36,7 +36,7 @@ SHOWS = [
       photo="/img/shows/little-shop/wall-audrey2", pos="62% 50%", alt="An illustrated red brick wall with the shadow of a giant plant", aud="Jan 6 to 8", og="/img/shows/little-shop/og.jpg",
       event_photo="/img/shows/little-shop/wall-audrey2", brick=True, theme="brick", logo_src="/img/shows/little-shop/logo-cream.webp",
       syn="Seymour works in a failing flower shop on Skid Row until a strange plant makes him famous. The plant wants something in return, and it is not plant food. Sharp, funny and a little bit dark.",
-      start="2027-03-18", end="2027-03-22", perf_label="Mar 18\u201322", reg=None,
+      start="2027-03-18", end="2027-03-22", perf_label="Mar 18\u201322", reg="/little-shop-registration",
       rows=[("Wed, Jan 6", "<b>Vocal auditions,</b> 6:00 to 9:00pm, St. George Academy"),
             ("Thu, Jan 7", "<b>Dance call,</b> 6:00 to 9:00pm, St. George Academy"),
             ("Fri, Jan 8", "<b>Callbacks</b> by invitation, 5:00 to 9:00pm, St. George Academy"),
