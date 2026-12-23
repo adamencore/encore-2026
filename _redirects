@@ -155,3 +155,9 @@
 
 # Anastasia Page to Stage trip removed (Adam, 2026-12-22)
 /page-to-stage/anastasia   /page-to-stage   302!
+
+# The Outsiders, Page to Stage (Jan 2027) campaign short links. Stale after Jan 22, 2027.
+/outsiders       /page-to-stage/the-outsiders  302
+/outsiders-ig    /page-to-stage/the-outsiders?utm_source=instagram&utm_medium=social&utm_campaign=outsiders_2027&utm_content=post  302
+/outsiders-fb    /page-to-stage/the-outsiders?utm_source=facebook&utm_medium=social&utm_campaign=outsiders_2027&utm_content=post  302
+/outsiders-band  /page-to-stage/the-outsiders?utm_source=band&utm_medium=social&utm_campaign=outsiders_2027&utm_content=post  302
