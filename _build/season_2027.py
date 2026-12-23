@@ -258,12 +258,15 @@ EXTRA_CSS = """
 .sec-brick .state em{color:#ffb3bd}
 .sec-brick .kicker{color:#ffd7dc}
 /* Creative team under About the show (Adam 2026-12-22) */
-.crew{grid-column:1/-1;margin-top:clamp(36px,4vw,60px);padding-top:clamp(30px,3vw,44px);border-top:1px solid rgba(251,246,242,.18)}
-.crew-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px 28px}
-.crew-grid li{display:flex;align-items:center;gap:16px}
-.crew-grid img{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;border:3px solid rgba(251,246,242,.25)}
-.crew-grid b{display:block;font-size:18px;font-weight:700;line-height:1.2}
-.crew-grid span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-top:4px}
+.crew-sec{background:var(--teal-d);color:var(--cream);padding:clamp(64px,7vw,110px) 0}
+.crew-sec .kicker{color:var(--sky)}
+.crew-sec h2{font-size:clamp(34px,3.4vw,50px);line-height:1;letter-spacing:-.02em;margin:6px 0 0}
+.crew-grid{list-style:none;margin:clamp(26px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px 28px}
+.crew-grid li{display:flex;align-items:center;gap:18px}
+.crew-grid img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:3px solid rgba(251,246,242,.3)}
+.crew-grid b{display:block;font-size:19px;font-weight:700;line-height:1.2}
+.crew-grid span{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:5px}
+@media (max-width:560px){.crew-grid{gap:20px}.crew-grid img{width:128px;height:128px}.crew-grid b{font-size:21px}}
 .sec-brick .art-logo{background:transparent!important}
 .sec-brick .art-logo img{filter:drop-shadow(6px 9px 10px rgba(25,6,8,.6))}
 .sec-charlie{background:linear-gradient(rgba(38,14,56,.62),rgba(38,14,56,.62)),#4a2466 url(/img/shows/charlie/glow.jpg) center/cover;color:var(--cream)}
@@ -404,9 +407,9 @@ def show_page(s):
         about_art = '<div class="art">' + pic(s["photo"], s["alt"], ' loading="lazy" decoding="async"') + '</div>'
     team_html = ""
     if s.get("team"):
-        team_html = '<div class="crew"><p class="kicker">The creative team</p><ul class="crew-grid">' + "".join(
+        team_html = '<section class="crew-sec" aria-labelledby="crew-h"><div class="wrap"><p class="kicker">Meet the team</p><h2 id="crew-h">The creative team</h2><ul class="crew-grid">' + "".join(
             f'<li><img src="/img/team/{slug}.webp" alt="{ea(name)}" loading="lazy" decoding="async"><div><b>{e(name)}</b><span>{e(role)}</span></div></li>'
-            for slug, name, role in s["team"]) + '</ul></div>'
+            for slug, name, role in s["team"]) + '</ul></div></section>\n'
     facts = [("Performances", s["perf_label"], "2027 &middot; Electric Theater"),
              ("Ages", s["ages"], s["program"]),
              ("Auditions", "By video", "Virtual auditions open") if vt else ("Auditions", s["aud"], "Held in December" if s["aud"] == "Complete" else ("Register now" if s["reg"] else "Registration opens soon")),
@@ -466,9 +469,9 @@ def show_page(s):
       <p class="about-copy">We are looking for Young Artists ages {s['ages']} who are excited to sing, dance, act and bring this story to life. Whether you have performed with us for years or are stepping into the spotlight for the first time, this is a chance to grow your skills, make friends and build something together.</p>
     </div>
     {about_art}
-    {team_html}
   </div>
 </section>
+{team_html}
 
 <section class="cta" aria-labelledby="cta-h">
   <div class="cta-ph">{pic('/img/gallery/a-christmas-carol-fezziwig', '', ' loading="lazy" decoding="async"')}</div>
