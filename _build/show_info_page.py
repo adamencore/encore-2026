@@ -56,7 +56,7 @@ SHOWS = [
   cast_lede="Two casts, Wave and Tide, share the run. Every Young Artist here is part of the company bringing the sea, the shore and the palace to life.",
   casts=("Wave cast", "Tide cast"),
   cast=[("Ariel", "Malia H", "Taylor T"), ("Prince Eric", "Chase S", "Evan R"), ("Ursula", "Clover J", "Hazel D"),
-        ("King Triton", "Kingston B", "Kate F"), ("Sebastian", "Gevi B", "Whitney J"), ("Flounder", "Brooks M", "Jayven C"),
+        ("King Triton", "Kingston B", "K F"), ("Sebastian", "Gevi B", "Whitney J"), ("Flounder", "Brooks M", "Jayven C"),
         ("Scuttle", "Rylee P", "Ella E"), ("Grimsby", "Max O", "Yan S"), ("Flotsam", "Arlo J", "Magdalena T"),
         ("Jetsam", "Paisley T", "Lainee H"), ("Aquata", "Emery M", "Lyza R"), ("Andrina", "Adeline M", "Livy B"),
         ("Arista", "Noelle Y", "Cozi G"), ("Atina", "Mia F", "Courtlyn H"), ("Adella", "Brielle S", "Harper G"),
