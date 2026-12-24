@@ -5832,6 +5832,13 @@
 ],
 "sig": "557098:1797903096"
 },
+"img/hero/christmas-carol-2026.webp": {
+"focus": [
+44,
+33
+],
+"sig": "363338:1797903096"
+},
 "img/hero/jungle-book.jpg": {
 "focus": [
 47,
@@ -6726,6 +6733,20 @@
 "img/shows/charlie/skyline.jpg": {
 "focus": null,
 "sig": "333093:1797721964"
+},
+"img/shows/christmas-carol-songs/change-in-my-heart.webp": {
+"focus": [
+83,
+27
+],
+"sig": "59378:1798079216"
+},
+"img/shows/christmas-carol-songs/love-everywhere.webp": {
+"focus": [
+70,
+27
+],
+"sig": "75836:1798079216"
 },
 "img/shows/finding-nemo/light-rays.jpg": {
 "focus": null,
