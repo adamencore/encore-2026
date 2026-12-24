@@ -53,13 +53,16 @@ SHOWS = [
   team=[("Bridget Arias Cunningham", "Director", None), ("Michelle Hancock", "Music Director", None),
         ("Emma Schmitt", "Choreographer", None), ("Addy Popkes", "Choreographer", None),
         ("Nicole Ram", "Stage Manager", None)],
-  cast_lede="One cast performs every show. These are the Young Artists bringing the sea, the shore and the palace to life.",
-  cast=[("Ariel", "Malia H"), ("Prince Eric", "Chase S"), ("Ursula", "Clover J"), ("King Triton", "Kingston B"),
-        ("Sebastian", "Gevi B"), ("Flounder", "Brooks M"), ("Scuttle", "Rylee P"), ("Grimsby", "Max O"),
-        ("Flotsam", "Arlo J"), ("Jetsam", "Paisley T"), ("Aquata", "Emery M"), ("Andrina", "Adeline M"),
-        ("Arista", "Noelle Y"), ("Atina", "Mia F"), ("Adella", "Brielle S"), ("Allana", "Alice B"),
-        ("Pilot", "Carrie H"), ("Carlotta", "Carrie H"),
-        ("Ensemble", "Juliette G, Novalee R, Stormy B, Ella M, Roslyn M, Brooklyn F, Laylee M, Brylee L, Kollins W, Remi H, Violet C, Brielle S, Savanna F, Zachary F, Elle M, Emery S, Willamina Y, Lucy B")],
+  cast_lede="Two casts, Wave and Tide, share the run. Every Young Artist here is part of the company bringing the sea, the shore and the palace to life.",
+  casts=("Wave cast", "Tide cast"),
+  cast=[("Ariel", "Malia H", "Taylor T"), ("Prince Eric", "Chase S", "Evan R"), ("Ursula", "Clover J", "Hazel D"),
+        ("King Triton", "Kingston B", "Kate F"), ("Sebastian", "Gevi B", "Whitney J"), ("Flounder", "Brooks M", "Jayven C"),
+        ("Scuttle", "Rylee P", "Ella E"), ("Grimsby", "Max O", "Yan S"), ("Flotsam", "Arlo J", "Magdalena T"),
+        ("Jetsam", "Paisley T", "Lainee H"), ("Aquata", "Emery M", "Lyza R"), ("Andrina", "Adeline M", "Livy B"),
+        ("Arista", "Noelle Y", "Cozi G"), ("Atina", "Mia F", "Courtlyn H"), ("Adella", "Brielle S", "Harper G"),
+        ("Allana", "Alice B", "Violet F"), ("Pilot", "Carrie H", "Zuri L"), ("Carlotta", "Carrie H", "Zuri L"),
+        ("Ensemble", "Juliette G, Novalee R, Stormy B, Ella M, Roslyn M, Brooklyn F, Laylee M, Brylee L, Kollins W, Remi H, Violet C, Brielle S, Savanna F, Zachary F, Elle M, Emery S, Willamina Y, Lucy B",
+                     "William G, Kezia T, Alyssa C, Francis L, Addison O, Drew D, Eleanor D, Luca R, Oliver R, Fiona C, Lennon B, Scout L, Zoey H, Brooklyn G, Ellie S, Mayzie L, Lucy L, Kate J")],
   perfs=[
    {"start": "2027-02-02T17:00:00-07:00", "time": "5:00pm", "tags": ["Sensory-friendly", "Free with reservation"], "free": True},
    {"start": "2027-02-03T19:00:00-07:00", "time": "7:00pm", "tags": ["Opening night"]},
@@ -67,7 +70,7 @@ SHOWS = [
    {"start": "2027-02-05T19:00:00-07:00", "time": "7:00pm", "tags": []},
    {"start": "2027-02-06T14:00:00-07:00", "time": "2:00pm", "tags": ["Matinee"]},
    {"start": "2027-02-06T19:00:00-07:00", "time": "7:00pm", "tags": ["Closing night"]}],
-  perf_note="Evening performances Wednesday to Friday at 7:00pm, and Saturday at 2:00 and 7:00pm. The free sensory-friendly performance is Tuesday, February 2 at 5:00pm. All performances are at the historic Electric Theater, 68 E Tabernacle St, St. George. Doors open thirty minutes before curtain.",
+  perf_note="Evening performances Wednesday to Friday at 7:00pm, and Saturday at 2:00 and 7:00pm. The free sensory-friendly performance is Tuesday, February 2 at 5:00pm. All performances are at the historic Electric Theater, 68 E Tabernacle St, St. George. Doors open thirty minutes before curtain. The show is double cast, Wave and Tide; which cast performs each date will be listed here when tickets go on sale.",
   asl=None,
   cta_h="Come under the sea with us",
   faq=[("When are performances?", "Performances run February 3 to 6, 2027 at the historic Electric Theater in St. George: Wednesday to Friday at 7:00pm and Saturday at 2:00pm and 7:00pm. There is a free sensory-friendly performance on Tuesday, February 2 at 5:00pm."),
@@ -181,7 +184,9 @@ def build(s):
         f'<li class="tm"><div class="tm-ph">'
         + (pic(ph, f"Portrait of {n}", 'data-focus="auto" ') if ph else f'<span class="tm-init" aria-hidden="true">{initials(n)}</span>')
         + f'</div><h3>{e(n)}</h3><p>{e(r)}</p></li>' for n, r, ph in s["team"])
-    cast_rows = "".join(f'<tr><th scope="row">{e(r)}</th><td>{e(n)}</td></tr>' for r, n in s["cast"])
+    casts = s.get("casts") or ("Young Artist",)
+    cast_rows = "".join('<tr><th scope="row">' + e(row[0]) + "</th>" + "".join(f"<td>{e(n)}</td>" for n in row[1:]) + "</tr>" for row in s["cast"])
+    cast_head = "".join(f'<th scope="col"><span{" class=\"plum\"" if i else ""}></span>{e(c)}</th>' for i, c in enumerate(casts))
 
     main = f'''<main id="main">
 <section class="pbanner" data-par-host>
@@ -219,8 +224,8 @@ def build(s):
       <div><p class="kicker">The company</p><h2 class="h2" id="cast-h">Meet the <em>cast</em></h2></div>
       <p class="lede">{e(s["cast_lede"])}</p>
     </div>
-    <div class="cast-wrap"><table class="cast-table"><caption>{e(s["short"])} {s["year"]} cast, by role</caption>
-      <thead><tr><th scope="col">Role</th><th scope="col"><span></span>Young Artist</th></tr></thead>
+    <div class="cast-wrap"><table class="cast-table"><caption>{e(s["short"])} {s["year"]} cast, by role{(" for the " + " and the ".join(casts)) if len(casts) > 1 else ""}</caption>
+      <thead><tr><th scope="col">Role</th>{cast_head}</tr></thead>
       <tbody>{cast_rows}</tbody></table></div>
     <p class="cast-note">If you spot an error in a name or a role, email <a href="mailto:production@encorepa.org">production@encorepa.org</a> and we will fix it.</p>
   </div>
