@@ -360,7 +360,8 @@ const SHOWS = [
   {title:"Little Mermaid Jr. Camp", dateRange:"August 21, 2026", ends:"2026-08-21", location:"The Electric Theater &middot; St. George, UT", status:"On sale", ticketUrl:"https://encoreperformingarts.thundertix.com/events/270306", cover:"little-mermaid-camp-card.webp"},
   {title:"Little Women: The Musical", dateRange:"September 5&ndash;12, 2026", ends:"2026-09-12", location:"The Electric Theater &middot; St. George, UT", status:"On sale", ticketUrl:"/little-women-tickets", cover:"little-women.webp"},
   {title:"A Christmas Carol Jr. Camp", dateRange:"December 17, 2026", ends:"2026-12-17", location:"The Electric Theater &middot; St. George, UT", status:"On sale", ticketUrl:"https://encoreperformingarts.thundertix.com/events/275718/performances", cover:"cc-camp-hero.webp"},
-  {title:"A Christmas Carol", dateRange:"November 30 &ndash; December 18, 2026", ends:"2026-12-18", location:"The Electric Theater &middot; St. George, UT", status:"On sale", ticketUrl:"/a-christmas-carol-tickets", cover:"a-christmas-carol-card.webp"}
+  {title:"A Christmas Carol", dateRange:"November 30 &ndash; December 18, 2026", ends:"2026-12-18", location:"The Electric Theater &middot; St. George, UT", status:"On sale", ticketUrl:"/a-christmas-carol-tickets", cover:"a-christmas-carol-card.webp"},
+  {title:"Disney&rsquo;s The Little Mermaid Jr.", dateRange:"February 3&ndash;6, 2027", ends:"2027-02-06", location:"The Electric Theater &middot; St. George, UT", status:"Coming soon", ticketUrl:"/little-mermaid-tickets", infoUrl:"/little-mermaid-tickets", cover:"little-mermaid/band.webp"}
 ];
 (function(){
   var grid=document.getElementById('tkGrid'); if(!grid) return;
@@ -395,6 +396,7 @@ const SHOWS = [
       '<div class="tk-b">'+(i===0?'<p class="tk-next">Up next</p>':'')+'<h3>'+s.title+'</h3>'+
       '<ul class="tk-meta"><li>'+CAL+'<span>'+s.dateRange+'</span></li><li>'+PIN+'<span>'+s.location+'</span></li></ul>'+
       (on?'<a class="pill" href="'+s.ticketUrl+'"'+tgt+'>Buy tickets</a>':'<span class="tk-soon">Tickets coming soon</span>')+
+      (s.infoUrl&&!on?'<a class="pill pill-o" href="'+s.infoUrl+'" style="margin-top:14px">Cast and show info</a>':'')+
       '</div></article>';
   }).join('');
   if(!live.length){

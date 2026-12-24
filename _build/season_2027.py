@@ -25,6 +25,7 @@ SHOWS = [
       og="/img/shows/little-mermaid/og.jpg",
       syn="Ariel longs for a world beyond the water, and strikes a bargain with the sea witch Ursula to get there. Flounder, Sebastian and King Triton are all caught up in what follows.",
       start="2027-02-03", end="2027-02-06", perf_label="Feb 3\u20136", reg=None, closed=True,
+      info="/little-mermaid-tickets",  # cast 2026-12-24: audition page retired, see _build/show_info_page.py
       rows=[("Dec 11 &amp; 12", "<b>Auditions</b> are complete. Thank you to every Young Artist who auditioned."),
             ("Mon, Jan 4", "<b>Parent meeting</b> at 5:30pm, St. George Academy"),
             ("Jan 4 to 28", "<b>Rehearsals</b> Monday to Thursday 6:30 to 8:30pm and Saturdays 10am to 1pm, at the Electric Theater"),
@@ -495,7 +496,7 @@ def season_page():
         art = (f'<span class="sz-logo"><img src="/img/shows/season-2027/{s["logo"]}.webp" alt="" loading="lazy"></span>' if s["logo"]
                else f'<span class="sz-logo sz-photo">{pic(s["photo"], "", ' loading="lazy" decoding="async"')}</span>')
         sub = f'Ages {s["ages"]} &middot; Performance {s["perf_label"]}' if s.get("camp") else f'Ages {s["ages"]} &middot; Performances {s["perf_label"]}'
-        return (f'      <a class="sz" href="/{s["slug"]}">{art}'
+        return (f'      <a class="sz" href="{s.get("info") or "/" + s["slug"]}">{art}'
                 f'<span class="sz-b"><small>{s["season"]} &middot; {s["program"]}</small><b>{e(s["short"])}</b><span>{sub}</span>'
                 f'<em>Dates and details &rarr;</em></span></a>')
     cards = "\n".join(card(s) for s in SHOWS)
@@ -576,6 +577,8 @@ def with_palette(slug, html_doc):
 
 if __name__ == "__main__":
     for s in SHOWS + CAMPS:
+        if s.get("info"):   # cast: the show information page replaces the audition page
+            continue
         (ROOT / f"{s['slug']}.html").write_text(with_palette(s["slug"], show_page(s)))
         print("wrote", s["slug"])
     (ROOT / "season.html").write_text(season_page())
@@ -583,4 +586,4 @@ if __name__ == "__main__":
     # Adam 2026-12-19: photos always center on faces
     import subprocess, sys as _sys
     subprocess.run([_sys.executable, str(ROOT / "_build/face_focus.py")]
-                   + [f"{s['slug']}.html" for s in SHOWS + CAMPS] + ["season.html"], cwd=ROOT)
+                   + [f"{s['slug']}.html" for s in SHOWS + CAMPS if not s.get("info")] + ["season.html"], cwd=ROOT)

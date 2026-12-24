@@ -15,6 +15,13 @@
 /classes-registration  /classes  302!
 # General audition form retired 2026-11-23 (Adam: never use it). Every show gets its own /<slug>-registration page.
 /audition-registration  /auditions  302!
+# Little Mermaid Jr. 2027 was cast 2026-12-24: audition and registration pages retired,
+# everything goes to the show information page (cast, director, tickets). Routine for every cast show.
+/little-mermaid                /little-mermaid-tickets   301!
+/little-mermaid-registration   /little-mermaid-tickets   301!
+/little-mermaid-jr             /little-mermaid-tickets   301!
+/little-mermaid-jr-2027        /little-mermaid-tickets   301!
+/little-mermaid-2027           /little-mermaid-tickets   301!
 
 # --- 2027 design launched: old preview URLs go to the live pages ------------
 /a-christmas-carol-tickets-2027   /a-christmas-carol-tickets   301!

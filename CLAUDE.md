@@ -131,6 +131,27 @@ performer-facing audition page are separate:
 - `/villains-night` + (Aspire program page)
 - `/a-christmas-carol-tickets` + `/a-christmas-carol-2026`
 - Peter Pan has only `/peter-pan-jr-2026` so far.
+- `/little-mermaid-tickets` only: Little Mermaid Jr. was cast on 2026-12-24 and its
+  audition page `/little-mermaid` was retired (see "When a show is cast" below).
+
+**When a show is cast (routine, Adam 2026-12-24).** As soon as casting is set:
+1. Add the show to `SHOWS` in `_build/show_info_page.py` (cast from the show's
+   Production Sheet, tab Casting; creative team from tab Program Information;
+   dates, times, price and sensory/ASL from the Source of Truth sheet) and run it.
+   It writes `/<slug>-tickets`: show, director and creative team, cast list,
+   performances and where to buy. It is built on `a-christmas-carol-tickets.html`,
+   so the seller statement, "A welcoming house" and the tags come with it.
+   Cast names go up as first name plus last initial, the same as the Carol page.
+   `tix=None` until the ThunderTix event exists: the page then says "Tickets on
+   sale soon"; set the event URL and rerun when sales open.
+2. Hide the audition and registration pages: delete `<slug>.html` and
+   `<slug>-registration.html` and add forced `301!` lines in `_redirects` to
+   `/<slug>-tickets`. In `_build/season_2027.py` give the show `info="/<slug>-tickets"`
+   so the generator stops rewriting the audition page and the /season card follows.
+3. Repoint every link: `grep -rn '"/<slug>"'` across pages, JS arrays (`OFFERINGS`,
+   `SHOWS`, program pages, `auditions.html`, `programs.html`, `index.html`,
+   `season.html`), add the show to `tickets.html` `SHOWS`, swap it in
+   `sitemap.xml`, change the page in `_build/askkb.py` and rerun that.
 
 New ticketing pages are built from `little-women-tickets.html`. When you do
 that, strip the template residue. A Villains Night page shipped live with
@@ -319,4 +340,4 @@ Images get EXIF stripped, including GPS, before they go in. When replacing
 an image, give it a new filename so caches break.
 
 ## Audition registration
-**Never use the general audition page or form (`/audition-registration`).** Adam, 2026-11-23. It now 302s to `/auditions`. Every show's Register buttons go to that show's own page, `/<slug>-registration`, with that show's own Elfsight form embedded (template: `peter-pan-jr-registration.html`, or `little-mermaid-registration.html`). If a show has no form yet, its buttons say "Registration opens soon" and do not link anywhere.
+**Never use the general audition page or form (`/audition-registration`).** Adam, 2026-11-23. It now 302s to `/auditions`. Every show's Register buttons go to that show's own page, `/<slug>-registration`, with that show's own Elfsight form embedded (template: `peter-pan-jr-registration.html`). If a show has no form yet, its buttons say "Registration opens soon" and do not link anywhere.
