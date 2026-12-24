@@ -6734,12 +6734,26 @@
 "focus": null,
 "sig": "333093:1797721964"
 },
+"img/shows/christmas-carol-songs/change-in-my-heart-v2.webp": {
+"focus": [
+69,
+22
+],
+"sig": "71970:1798080401"
+},
 "img/shows/christmas-carol-songs/change-in-my-heart.webp": {
 "focus": [
 83,
 27
 ],
 "sig": "59378:1798079216"
+},
+"img/shows/christmas-carol-songs/love-everywhere-v2.webp": {
+"focus": [
+71,
+27
+],
+"sig": "91494:1798080401"
 },
 "img/shows/christmas-carol-songs/love-everywhere.webp": {
 "focus": [
