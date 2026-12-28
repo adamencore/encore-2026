@@ -101,6 +101,15 @@ for SSN shapes, long digit runs and named terms, and a match is refused with a
 message pointing at QuickBooks. Phone fields are not screened. If you add a
 field, decide whether it belongs in that screened list.
 
+**Netlify Forms log to a Sheet** (2026-12-28). `netlify/functions/submission-created.mjs`
+runs on every Netlify Forms submission and appends a row to the private Sheet
+"Encore Website Form Submissions" (shared drive, id in the function) for the forms in
+its `FORMS` map: `join-our-team`, `sensory-email-list`, `asl-interest-list`. A new
+Netlify form gets logged only once it is added there with a tab of its own.
+Registration forms are skipped deliberately. It needs `GOOGLE_SERVICE_ACCOUNT_KEY`,
+which as of 2026-12-28 is NOT set on encore-2026 (the onboarding ping says so), so
+until Adam adds it rows are not written; Netlify still stores every submission.
+
 ## Page conventions
 
 **Catalogue-driven pages.** Several pages hold their content in a JS array
