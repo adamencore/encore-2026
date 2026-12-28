@@ -34,8 +34,8 @@ head = head.replace('<script src="https://elfsightcdn.com/platform.js" async></s
 
 POSITIONS = [
   ('Production Assistant', 'Help the stage manager and director keep rehearsals organized and on time.'),
-  ('Lighting Operator', 'Run the light board from the booth during tech week and performances.'),
-  ('Sound Operator', 'Run sound cues and help the crew with microphones.'),
+  ('Lighting Operator', 'Run the light board from the booth during tech week and performances.', True),
+  ('Sound Operator', 'Run sound cues from the booth and help the crew with microphones.', True),
   ('Props Assistant', 'Track, set and reset props so every scene is ready.'),
   ('Set/Load In Assistant', 'Help build, paint and move sets into the theater.'),
   ('Wardrobe Assistant', 'Help with costumes, quick changes and repairs.'),
@@ -48,7 +48,8 @@ SHOWS = ['The Little Mermaid Jr.', 'Little Shop of Horrors', 'Bright Lights of B
 def opts(items, ph):
     return f'<option value="" disabled selected>{ph}</option>' + ''.join(f'<option>{html.escape(o)}</option>' for o in items)
 
-pos_cards = ''.join(f'<li><b>{html.escape(t)}</b><span>{html.escape(d)}</span></li>' for t, d in POSITIONS)
+POSITIONS = [p if len(p) == 3 else (p[0], p[1], False) for p in POSITIONS]
+pos_cards = ''.join(f'<li><b>{html.escape(t)}</b>' + ('<em class="age">Ages 16 and up*</em>' if booth else '') + f'<span>{html.escape(d)}</span></li>' for t, d, booth in POSITIONS)
 
 MAIN = f'''<main id="main">
 <section class="pbanner" data-par-host>
@@ -69,6 +70,7 @@ MAIN = f'''<main id="main">
       <p class="lede">Pick the job that sounds like you, or tell us you&rsquo;re not sure yet. No experience is needed to apply.</p>
     </div>
     <ul class="ypos">{pos_cards}</ul>
+    <p class="footnote">*Booth positions are for ages 16 and up. Exceptions may be made, so if you are younger and have booth experience, tell us about it in your application.</p>
   </div>
 </section>
 
@@ -109,8 +111,9 @@ MAIN = f'''<main id="main">
         <h3 class="fh">The show</h3>
         <div class="row2">
           <label>Show or program<select name="show" id="ytShow" required>{opts(SHOWS, 'Choose a show')}</select></label>
-          <label>Position<select name="position" id="ytPos" required>{opts([p for p, _ in POSITIONS] + ['Not sure yet'], 'Choose a position')}</select></label>
+          <label>Position<select name="position" id="ytPos" required>{opts([p[0] for p in POSITIONS] + ['Not sure yet'], 'Choose a position')}</select></label>
         </div>
+        <p class="note" id="ytBooth" hidden>Booth positions are for ages 16 and up, with some exceptions. If you are younger, tell us about any booth experience below.</p>
         <label id="ytOtherWrap" hidden>Which show or program?<input name="show-other" id="ytOther"></label>
         <label>Any experience? (optional)<textarea name="experience" rows="3" placeholder="School shows, crews, clubs, or anything you have built or run."></textarea></label>
         <label>Availability<textarea name="availability" rows="2" placeholder="School nights, Saturdays, any dates you are away."></textarea></label>
@@ -154,6 +157,10 @@ CSS = '''<style id="yt-css">
 .ypos li{background:#fff;border-radius:18px;padding:22px;display:grid;gap:6px;align-content:start;box-shadow:0 10px 30px rgba(0,0,0,.06);border-top:5px solid #e46038}
 .ypos li:nth-child(even){border-top-color:#10789c}
 .ypos b{font-size:19px}
+.ypos .age{font-style:normal;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#a8401f}
+.footnote{margin:18px 0 0;font-size:15px;max-width:760px}
+.jform .note{margin:0;padding:12px 14px;border-radius:12px;background:#fdeee8;font-size:15px}
+.jform .note[hidden]{display:none}
 .perks{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .perks li{background:#fff;border-radius:18px;padding:22px;display:grid;gap:6px}
 .perks b{font-size:18px}
@@ -183,6 +190,9 @@ CSS = '''<style id="yt-css">
 JS = '''<script>
 (function(){
   var f=document.getElementById('ytForm'),msg=document.getElementById('ytMsg'),show=document.getElementById('ytShow'),ow=document.getElementById('ytOtherWrap'),oi=document.getElementById('ytOther');
+  var pos=document.getElementById('ytPos'),age=f.querySelector('[name=age]'),bn=document.getElementById('ytBooth');
+  function booth(){var b=/Lighting|Sound/.test(pos.value),a=parseInt(age.value,10);bn.hidden=!(b&&a&&a<16)}
+  pos.addEventListener('change',booth);age.addEventListener('input',booth);
   show.addEventListener('change',function(){var o=show.value==='Other';ow.hidden=!o;oi.required=o;if(!o)oi.value=''});
   f.addEventListener('submit',function(e){
     e.preventDefault();
@@ -192,7 +202,7 @@ JS = '''<script>
     fetch('/',{method:'POST',body:new FormData(f)}).then(function(r){
       if(!r.ok)throw 0;
       var p=document.getElementById('ytPos').value;
-      f.reset();ow.hidden=true;oi.required=false;msg.className='jmsg ok';msg.textContent='Thank you! Your application is in. We will be in touch with you and your parent or guardian soon.';
+      f.reset();ow.hidden=true;bn.hidden=true;oi.required=false;msg.className='jmsg ok';msg.textContent='Thank you! Your application is in. We will be in touch with you and your parent or guardian soon.';
       if(window.gtag)gtag('event','youth_tech_application',{position:p});
     }).catch(function(){msg.className='jmsg err';msg.textContent='Something went wrong. Please email hello@encorepa.org and we will follow up.'}).finally(function(){btn.disabled=false});
   });
