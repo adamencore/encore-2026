@@ -9,7 +9,7 @@ PAGES = ['', 'about', 'programs', 'camps', 'junior', 'emerging-artists', 'senior
          'auditions', 'tickets', 'a-christmas-carol-tickets', 'christmas-carol-camp-2026', 'little-mermaid-tickets', 'classes',
          'classes/musical-theatre-foundations', 'classes/musical-theatre-jazz', 'classes/freestyle-hip-hop', 'classes/art-of-improv',
          'classes/audition-workshop', 'classes/finding-your-voice-in-tap', 'page-to-stage', 'sensory-friendly-performances',
-         'asl-interpreted-performances', 'donate', 'core-community', 'contact', 'join-our-team', 'electric-theater', 'fees', 'multi-child-discount',
+         'asl-interpreted-performances', 'donate', 'core-community', 'contact', 'join-our-team', 'youth-tech-application', 'electric-theater', 'fees', 'multi-child-discount',
          'encore-scholarship-application', 'past-shows']
 DROP = re.compile(r'^(Skip to content|Menu|Close|Get Tickets|Donate|Tickets|→|←|‹|›|▶|Play video)$')
 out = []

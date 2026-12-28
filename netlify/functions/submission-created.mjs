@@ -26,6 +26,12 @@ const FORMS = {
     fields: ["first-name", "last-name", "email", "phone", "position", "experience",
              "availability", "resume", "heard", "background-check"],
   },
+  "youth-tech-application": {
+    tab: "Youth Tech Applications",
+    fields: ["first-name", "last-name", "age", "email", "phone", "show", "show-other", "position",
+             "experience", "availability", "resume", "heard", "parent-name", "parent-phone",
+             "parent-email", "parent-confirm"],
+  },
   "sensory-email-list": { tab: "Sensory Email List", fields: ["name", "email"] },
   "asl-interest-list": { tab: "ASL Interest List", fields: ["name", "email"] },
 };
