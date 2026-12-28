@@ -106,9 +106,12 @@ runs on every Netlify Forms submission and appends a row to the private Sheet
 "Encore Website Form Submissions" (shared drive, id in the function) for the forms in
 its `FORMS` map: `join-our-team`, `sensory-email-list`, `asl-interest-list`. A new
 Netlify form gets logged only once it is added there with a tab of its own.
-Registration forms are skipped deliberately. It needs `GOOGLE_SERVICE_ACCOUNT_KEY`,
-which as of 2026-12-28 is NOT set on encore-2026 (the onboarding ping says so), so
-until Adam adds it rows are not written; Netlify still stores every submission.
+Registration forms are skipped deliberately. Live since 2026-12-28: `GOOGLE_SERVICE_ACCOUNT_KEY`
+on encore-2026 is a key for `encore-portal-bot@encore-portal-495500` (Cloud project
+"Encore Portal", owned by hello@encorepa.org; adam@ has no access to it). That account
+has Editor on the sheet itself; shared drive membership alone did not give it access.
+A sheet it must write to has to be shared with it directly. The join-our-team form also
+emails hello@encorepa.org (Netlify > Forms > Submission notifications, confirmed).
 
 ## Page conventions
 
