@@ -4,9 +4,9 @@ import os
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) + '/'
 src = open(R + 'contact.html', encoding='utf-8').read()
 
-TITLE = 'Join Our Team: Stage Manager, Company Manager and Tech Crew Jobs | Encore'
+TITLE = 'Join Our Team: Stage Manager, Company Manager, Tech Crew and Social Media Jobs | Encore'
 DESC = ('Encore Performing Arts in St. George, Utah is always hiring stage managers, company managers '
-        'and tech crew for youth theater productions at the Electric Theater. Apply online.')
+        'tech crew and a social media manager for youth theater at the Electric Theater. Apply online.')
 URL = 'https://www.encorepa.org/join-our-team'
 OG = 'https://www.encorepa.org/img/gallery/hadestown-finale.jpg'
 
@@ -69,6 +69,19 @@ ROLES = [
              'Experience with lights, sound, mics or carpentry is a plus, and we will train the right people',
              'Reliable for tech week and every performance of your show',
              'Ages 18 and up (Young Artists can apply to our Youth Tech program)']),
+  dict(id='social-media-manager', title='Social Media Manager', img='/img/blog/lion-king-jr-2026-behind-the-scenes/backstage-makeup',
+       alt='Encore crew members doing stage makeup on cast members backstage before The Lion King Jr.', pos='50% 35%',
+       tags=['Part-time', 'Ongoing', 'Instagram, Facebook, TikTok'],
+       summary='Tell the Encore story every week. Share the rehearsals, backstage moments and opening nights that make families want to be part of it.',
+       do=['Plan and post a steady calendar across Instagram, Facebook and TikTok',
+           'Capture photos and short videos at rehearsals, tech and performances',
+           'Promote auditions, classes, ticket sales and fundraising campaigns',
+           'Reply to comments and messages, and pass questions to the right person',
+           'Follow our photo guidelines for Young Artists and track what works'],
+       want=['A natural storyteller with a good eye for photos and video',
+             'Experience running social accounts for a brand, school or nonprofit helps',
+             'Comfortable with Canva, CapCut or similar tools',
+             'Able to be at key rehearsals and performances, with the rest done on your own time']),
 ]
 
 def card(r):
@@ -89,7 +102,7 @@ def card(r):
       </div>
     </article>'''
 
-OPTIONS = ['Stage Manager', 'Company Manager', 'Tech Crew', 'More than one, or not sure yet']
+OPTIONS = ['Stage Manager', 'Company Manager', 'Tech Crew', 'Social Media Manager', 'More than one, or not sure yet']
 opts = '<option value="" disabled selected>Choose a position</option>' + ''.join(f'<option>{html.escape(o)}</option>' for o in OPTIONS)
 
 MAIN = f'''<main id="main">
@@ -98,7 +111,7 @@ MAIN = f'''<main id="main">
   <div class="wrap pb-in" data-par="0.14" data-par-fade>
     <p class="kicker">Careers at Encore &middot; St. George, Utah</p>
     <h1>Join our team</h1>
-    <p class="lede">We&rsquo;re always hiring stage managers, company managers and tech crew who love live theater and want to help Young Artists shine.</p>
+    <p class="lede">We&rsquo;re always hiring stage managers, company managers, tech crew and a social media manager who love live theater and want to help Young Artists shine.</p>
     <div class="pb-acts"><a class="pill" href="#roles">See open roles</a><a class="pill pill-light" href="#apply">Apply now</a></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 360 0 760 130 1080 60 C 1240 26 1360 40 1440 52 L1440 120 L0 120 Z"/></svg>
@@ -108,7 +121,7 @@ MAIN = f'''<main id="main">
   <div class="wrap">
     <div class="split-head">
       <div><p class="kicker">Open roles</p><h2 class="h2" id="roles-h">Work behind the curtain</h2></div>
-      <p class="lede">Encore produces shows all year at the historic Electric Theater. These roles are paid, contract positions hired show by show, and we keep applications on file for upcoming productions.</p>
+      <p class="lede">Encore produces shows all year at the historic Electric Theater. These are paid positions. Production roles are hired show by show, and we keep every application on file for upcoming productions.</p>
     </div>
     <div class="jobs">
       {''.join(card(r) for r in ROLES)}
@@ -181,9 +194,10 @@ MAIN = f'''<main id="main">
 </main>'''
 
 CSS = '''<style id="jobs-css">
-.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:36px}
 .job{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08);display:flex;flex-direction:column}
 .job-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#222}
+.job-ph picture{display:block;height:100%}
 .job-ph img{width:100%;height:100%;object-fit:cover;display:block}
 .job-badge{position:absolute;top:14px;left:14px;background:#e46038;color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
 .job-b{padding:24px 24px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -196,7 +210,7 @@ CSS = '''<style id="jobs-css">
 .job-cols{display:grid;gap:14px;margin-top:12px}
 .job-cols h4{margin:0 0 6px;font-size:15px}
 .job-cols ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
-.job .pill{margin-top:auto;align-self:flex-start}
+.job .pill{margin-top:auto;align-self:stretch;justify-content:center;text-align:center;box-sizing:border-box;max-width:100%;min-width:0;white-space:normal}
 .perks{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .perks li{background:#fff;border-radius:18px;padding:22px;display:grid;gap:6px}
 .perks b{font-size:18px}
@@ -214,6 +228,7 @@ CSS = '''<style id="jobs-css">
 .steps{margin:0;padding-left:22px;display:grid;gap:12px}
 .steps li{display:grid;gap:2px}
 #roles,#apply,.job{scroll-margin-top:140px}
+@media (max-width:1280px){.jobs{grid-template-columns:1fr 1fr}}
 @media (max-width:980px){.jobs{grid-template-columns:1fr 1fr}.perks{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.jobs,.perks,.jform .row2{grid-template-columns:1fr}.job .pill,.jform button{align-self:stretch;justify-self:stretch;text-align:center}}
 </style>
@@ -223,7 +238,7 @@ JS = '''<script>
 (function(){
   var f=document.getElementById('jobForm'),pos=document.getElementById('jobPos'),msg=document.getElementById('jobMsg');
   document.querySelectorAll('[data-role]').forEach(function(a){a.addEventListener('click',function(){pos.value=a.getAttribute('data-role')})});
-  var m=location.hash.match(/^#apply-(.+)/);if(m){var r={'stage-manager':'Stage Manager','company-manager':'Company Manager','tech-crew':'Tech Crew'}[m[1]];if(r){pos.value=r;document.getElementById('apply').scrollIntoView()}}
+  var m=location.hash.match(/^#apply-(.+)/);if(m){var r={'stage-manager':'Stage Manager','company-manager':'Company Manager','tech-crew':'Tech Crew','social-media-manager':'Social Media Manager'}[m[1]];if(r){pos.value=r;document.getElementById('apply').scrollIntoView()}}
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var file=f.querySelector('input[type=file]').files[0];
@@ -249,7 +264,7 @@ print('ok', len(out))
 s = open(R + 'join-our-team.html', encoding='utf-8').read()
 org = {"@type": "Organization", "name": "Encore Performing Arts", "sameAs": "https://www.encorepa.org", "logo": "https://www.encorepa.org/img/icons/encore-app-512.png"}
 loc = {"@type": "Place", "address": {"@type": "PostalAddress", "streetAddress": "68 E Tabernacle Street", "addressLocality": "St. George", "addressRegion": "UT", "postalCode": "84770", "addressCountry": "US"}}
-etype = {'stage-manager': 'CONTRACTOR', 'company-manager': 'CONTRACTOR', 'tech-crew': ['PART_TIME', 'CONTRACTOR']}
+etype = {'stage-manager': 'CONTRACTOR', 'company-manager': 'CONTRACTOR', 'tech-crew': ['PART_TIME', 'CONTRACTOR'], 'social-media-manager': ['PART_TIME', 'CONTRACTOR']}
 graph = [{"@type": "WebPage", "@id": URL, "url": URL, "name": "Join Our Team", "description": DESC, "isPartOf": {"@type": "WebSite", "name": "Encore Performing Arts", "url": "https://www.encorepa.org/"}}]
 for r in ROLES:
     d = '<p>' + r['summary'] + '</p><p>What you will do:</p><ul>' + ''.join(f'<li>{x}</li>' for x in r['do']) + '</ul><p>What we are looking for:</p><ul>' + ''.join(f'<li>{x}</li>' for x in r['want']) + '</ul>'
