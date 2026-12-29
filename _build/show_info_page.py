@@ -50,7 +50,7 @@ SHOWS = [
   about=["Ariel is a mermaid princess who longs for a world beyond the water. When she falls for Prince Eric, she strikes a bargain with the sea witch Ursula: her voice for a chance to walk on land. Flounder, Sebastian, Scuttle and King Triton are all swept up in what follows.",
          "Disney\u2019s The Little Mermaid Jr. is the one-hour version of the musical, with the songs families know by heart, including Part of Your World, Under the Sea and Kiss the Girl. Every role on stage is played by an Encore Young Artist between 6 and 13 years old."],
   team_lede="Directed by Bridget Arias Cunningham, who led Matilda Jr. and Shrek the Musical Kids for Encore. Bridget is known for building welcoming, supportive rehearsal rooms where every Young Artist can explore and grow.",
-  team=[("Bridget Arias Cunningham", "Director", None), ("Michelle Hancock", "Music Director", None),
+  team=[("Bridget Arias Cunningham", "Director", None), ("Michelle Leilani", "Music Director", None),
         ("Emma Schmitt", "Choreographer", None), ("Addy Popkes", "Choreographer", None),
         ("Nicole Ram", "Stage Manager", None)],
   cast_lede="Two casts, Wave and Tide, share the run. Every Young Artist here is part of the company bringing the sea, the shore and the palace to life.",
