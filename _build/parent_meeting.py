@@ -20,7 +20,7 @@ SHOWS = [dict(
     band=dict(url='https://band.us/n/aba3bby9C3h10', name='Little Mermaid 2027', code='HFH-Z7V-MS'),
     contract='https://docs.google.com/forms/d/e/1FAIpQLSfLlOtfDfhhT-7q81fBo3mFwaVG7_tztdnqEOKYPf_O1BMiuw/viewform',
     pay=dict(url='https://connect.intuit.com/pay/EncorePerformingArts/scs-v1-01981940c0a94e618544fa5c03973e258320059979464ee8bab157f6a3ef644bdb6fdf65e2e14a9baab2bdfcae98cdcc-0?locale=EN_US',
-             amount='$295', due='Due Saturday, January 9'),
+             amount='$295', due='Due Monday, January 4, at the parent meeting'),
     volunteer=[
         ('Costume Team', 'Help build, fit and care for costumes, from fittings to quick changes.', 'https://forms.gle/QgKv4TrfPePZLM219'),
         ('Props Team', 'Find, make and track the props that bring every scene to life.', 'https://docs.google.com/forms/d/e/1FAIpQLSdHHCU_8MtXSXP9aCN4Ijj5ZAQeWyId3xLGfudQMLWvmnhunQ/viewform'),

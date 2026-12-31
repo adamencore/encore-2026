@@ -414,7 +414,7 @@ def show_page(s):
     facts = [("Performances", s["perf_label"], "2027 &middot; Electric Theater"),
              ("Ages", s["ages"], s["program"]),
              ("Auditions", "By video", "Virtual auditions open") if vt else ("Auditions", s["aud"], "Held in December" if s["aud"] == "Complete" else ("Register now" if s["reg"] else "Registration opens soon")),
-             ("Fee", s["fee"], "If cast") if s["fee"] else ("Tickets", s.get("ticket") or "Coming soon", "Sold through ThunderTix")]
+             ("Fee", s["fee"], "If cast, due at the parent meeting") if s["fee"] else ("Tickets", s.get("ticket") or "Coming soon", "Sold through ThunderTix")]
     if s.get("camp"):
         facts[2] = ("Auditions", s["rows"][0][0].split(", ")[-1], "Show announced soon")
     facts_html = "".join(f'<div class="fact"><small>{a}</small><b>{b}</b><span>{c}</span></div>' for a, b, c in facts)
