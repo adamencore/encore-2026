@@ -29,12 +29,12 @@ SHOWS = [dict(
     castcards='https://drive.google.com/drive/folders/11QlzolZZhLgNG0mjOIGA5i9D-aGzeNms',
     showpage='/little-mermaid-tickets',
     agenda=[
-        ('Welcome, Mission & The Ten Agreements', 'Adam Record', 8),
-        ('Meet the Team & Artistic Vision', 'Adam Record, Randy Jo Sly & the creative team', 12),
-        ('Rehearsal Schedule, Attendance & Pick-Up', 'Nicole Ram', 14),
-        ('Scripts, Music, Dress Code & Costumes', 'Michelle Leilani, Bridget Arias Cunningham & team', 8),
-        ('Fees, Paperwork & Volunteering', 'Adam Record, Kristen Stocks & department leads', 8),
-        ('Parent Feedback, Key Dates & Q&A', 'Nicole Ram & Adam Record', 10),
+        ('Welcome, Mission & The Ten Agreements', 'Adam Record', 4),
+        ('Meet the Team & Artistic Vision', 'Adam Record, Randy Jo Sly & the creative team', 6),
+        ('Rehearsal Schedule, Attendance & Pick-Up', 'Nicole Ram', 7),
+        ('Scripts, Music, Dress Code & Costumes', 'Michelle Leilani, Bridget Arias Cunningham & team', 4),
+        ('Fees, Paperwork & Volunteering', 'Adam Record, Kristen Stocks & department leads', 4),
+        ('Parent Feedback, Key Dates & Q&A', 'Nicole Ram & Adam Record', 5),
     ],
     dates=[
         ('Jan 4', 'to Jan 28', 'Rehearsals', 'Mondays to Thursdays and Saturdays at the Electric Theater'),
