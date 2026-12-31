@@ -225,6 +225,7 @@ a{{color:inherit}}
 .d-when small{{font-size:12px;color:#3b5654}}
 .d-what b{{display:block;font-size:17px}}
 .d-what span{{font-size:14px;color:#3b5654}}
+.dates-note{{margin:16px 4px 0;font-size:15px;color:#3b5654}}
 /* footer */
 .foot{{margin-top:56px;background:var(--deep);color:var(--foam);padding:36px 0 calc(36px + env(safe-area-inset-bottom));text-align:center}}
 .foot p{{margin:0 0 8px}}
@@ -285,8 +286,9 @@ a{{color:inherit}}
 <section class="sec" id="dates" aria-labelledby="dates-h">
   <div class="wrap">
     <p class="kicker">Mark your calendar</p>
-    <h2 class="h2" id="dates-h">Key dates</h2>
+    <h2 class="h2" id="dates-h">Key dates*</h2>
     <ul class="dates">{dates}</ul>
+    <p class="dates-note">*Dates and times may vary, so please always refer to BAND for the current schedule.</p>
   </div>
 </section>
 </main>
